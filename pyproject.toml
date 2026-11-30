@@ -1,6 +1,6 @@
 [project]
 name = "vulncheck_sdk"
-version = "0.1.7"
+version = "0.2.0"
 description = "VulnCheck API"
 authors = [
   {name = "VulnCheck API Support",email = "support@vulncheck.com"},
