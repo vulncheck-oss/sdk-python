@@ -153,6 +153,13 @@ class TestIndicesApi(unittest.TestCase):
         """
         pass
 
+    def test_index_amazon_purls_get(self) -> None:
+        """Test case for index_amazon_purls_get
+
+        Return vulnerability data stored in index \"amazon-purls\"
+        """
+        pass
+
     def test_index_amd_get(self) -> None:
         """Test case for index_amd_get
 
@@ -2288,13 +2295,6 @@ class TestIndicesApi(unittest.TestCase):
         """
         pass
 
-    def test_index_nist_nvd_get(self) -> None:
-        """Test case for index_nist_nvd_get
-
-        Return vulnerability data stored in index \"nist-nvd\"
-        """
-        pass
-
     def test_index_node_security_get(self) -> None:
         """Test case for index_node_security_get
 
@@ -2495,6 +2495,13 @@ class TestIndicesApi(unittest.TestCase):
         """Test case for index_oracle_get
 
         Return vulnerability data stored in index \"oracle\"
+        """
+        pass
+
+    def test_index_oracle_purls_get(self) -> None:
+        """Test case for index_oracle_purls_get
+
+        Return vulnerability data stored in index \"oracle-purls\"
         """
         pass
 
@@ -3419,13 +3426,6 @@ class TestIndicesApi(unittest.TestCase):
         """Test case for index_vulncheck_nvd2_get
 
         Return vulnerability data stored in index \"vulncheck-nvd2\"
-        """
-        pass
-
-    def test_index_vulncheck_nvd_get(self) -> None:
-        """Test case for index_vulncheck_nvd_get
-
-        Return vulnerability data stored in index \"vulncheck-nvd\"
         """
         pass
 

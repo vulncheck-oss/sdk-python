@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**index_alpine_purls_get**](IndicesApi.md#index_alpine_purls_get) | **GET** /v3/index/alpine-purls | Return vulnerability data stored in index \&quot;alpine-purls\&quot;
 [**index_amazon_cve_get**](IndicesApi.md#index_amazon_cve_get) | **GET** /v3/index/amazon-cve | Return vulnerability data stored in index \&quot;amazon-cve\&quot;
 [**index_amazon_get**](IndicesApi.md#index_amazon_get) | **GET** /v3/index/amazon | Return vulnerability data stored in index \&quot;amazon\&quot;
+[**index_amazon_purls_get**](IndicesApi.md#index_amazon_purls_get) | **GET** /v3/index/amazon-purls | Return vulnerability data stored in index \&quot;amazon-purls\&quot;
 [**index_amd_get**](IndicesApi.md#index_amd_get) | **GET** /v3/index/amd | Return vulnerability data stored in index \&quot;amd\&quot;
 [**index_ami_get**](IndicesApi.md#index_ami_get) | **GET** /v3/index/ami | Return vulnerability data stored in index \&quot;ami\&quot;
 [**index_anchore_nvd_override_get**](IndicesApi.md#index_anchore_nvd_override_get) | **GET** /v3/index/anchore-nvd-override | Return vulnerability data stored in index \&quot;anchore-nvd-override\&quot;
@@ -327,7 +328,6 @@ Method | HTTP request | Description
 [**index_nist_nvd2_cvehist_get**](IndicesApi.md#index_nist_nvd2_cvehist_get) | **GET** /v3/index/nist-nvd2-cvehist | Return vulnerability data stored in index \&quot;nist-nvd2-cvehist\&quot;
 [**index_nist_nvd2_get**](IndicesApi.md#index_nist_nvd2_get) | **GET** /v3/index/nist-nvd2 | Return vulnerability data stored in index \&quot;nist-nvd2\&quot;
 [**index_nist_nvd2_sources_get**](IndicesApi.md#index_nist_nvd2_sources_get) | **GET** /v3/index/nist-nvd2-sources | Return vulnerability data stored in index \&quot;nist-nvd2-sources\&quot;
-[**index_nist_nvd_get**](IndicesApi.md#index_nist_nvd_get) | **GET** /v3/index/nist-nvd | Return vulnerability data stored in index \&quot;nist-nvd\&quot;
 [**index_node_security_get**](IndicesApi.md#index_node_security_get) | **GET** /v3/index/node-security | Return vulnerability data stored in index \&quot;node-security\&quot;
 [**index_nodejs_get**](IndicesApi.md#index_nodejs_get) | **GET** /v3/index/nodejs | Return vulnerability data stored in index \&quot;nodejs\&quot;
 [**index_nokia_get**](IndicesApi.md#index_nokia_get) | **GET** /v3/index/nokia | Return vulnerability data stored in index \&quot;nokia\&quot;
@@ -357,6 +357,7 @@ Method | HTTP request | Description
 [**index_oracle_cpu_csaf_get**](IndicesApi.md#index_oracle_cpu_csaf_get) | **GET** /v3/index/oracle-cpu-csaf | Return vulnerability data stored in index \&quot;oracle-cpu-csaf\&quot;
 [**index_oracle_cpu_get**](IndicesApi.md#index_oracle_cpu_get) | **GET** /v3/index/oracle-cpu | Return vulnerability data stored in index \&quot;oracle-cpu\&quot;
 [**index_oracle_get**](IndicesApi.md#index_oracle_get) | **GET** /v3/index/oracle | Return vulnerability data stored in index \&quot;oracle\&quot;
+[**index_oracle_purls_get**](IndicesApi.md#index_oracle_purls_get) | **GET** /v3/index/oracle-purls | Return vulnerability data stored in index \&quot;oracle-purls\&quot;
 [**index_osv_get**](IndicesApi.md#index_osv_get) | **GET** /v3/index/osv | Return vulnerability data stored in index \&quot;osv\&quot;
 [**index_otrs_get**](IndicesApi.md#index_otrs_get) | **GET** /v3/index/otrs | Return vulnerability data stored in index \&quot;otrs\&quot;
 [**index_owncloud_get**](IndicesApi.md#index_owncloud_get) | **GET** /v3/index/owncloud | Return vulnerability data stored in index \&quot;owncloud\&quot;
@@ -489,7 +490,6 @@ Method | HTTP request | Description
 [**index_vulncheck_get**](IndicesApi.md#index_vulncheck_get) | **GET** /v3/index/vulncheck | Return vulnerability data stored in index \&quot;vulncheck\&quot;
 [**index_vulncheck_kev_get**](IndicesApi.md#index_vulncheck_kev_get) | **GET** /v3/index/vulncheck-kev | Return vulnerability data stored in index \&quot;vulncheck-kev\&quot;
 [**index_vulncheck_nvd2_get**](IndicesApi.md#index_vulncheck_nvd2_get) | **GET** /v3/index/vulncheck-nvd2 | Return vulnerability data stored in index \&quot;vulncheck-nvd2\&quot;
-[**index_vulncheck_nvd_get**](IndicesApi.md#index_vulncheck_nvd_get) | **GET** /v3/index/vulncheck-nvd | Return vulnerability data stored in index \&quot;vulncheck-nvd\&quot;
 [**index_vulnerability_aliases_get**](IndicesApi.md#index_vulnerability_aliases_get) | **GET** /v3/index/vulnerability-aliases | Return vulnerability data stored in index \&quot;vulnerability-aliases\&quot;
 [**index_vulnrichment_get**](IndicesApi.md#index_vulnrichment_get) | **GET** /v3/index/vulnrichment | Return vulnerability data stored in index \&quot;vulnrichment\&quot;
 [**index_vyaire_get**](IndicesApi.md#index_vyaire_get) | **GET** /v3/index/vyaire | Return vulnerability data stored in index \&quot;vyaire\&quot;
@@ -2983,6 +2983,144 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**RenderResponseWithMetadataArrayAdvisoryUpdatePaginatePagination**](RenderResponseWithMetadataArrayAdvisoryUpdatePaginatePagination.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **index_amazon_purls_get**
+> RenderResponseWithMetadataArrayPurlsPurlResponsePaginatePagination index_amazon_purls_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+
+Return vulnerability data stored in index \"amazon-purls\"
+
+### Overview
+This endpoint allows you to retrieve a paginated list of all documents from the amazon-purls index. \
+By default, a maximum of 100 documents are shown per page.
+
+**Index Description:** Amazon Linux Purls
+
+### Paging Over Large Data (cursor)
+In order to allow users to iterate over large index datasets, this endpoint provides a server-side
+"cursor" mechanism. To use the cursor, first call `GET /index/amazon-purls?start_cursor`, the response will
+have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
+`GET /index/amazon-purls?cursor=<next_cursor_id>`
+
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_with_metadata_array_purls_purl_response_paginate_pagination import RenderResponseWithMetadataArrayPurlsPurlResponsePaginatePagination
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.IndicesApi(api_client)
+    page = 56 # int | set the page number of the response (optional)
+    limit = 56 # int | limit the number of findings in the response (optional)
+    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
+    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
+    order = 'order_example' # str | direction of the sort (optional)
+    sort = 'sort_example' # str | field by which to sort the results (optional)
+    cve = 'cve_example' # str | Specify a CVE ID to search with. (optional)
+    alias = 'alias_example' # str | Specify a vulnerability alias to search with. (optional)
+    iava = 'iava_example' # str | Specify an IAVA ID to search with. (optional)
+    jvndb = 'jvndb_example' # str | Specify a JVNDB ID to search with. (optional)
+    ilvn = 'ilvn_example' # str | Specify an ILVN ID to search with. (optional)
+    threat_actor = 'threat_actor_example' # str | Specify a threat actor name to search with. (optional)
+    mitre_id = 'mitre_id_example' # str | Specify a MITRE ID to search with. (optional)
+    misp_id = 'misp_id_example' # str | Specify a MISP ID to search with. (optional)
+    ransomware = 'ransomware_example' # str | Specify a ransomeware family name to search with. (optional)
+    botnet = 'botnet_example' # str | Specify a botnet name to search with. (optional)
+    published = 'published_example' # str | Specify a published date (optional)
+    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
+    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
+    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
+    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
+    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
+    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
+    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
+
+    try:
+        # Return vulnerability data stored in index \"amazon-purls\"
+        api_response = api_instance.index_amazon_purls_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+        print("The response of IndicesApi->index_amazon_purls_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IndicesApi->index_amazon_purls_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| set the page number of the response | [optional] 
+ **limit** | **int**| limit the number of findings in the response | [optional] 
+ **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
+ **start_cursor** | **str**| request server-side paging | [optional] 
+ **order** | **str**| direction of the sort | [optional] 
+ **sort** | **str**| field by which to sort the results | [optional] 
+ **cve** | **str**| Specify a CVE ID to search with. | [optional] 
+ **alias** | **str**| Specify a vulnerability alias to search with. | [optional] 
+ **iava** | **str**| Specify an IAVA ID to search with. | [optional] 
+ **jvndb** | **str**| Specify a JVNDB ID to search with. | [optional] 
+ **ilvn** | **str**| Specify an ILVN ID to search with. | [optional] 
+ **threat_actor** | **str**| Specify a threat actor name to search with. | [optional] 
+ **mitre_id** | **str**| Specify a MITRE ID to search with. | [optional] 
+ **misp_id** | **str**| Specify a MISP ID to search with. | [optional] 
+ **ransomware** | **str**| Specify a ransomeware family name to search with. | [optional] 
+ **botnet** | **str**| Specify a botnet name to search with. | [optional] 
+ **published** | **str**| Specify a published date | [optional] 
+ **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
+ **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
+ **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
+ **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
+ **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
+ **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
+ **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
+
+### Return type
+
+[**RenderResponseWithMetadataArrayPurlsPurlResponsePaginatePagination**](RenderResponseWithMetadataArrayPurlsPurlResponsePaginatePagination.md)
 
 ### Authorization
 
@@ -45145,144 +45283,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **index_nist_nvd_get**
-> RenderResponseWithMetadataArrayApiCveItemsPaginatePagination index_nist_nvd_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
-
-Return vulnerability data stored in index \"nist-nvd\"
-
-### Overview
-This endpoint allows you to retrieve a paginated list of all documents from the nist-nvd index. \
-By default, a maximum of 100 documents are shown per page.
-
-**Index Description:** NIST NVD 1.0 CVE data built from NIST NVD 2.0 CVE Data
-
-### Paging Over Large Data (cursor)
-In order to allow users to iterate over large index datasets, this endpoint provides a server-side
-"cursor" mechanism. To use the cursor, first call `GET /index/nist-nvd?start_cursor`, the response will
-have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
-`GET /index/nist-nvd?cursor=<next_cursor_id>`
-
-
-### Example
-
-* Api Key Authentication (Bearer):
-
-```python
-import vulncheck_sdk
-from vulncheck_sdk.models.render_response_with_metadata_array_api_cve_items_paginate_pagination import RenderResponseWithMetadataArrayApiCveItemsPaginatePagination
-from vulncheck_sdk.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.vulncheck.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = vulncheck_sdk.Configuration(
-    host = "https://api.vulncheck.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: Bearer
-configuration.api_key['Bearer'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['Bearer'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with vulncheck_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = vulncheck_sdk.IndicesApi(api_client)
-    page = 56 # int | set the page number of the response (optional)
-    limit = 56 # int | limit the number of findings in the response (optional)
-    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
-    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
-    order = 'order_example' # str | direction of the sort (optional)
-    sort = 'sort_example' # str | field by which to sort the results (optional)
-    cve = 'cve_example' # str | Specify a CVE ID to search with. (optional)
-    alias = 'alias_example' # str | Specify a vulnerability alias to search with. (optional)
-    iava = 'iava_example' # str | Specify an IAVA ID to search with. (optional)
-    jvndb = 'jvndb_example' # str | Specify a JVNDB ID to search with. (optional)
-    ilvn = 'ilvn_example' # str | Specify an ILVN ID to search with. (optional)
-    threat_actor = 'threat_actor_example' # str | Specify a threat actor name to search with. (optional)
-    mitre_id = 'mitre_id_example' # str | Specify a MITRE ID to search with. (optional)
-    misp_id = 'misp_id_example' # str | Specify a MISP ID to search with. (optional)
-    ransomware = 'ransomware_example' # str | Specify a ransomeware family name to search with. (optional)
-    botnet = 'botnet_example' # str | Specify a botnet name to search with. (optional)
-    published = 'published_example' # str | Specify a published date (optional)
-    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
-    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
-    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
-    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
-    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
-    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
-    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
-
-    try:
-        # Return vulnerability data stored in index \"nist-nvd\"
-        api_response = api_instance.index_nist_nvd_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
-        print("The response of IndicesApi->index_nist_nvd_get:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling IndicesApi->index_nist_nvd_get: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **page** | **int**| set the page number of the response | [optional] 
- **limit** | **int**| limit the number of findings in the response | [optional] 
- **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
- **start_cursor** | **str**| request server-side paging | [optional] 
- **order** | **str**| direction of the sort | [optional] 
- **sort** | **str**| field by which to sort the results | [optional] 
- **cve** | **str**| Specify a CVE ID to search with. | [optional] 
- **alias** | **str**| Specify a vulnerability alias to search with. | [optional] 
- **iava** | **str**| Specify an IAVA ID to search with. | [optional] 
- **jvndb** | **str**| Specify a JVNDB ID to search with. | [optional] 
- **ilvn** | **str**| Specify an ILVN ID to search with. | [optional] 
- **threat_actor** | **str**| Specify a threat actor name to search with. | [optional] 
- **mitre_id** | **str**| Specify a MITRE ID to search with. | [optional] 
- **misp_id** | **str**| Specify a MISP ID to search with. | [optional] 
- **ransomware** | **str**| Specify a ransomeware family name to search with. | [optional] 
- **botnet** | **str**| Specify a botnet name to search with. | [optional] 
- **published** | **str**| Specify a published date | [optional] 
- **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
- **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
- **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
- **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
- **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
- **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
- **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
-
-### Return type
-
-[**RenderResponseWithMetadataArrayApiCveItemsPaginatePagination**](RenderResponseWithMetadataArrayApiCveItemsPaginatePagination.md)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | OK |  -  |
-**404** | Not Found |  -  |
-**500** | Internal Server Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **index_node_security_get**
 > RenderResponseWithMetadataArrayAdvisoryNodeSecurityPaginatePagination index_node_security_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
 
@@ -49265,6 +49265,144 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**RenderResponseWithMetadataArrayAdvisoryMetaDataPaginatePagination**](RenderResponseWithMetadataArrayAdvisoryMetaDataPaginatePagination.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **index_oracle_purls_get**
+> RenderResponseWithMetadataArrayPurlsPurlResponsePaginatePagination index_oracle_purls_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+
+Return vulnerability data stored in index \"oracle-purls\"
+
+### Overview
+This endpoint allows you to retrieve a paginated list of all documents from the oracle-purls index. \
+By default, a maximum of 100 documents are shown per page.
+
+**Index Description:** Oracle Purls
+
+### Paging Over Large Data (cursor)
+In order to allow users to iterate over large index datasets, this endpoint provides a server-side
+"cursor" mechanism. To use the cursor, first call `GET /index/oracle-purls?start_cursor`, the response will
+have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
+`GET /index/oracle-purls?cursor=<next_cursor_id>`
+
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_with_metadata_array_purls_purl_response_paginate_pagination import RenderResponseWithMetadataArrayPurlsPurlResponsePaginatePagination
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.IndicesApi(api_client)
+    page = 56 # int | set the page number of the response (optional)
+    limit = 56 # int | limit the number of findings in the response (optional)
+    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
+    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
+    order = 'order_example' # str | direction of the sort (optional)
+    sort = 'sort_example' # str | field by which to sort the results (optional)
+    cve = 'cve_example' # str | Specify a CVE ID to search with. (optional)
+    alias = 'alias_example' # str | Specify a vulnerability alias to search with. (optional)
+    iava = 'iava_example' # str | Specify an IAVA ID to search with. (optional)
+    jvndb = 'jvndb_example' # str | Specify a JVNDB ID to search with. (optional)
+    ilvn = 'ilvn_example' # str | Specify an ILVN ID to search with. (optional)
+    threat_actor = 'threat_actor_example' # str | Specify a threat actor name to search with. (optional)
+    mitre_id = 'mitre_id_example' # str | Specify a MITRE ID to search with. (optional)
+    misp_id = 'misp_id_example' # str | Specify a MISP ID to search with. (optional)
+    ransomware = 'ransomware_example' # str | Specify a ransomeware family name to search with. (optional)
+    botnet = 'botnet_example' # str | Specify a botnet name to search with. (optional)
+    published = 'published_example' # str | Specify a published date (optional)
+    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
+    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
+    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
+    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
+    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
+    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
+    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
+
+    try:
+        # Return vulnerability data stored in index \"oracle-purls\"
+        api_response = api_instance.index_oracle_purls_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+        print("The response of IndicesApi->index_oracle_purls_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IndicesApi->index_oracle_purls_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| set the page number of the response | [optional] 
+ **limit** | **int**| limit the number of findings in the response | [optional] 
+ **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
+ **start_cursor** | **str**| request server-side paging | [optional] 
+ **order** | **str**| direction of the sort | [optional] 
+ **sort** | **str**| field by which to sort the results | [optional] 
+ **cve** | **str**| Specify a CVE ID to search with. | [optional] 
+ **alias** | **str**| Specify a vulnerability alias to search with. | [optional] 
+ **iava** | **str**| Specify an IAVA ID to search with. | [optional] 
+ **jvndb** | **str**| Specify a JVNDB ID to search with. | [optional] 
+ **ilvn** | **str**| Specify an ILVN ID to search with. | [optional] 
+ **threat_actor** | **str**| Specify a threat actor name to search with. | [optional] 
+ **mitre_id** | **str**| Specify a MITRE ID to search with. | [optional] 
+ **misp_id** | **str**| Specify a MISP ID to search with. | [optional] 
+ **ransomware** | **str**| Specify a ransomeware family name to search with. | [optional] 
+ **botnet** | **str**| Specify a botnet name to search with. | [optional] 
+ **published** | **str**| Specify a published date | [optional] 
+ **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
+ **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
+ **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
+ **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
+ **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
+ **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
+ **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
+
+### Return type
+
+[**RenderResponseWithMetadataArrayPurlsPurlResponsePaginatePagination**](RenderResponseWithMetadataArrayPurlsPurlResponsePaginatePagination.md)
 
 ### Authorization
 
@@ -61568,7 +61706,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **index_target_intel_get**
-> RenderResponseWithMetadataArrayApiTargetIntelPaginatePagination index_target_intel_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cidr=cidr, ip=ip, cve=cve, country=country, country_code=country_code, asn=asn, cpe=cpe, vendor=vendor, product=product, version=version, protocol=protocol, transport=transport, port=port, contains_cve=contains_cve, confirmed=confirmed, classifications=classifications, hostname=hostname, domain=domain, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+> RenderResponseWithMetadataArrayApiTargetIntelPaginatePagination index_target_intel_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cidr=cidr, ip=ip, cve=cve, country=country, country_code=country_code, asn=asn, cpe=cpe, vendor=vendor, product=product, version=version, protocol=protocol, transport=transport, port=port, scan_id=scan_id, contains_cve=contains_cve, confirmed=confirmed, classifications=classifications, hostname=hostname, domain=domain, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
 
 Return vulnerability data stored in index \"target-intel\"
 
@@ -61635,6 +61773,7 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
     protocol = 'protocol_example' # str | Protocol (optional)
     transport = 'transport_example' # str | Transport (tcp/udp) (optional)
     port = 'port_example' # str | Port number (optional)
+    scan_id = 'scan_id_example' # str | Rescan request id (from POST /target-intel/rescan) that produced the record; one or more, comma-delimited (optional)
     contains_cve = True # bool | Filter to records that have (true) or do not have (false) an associated CVE (optional)
     confirmed = True # bool | Filter to records with at least one CVE match that is (true) or is not (false) confirmed (optional)
     classifications = 'classifications_example' # str | Match one or more classification values (optional)
@@ -61650,7 +61789,7 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
 
     try:
         # Return vulnerability data stored in index \"target-intel\"
-        api_response = api_instance.index_target_intel_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cidr=cidr, ip=ip, cve=cve, country=country, country_code=country_code, asn=asn, cpe=cpe, vendor=vendor, product=product, version=version, protocol=protocol, transport=transport, port=port, contains_cve=contains_cve, confirmed=confirmed, classifications=classifications, hostname=hostname, domain=domain, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+        api_response = api_instance.index_target_intel_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cidr=cidr, ip=ip, cve=cve, country=country, country_code=country_code, asn=asn, cpe=cpe, vendor=vendor, product=product, version=version, protocol=protocol, transport=transport, port=port, scan_id=scan_id, contains_cve=contains_cve, confirmed=confirmed, classifications=classifications, hostname=hostname, domain=domain, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
         print("The response of IndicesApi->index_target_intel_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -61683,6 +61822,7 @@ Name | Type | Description  | Notes
  **protocol** | **str**| Protocol | [optional] 
  **transport** | **str**| Transport (tcp/udp) | [optional] 
  **port** | **str**| Port number | [optional] 
+ **scan_id** | **str**| Rescan request id (from POST /target-intel/rescan) that produced the record; one or more, comma-delimited | [optional] 
  **contains_cve** | **bool**| Filter to records that have (true) or do not have (false) an associated CVE | [optional] 
  **confirmed** | **bool**| Filter to records with at least one CVE match that is (true) or is not (false) confirmed | [optional] 
  **classifications** | **str**| Match one or more classification values | [optional] 
@@ -67449,144 +67589,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**RenderResponseWithMetadataArrayApiNVD20CVEExtendedPaginatePagination**](RenderResponseWithMetadataArrayApiNVD20CVEExtendedPaginatePagination.md)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | OK |  -  |
-**404** | Not Found |  -  |
-**500** | Internal Server Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **index_vulncheck_nvd_get**
-> RenderResponseWithMetadataArrayApiCveItemsExtendedPaginatePagination index_vulncheck_nvd_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
-
-Return vulnerability data stored in index \"vulncheck-nvd\"
-
-### Overview
-This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-nvd index. \
-By default, a maximum of 100 documents are shown per page.
-
-**Index Description:** VulnCheck NVD
-
-### Paging Over Large Data (cursor)
-In order to allow users to iterate over large index datasets, this endpoint provides a server-side
-"cursor" mechanism. To use the cursor, first call `GET /index/vulncheck-nvd?start_cursor`, the response will
-have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
-`GET /index/vulncheck-nvd?cursor=<next_cursor_id>`
-
-
-### Example
-
-* Api Key Authentication (Bearer):
-
-```python
-import vulncheck_sdk
-from vulncheck_sdk.models.render_response_with_metadata_array_api_cve_items_extended_paginate_pagination import RenderResponseWithMetadataArrayApiCveItemsExtendedPaginatePagination
-from vulncheck_sdk.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.vulncheck.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = vulncheck_sdk.Configuration(
-    host = "https://api.vulncheck.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: Bearer
-configuration.api_key['Bearer'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['Bearer'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with vulncheck_sdk.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = vulncheck_sdk.IndicesApi(api_client)
-    page = 56 # int | set the page number of the response (optional)
-    limit = 56 # int | limit the number of findings in the response (optional)
-    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
-    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
-    order = 'order_example' # str | direction of the sort (optional)
-    sort = 'sort_example' # str | field by which to sort the results (optional)
-    cve = 'cve_example' # str | Specify a CVE ID to search with. (optional)
-    alias = 'alias_example' # str | Specify a vulnerability alias to search with. (optional)
-    iava = 'iava_example' # str | Specify an IAVA ID to search with. (optional)
-    jvndb = 'jvndb_example' # str | Specify a JVNDB ID to search with. (optional)
-    ilvn = 'ilvn_example' # str | Specify an ILVN ID to search with. (optional)
-    threat_actor = 'threat_actor_example' # str | Specify a threat actor name to search with. (optional)
-    mitre_id = 'mitre_id_example' # str | Specify a MITRE ID to search with. (optional)
-    misp_id = 'misp_id_example' # str | Specify a MISP ID to search with. (optional)
-    ransomware = 'ransomware_example' # str | Specify a ransomeware family name to search with. (optional)
-    botnet = 'botnet_example' # str | Specify a botnet name to search with. (optional)
-    published = 'published_example' # str | Specify a published date (optional)
-    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
-    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
-    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
-    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
-    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
-    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
-    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
-
-    try:
-        # Return vulnerability data stored in index \"vulncheck-nvd\"
-        api_response = api_instance.index_vulncheck_nvd_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
-        print("The response of IndicesApi->index_vulncheck_nvd_get:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling IndicesApi->index_vulncheck_nvd_get: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **page** | **int**| set the page number of the response | [optional] 
- **limit** | **int**| limit the number of findings in the response | [optional] 
- **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
- **start_cursor** | **str**| request server-side paging | [optional] 
- **order** | **str**| direction of the sort | [optional] 
- **sort** | **str**| field by which to sort the results | [optional] 
- **cve** | **str**| Specify a CVE ID to search with. | [optional] 
- **alias** | **str**| Specify a vulnerability alias to search with. | [optional] 
- **iava** | **str**| Specify an IAVA ID to search with. | [optional] 
- **jvndb** | **str**| Specify a JVNDB ID to search with. | [optional] 
- **ilvn** | **str**| Specify an ILVN ID to search with. | [optional] 
- **threat_actor** | **str**| Specify a threat actor name to search with. | [optional] 
- **mitre_id** | **str**| Specify a MITRE ID to search with. | [optional] 
- **misp_id** | **str**| Specify a MISP ID to search with. | [optional] 
- **ransomware** | **str**| Specify a ransomeware family name to search with. | [optional] 
- **botnet** | **str**| Specify a botnet name to search with. | [optional] 
- **published** | **str**| Specify a published date | [optional] 
- **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
- **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
- **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
- **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
- **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
- **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
- **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
-
-### Return type
-
-[**RenderResponseWithMetadataArrayApiCveItemsExtendedPaginatePagination**](RenderResponseWithMetadataArrayApiCveItemsExtendedPaginatePagination.md)
 
 ### Authorization
 

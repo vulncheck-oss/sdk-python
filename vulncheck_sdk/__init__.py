@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.7"
+__version__ = "0.1.8"
 
 # Define package exports
 __all__ = [
@@ -190,7 +190,6 @@ __all__ = [
     "AdvisoryCVSSV2",
     "AdvisoryCVSSV3",
     "AdvisoryCVSSV40",
-    "AdvisoryCVSSV40Threat",
     "AdvisoryCanvasExploit",
     "AdvisoryCapec",
     "AdvisoryCarestreamAdvisory",
@@ -815,28 +814,13 @@ __all__ = [
     "AdvisoryZuso",
     "AdvisoryZyxel",
     "ApiAttackerInfrastructure",
-    "ApiBaseMetricV2",
-    "ApiBaseMetricV3",
     "ApiC2Frequency",
     "ApiCPE",
-    "ApiCPEMatch",
-    "ApiCPEName",
-    "ApiCVE",
     "ApiCVEConfirmed",
-    "ApiCVEDataMeta",
-    "ApiCVEDataMetaExtended",
-    "ApiCVEExtended",
-    "ApiCVSSV2",
-    "ApiCVSSV3",
     "ApiCWE",
     "ApiCWERelationship",
     "ApiCategorizationExtended",
     "ApiClientFingerprints",
-    "ApiConfigurations",
-    "ApiCveItems",
-    "ApiCveItemsExtended",
-    "ApiDescription",
-    "ApiDescriptionData",
     "ApiEPSS",
     "ApiEPSSData",
     "ApiExploitChain",
@@ -849,8 +833,6 @@ __all__ = [
     "ApiExploitsV3Timeline",
     "ApiFingerprint",
     "ApiHTTPDetails",
-    "ApiImpact",
-    "ApiImpactExtended",
     "ApiInitialAccess",
     "ApiInitialAccessArtifact",
     "ApiInitialAccessGoExploit",
@@ -898,7 +880,6 @@ __all__ = [
     "ApiNVD20Weakness",
     "ApiNVD20WeaknessDescExtended",
     "ApiNVD20WeaknessExtended",
-    "ApiNodes",
     "ApiNormalizedExploitV3Entry",
     "ApiNormalizedReportV3Entry",
     "ApiOSSPackage",
@@ -908,25 +889,11 @@ __all__ = [
     "ApiOSSPackageResearchAttributes",
     "ApiOSSPackageVulnerability",
     "ApiPackage",
-    "ApiProblemType",
-    "ApiProblemTypeData",
-    "ApiProblemTypeDataExtended",
-    "ApiProblemTypeDescription",
-    "ApiProblemTypeDescriptionExtended",
-    "ApiProblemTypeExtended",
     "ApiReference",
-    "ApiReferenceData",
-    "ApiReferenceDataExtended",
-    "ApiReferences",
-    "ApiReferencesExtended",
     "ApiRelatedAttackPattern",
     "ApiSSVC",
     "ApiTargetIntel",
     "ApiTargetIntelSummary",
-    "ApiTemporalCVSSV2",
-    "ApiTemporalCVSSV3",
-    "ApiTemporalMetricV2",
-    "ApiTemporalMetricV3",
     "ApiUpdate",
     "ApiVulnCheckCanary",
     "ApiVulnerabilityAlias",
@@ -1424,8 +1391,6 @@ __all__ = [
     "RenderResponseWithMetadataArrayAdvisoryZyxelPaginatePagination",
     "RenderResponseWithMetadataArrayApiAttackerInfrastructurePaginatePagination",
     "RenderResponseWithMetadataArrayApiCWEPaginatePagination",
-    "RenderResponseWithMetadataArrayApiCveItemsExtendedPaginatePagination",
-    "RenderResponseWithMetadataArrayApiCveItemsPaginatePagination",
     "RenderResponseWithMetadataArrayApiEPSSDataPaginatePagination",
     "RenderResponseWithMetadataArrayApiExploitChainPaginatePagination",
     "RenderResponseWithMetadataArrayApiExploitV3ResultPaginatePagination",
@@ -1645,7 +1610,6 @@ from vulncheck_sdk.models.advisory_cvss import AdvisoryCVSS as AdvisoryCVSS
 from vulncheck_sdk.models.advisory_cvssv2 import AdvisoryCVSSV2 as AdvisoryCVSSV2
 from vulncheck_sdk.models.advisory_cvssv3 import AdvisoryCVSSV3 as AdvisoryCVSSV3
 from vulncheck_sdk.models.advisory_cvssv40 import AdvisoryCVSSV40 as AdvisoryCVSSV40
-from vulncheck_sdk.models.advisory_cvssv40_threat import AdvisoryCVSSV40Threat as AdvisoryCVSSV40Threat
 from vulncheck_sdk.models.advisory_canvas_exploit import AdvisoryCanvasExploit as AdvisoryCanvasExploit
 from vulncheck_sdk.models.advisory_capec import AdvisoryCapec as AdvisoryCapec
 from vulncheck_sdk.models.advisory_carestream_advisory import AdvisoryCarestreamAdvisory as AdvisoryCarestreamAdvisory
@@ -2270,28 +2234,13 @@ from vulncheck_sdk.models.advisory_zulu_version import AdvisoryZuluVersion as Ad
 from vulncheck_sdk.models.advisory_zuso import AdvisoryZuso as AdvisoryZuso
 from vulncheck_sdk.models.advisory_zyxel import AdvisoryZyxel as AdvisoryZyxel
 from vulncheck_sdk.models.api_attacker_infrastructure import ApiAttackerInfrastructure as ApiAttackerInfrastructure
-from vulncheck_sdk.models.api_base_metric_v2 import ApiBaseMetricV2 as ApiBaseMetricV2
-from vulncheck_sdk.models.api_base_metric_v3 import ApiBaseMetricV3 as ApiBaseMetricV3
 from vulncheck_sdk.models.api_c2_frequency import ApiC2Frequency as ApiC2Frequency
 from vulncheck_sdk.models.api_cpe import ApiCPE as ApiCPE
-from vulncheck_sdk.models.api_cpe_match import ApiCPEMatch as ApiCPEMatch
-from vulncheck_sdk.models.api_cpe_name import ApiCPEName as ApiCPEName
-from vulncheck_sdk.models.api_cve import ApiCVE as ApiCVE
 from vulncheck_sdk.models.api_cve_confirmed import ApiCVEConfirmed as ApiCVEConfirmed
-from vulncheck_sdk.models.api_cve_data_meta import ApiCVEDataMeta as ApiCVEDataMeta
-from vulncheck_sdk.models.api_cve_data_meta_extended import ApiCVEDataMetaExtended as ApiCVEDataMetaExtended
-from vulncheck_sdk.models.api_cve_extended import ApiCVEExtended as ApiCVEExtended
-from vulncheck_sdk.models.api_cvssv2 import ApiCVSSV2 as ApiCVSSV2
-from vulncheck_sdk.models.api_cvssv3 import ApiCVSSV3 as ApiCVSSV3
 from vulncheck_sdk.models.api_cwe import ApiCWE as ApiCWE
 from vulncheck_sdk.models.api_cwe_relationship import ApiCWERelationship as ApiCWERelationship
 from vulncheck_sdk.models.api_categorization_extended import ApiCategorizationExtended as ApiCategorizationExtended
 from vulncheck_sdk.models.api_client_fingerprints import ApiClientFingerprints as ApiClientFingerprints
-from vulncheck_sdk.models.api_configurations import ApiConfigurations as ApiConfigurations
-from vulncheck_sdk.models.api_cve_items import ApiCveItems as ApiCveItems
-from vulncheck_sdk.models.api_cve_items_extended import ApiCveItemsExtended as ApiCveItemsExtended
-from vulncheck_sdk.models.api_description import ApiDescription as ApiDescription
-from vulncheck_sdk.models.api_description_data import ApiDescriptionData as ApiDescriptionData
 from vulncheck_sdk.models.api_epss import ApiEPSS as ApiEPSS
 from vulncheck_sdk.models.api_epss_data import ApiEPSSData as ApiEPSSData
 from vulncheck_sdk.models.api_exploit_chain import ApiExploitChain as ApiExploitChain
@@ -2304,8 +2253,6 @@ from vulncheck_sdk.models.api_exploits_v3_count import ApiExploitsV3Count as Api
 from vulncheck_sdk.models.api_exploits_v3_timeline import ApiExploitsV3Timeline as ApiExploitsV3Timeline
 from vulncheck_sdk.models.api_fingerprint import ApiFingerprint as ApiFingerprint
 from vulncheck_sdk.models.api_http_details import ApiHTTPDetails as ApiHTTPDetails
-from vulncheck_sdk.models.api_impact import ApiImpact as ApiImpact
-from vulncheck_sdk.models.api_impact_extended import ApiImpactExtended as ApiImpactExtended
 from vulncheck_sdk.models.api_initial_access import ApiInitialAccess as ApiInitialAccess
 from vulncheck_sdk.models.api_initial_access_artifact import ApiInitialAccessArtifact as ApiInitialAccessArtifact
 from vulncheck_sdk.models.api_initial_access_go_exploit import ApiInitialAccessGoExploit as ApiInitialAccessGoExploit
@@ -2353,7 +2300,6 @@ from vulncheck_sdk.models.api_nvd20_vendor_comment import ApiNVD20VendorComment 
 from vulncheck_sdk.models.api_nvd20_weakness import ApiNVD20Weakness as ApiNVD20Weakness
 from vulncheck_sdk.models.api_nvd20_weakness_desc_extended import ApiNVD20WeaknessDescExtended as ApiNVD20WeaknessDescExtended
 from vulncheck_sdk.models.api_nvd20_weakness_extended import ApiNVD20WeaknessExtended as ApiNVD20WeaknessExtended
-from vulncheck_sdk.models.api_nodes import ApiNodes as ApiNodes
 from vulncheck_sdk.models.api_normalized_exploit_v3_entry import ApiNormalizedExploitV3Entry as ApiNormalizedExploitV3Entry
 from vulncheck_sdk.models.api_normalized_report_v3_entry import ApiNormalizedReportV3Entry as ApiNormalizedReportV3Entry
 from vulncheck_sdk.models.api_oss_package import ApiOSSPackage as ApiOSSPackage
@@ -2363,25 +2309,11 @@ from vulncheck_sdk.models.api_oss_package_hash_info import ApiOSSPackageHashInfo
 from vulncheck_sdk.models.api_oss_package_research_attributes import ApiOSSPackageResearchAttributes as ApiOSSPackageResearchAttributes
 from vulncheck_sdk.models.api_oss_package_vulnerability import ApiOSSPackageVulnerability as ApiOSSPackageVulnerability
 from vulncheck_sdk.models.api_package import ApiPackage as ApiPackage
-from vulncheck_sdk.models.api_problem_type import ApiProblemType as ApiProblemType
-from vulncheck_sdk.models.api_problem_type_data import ApiProblemTypeData as ApiProblemTypeData
-from vulncheck_sdk.models.api_problem_type_data_extended import ApiProblemTypeDataExtended as ApiProblemTypeDataExtended
-from vulncheck_sdk.models.api_problem_type_description import ApiProblemTypeDescription as ApiProblemTypeDescription
-from vulncheck_sdk.models.api_problem_type_description_extended import ApiProblemTypeDescriptionExtended as ApiProblemTypeDescriptionExtended
-from vulncheck_sdk.models.api_problem_type_extended import ApiProblemTypeExtended as ApiProblemTypeExtended
 from vulncheck_sdk.models.api_reference import ApiReference as ApiReference
-from vulncheck_sdk.models.api_reference_data import ApiReferenceData as ApiReferenceData
-from vulncheck_sdk.models.api_reference_data_extended import ApiReferenceDataExtended as ApiReferenceDataExtended
-from vulncheck_sdk.models.api_references import ApiReferences as ApiReferences
-from vulncheck_sdk.models.api_references_extended import ApiReferencesExtended as ApiReferencesExtended
 from vulncheck_sdk.models.api_related_attack_pattern import ApiRelatedAttackPattern as ApiRelatedAttackPattern
 from vulncheck_sdk.models.api_ssvc import ApiSSVC as ApiSSVC
 from vulncheck_sdk.models.api_target_intel import ApiTargetIntel as ApiTargetIntel
 from vulncheck_sdk.models.api_target_intel_summary import ApiTargetIntelSummary as ApiTargetIntelSummary
-from vulncheck_sdk.models.api_temporal_cvssv2 import ApiTemporalCVSSV2 as ApiTemporalCVSSV2
-from vulncheck_sdk.models.api_temporal_cvssv3 import ApiTemporalCVSSV3 as ApiTemporalCVSSV3
-from vulncheck_sdk.models.api_temporal_metric_v2 import ApiTemporalMetricV2 as ApiTemporalMetricV2
-from vulncheck_sdk.models.api_temporal_metric_v3 import ApiTemporalMetricV3 as ApiTemporalMetricV3
 from vulncheck_sdk.models.api_update import ApiUpdate as ApiUpdate
 from vulncheck_sdk.models.api_vuln_check_canary import ApiVulnCheckCanary as ApiVulnCheckCanary
 from vulncheck_sdk.models.api_vulnerability_alias import ApiVulnerabilityAlias as ApiVulnerabilityAlias
@@ -2879,8 +2811,6 @@ from vulncheck_sdk.models.render_response_with_metadata_array_advisory_zuso_pagi
 from vulncheck_sdk.models.render_response_with_metadata_array_advisory_zyxel_paginate_pagination import RenderResponseWithMetadataArrayAdvisoryZyxelPaginatePagination as RenderResponseWithMetadataArrayAdvisoryZyxelPaginatePagination
 from vulncheck_sdk.models.render_response_with_metadata_array_api_attacker_infrastructure_paginate_pagination import RenderResponseWithMetadataArrayApiAttackerInfrastructurePaginatePagination as RenderResponseWithMetadataArrayApiAttackerInfrastructurePaginatePagination
 from vulncheck_sdk.models.render_response_with_metadata_array_api_cwe_paginate_pagination import RenderResponseWithMetadataArrayApiCWEPaginatePagination as RenderResponseWithMetadataArrayApiCWEPaginatePagination
-from vulncheck_sdk.models.render_response_with_metadata_array_api_cve_items_extended_paginate_pagination import RenderResponseWithMetadataArrayApiCveItemsExtendedPaginatePagination as RenderResponseWithMetadataArrayApiCveItemsExtendedPaginatePagination
-from vulncheck_sdk.models.render_response_with_metadata_array_api_cve_items_paginate_pagination import RenderResponseWithMetadataArrayApiCveItemsPaginatePagination as RenderResponseWithMetadataArrayApiCveItemsPaginatePagination
 from vulncheck_sdk.models.render_response_with_metadata_array_api_epss_data_paginate_pagination import RenderResponseWithMetadataArrayApiEPSSDataPaginatePagination as RenderResponseWithMetadataArrayApiEPSSDataPaginatePagination
 from vulncheck_sdk.models.render_response_with_metadata_array_api_exploit_chain_paginate_pagination import RenderResponseWithMetadataArrayApiExploitChainPaginatePagination as RenderResponseWithMetadataArrayApiExploitChainPaginatePagination
 from vulncheck_sdk.models.render_response_with_metadata_array_api_exploit_v3_result_paginate_pagination import RenderResponseWithMetadataArrayApiExploitV3ResultPaginatePagination as RenderResponseWithMetadataArrayApiExploitV3ResultPaginatePagination
