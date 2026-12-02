@@ -6,6 +6,7 @@ Document contains metadata about the CSAF document itself.  https://docs.oasis-o
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**aggregate_severity** | [**AdvisoryAggregateSeverity**](AdvisoryAggregateSeverity.md) |  | [optional] 
 **category** | **str** |  | [optional] 
 **csaf_version** | **str** |  | [optional] 
 **distribution** | **object** | advisory.CSAFDistribution | [optional] 
@@ -13,7 +14,7 @@ Name | Type | Description | Notes
 **notes** | [**List[AdvisoryCSAFNote]**](AdvisoryCSAFNote.md) | used by ncsc | [optional] 
 **publisher** | [**AdvisoryPublisher**](AdvisoryPublisher.md) |  | [optional] 
 **references** | [**List[AdvisoryCSAFReference]**](AdvisoryCSAFReference.md) |  | [optional] 
-**title** | **str** | Aggregate severity is a vehicle that is provided by the document producer to convey the urgency and criticality with which the one or more vulnerabilities reported should be addressed. | [optional] 
+**title** | **str** |  | [optional] 
 **tracking** | [**AdvisoryTracking**](AdvisoryTracking.md) |  | [optional] 
 
 ## Example

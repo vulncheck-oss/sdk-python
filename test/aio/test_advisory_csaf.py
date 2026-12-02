@@ -37,6 +37,9 @@ class TestAdvisoryCSAF(unittest.TestCase):
         if include_optional:
             return AdvisoryCSAF(
                 document = vulncheck_sdk.aio.models.advisory/document_metadata.advisory.DocumentMetadata(
+                    aggregate_severity = vulncheck_sdk.aio.models.advisory/aggregate_severity.advisory.AggregateSeverity(
+                        namespace = '', 
+                        text = '', ), 
                     category = '', 
                     csaf_version = '', 
                     distribution = vulncheck_sdk.aio.models.advisory/csaf_distribution.advisory.CSAFDistribution(), 
@@ -161,7 +164,8 @@ class TestAdvisoryCSAF(unittest.TestCase):
                                     ], 
                                 restart_required = vulncheck_sdk.aio.models.advisory/restart_data.advisory.RestartData(
                                     category = '', 
-                                    details = '', ), )
+                                    details = '', ), 
+                                url = '', )
                             ], 
                         scores = [
                             vulncheck_sdk.aio.models.advisory/csaf_score.advisory.CSAFScore(

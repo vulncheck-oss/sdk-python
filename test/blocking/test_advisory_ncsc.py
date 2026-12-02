@@ -38,6 +38,9 @@ class TestAdvisoryNCSC(unittest.TestCase):
             return AdvisoryNCSC(
                 csaf = vulncheck_sdk.models.advisory/csaf.advisory.CSAF(
                     document = vulncheck_sdk.models.advisory/document_metadata.advisory.DocumentMetadata(
+                        aggregate_severity = vulncheck_sdk.models.advisory/aggregate_severity.advisory.AggregateSeverity(
+                            namespace = '', 
+                            text = '', ), 
                         category = '', 
                         csaf_version = '', 
                         distribution = vulncheck_sdk.models.advisory/csaf_distribution.advisory.CSAFDistribution(), 
@@ -149,7 +152,8 @@ class TestAdvisoryNCSC(unittest.TestCase):
                                         ], 
                                     restart_required = vulncheck_sdk.models.advisory/restart_data.advisory.RestartData(
                                         category = '', 
-                                        details = '', ), )
+                                        details = '', ), 
+                                    url = '', )
                                 ], 
                             scores = [
                                 vulncheck_sdk.models.advisory/csaf_score.advisory.CSAFScore(

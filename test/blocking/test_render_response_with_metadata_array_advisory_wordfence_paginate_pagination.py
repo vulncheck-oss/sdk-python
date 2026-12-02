@@ -77,17 +77,42 @@ class TestRenderResponseWithMetadataArrayAdvisoryWordfencePaginatePagination(uni
                         affected = [
                             ''
                             ], 
+                        credit = [
+                            ''
+                            ], 
                         cve = [
                             ''
                             ], 
+                        cvss_rating = '', 
                         cvss_score = '', 
                         cvss_vector = '', 
+                        cwe = '', 
                         date_added = '', 
                         fixed = [
                             ''
                             ], 
+                        id = '', 
                         references = [
                             ''
+                            ], 
+                        software = [
+                            vulncheck_sdk.models.advisory/wordfence_software.advisory.WordfenceSoftware(
+                                affected_versions = [
+                                    vulncheck_sdk.models.advisory/wordfence_version_range.advisory.WordfenceVersionRange(
+                                        from_inclusive = True, 
+                                        from_version = '', 
+                                        label = '', 
+                                        to_inclusive = True, 
+                                        to_version = '', )
+                                    ], 
+                                name = '', 
+                                patched = True, 
+                                patched_versions = [
+                                    ''
+                                    ], 
+                                remediation = '', 
+                                slug = '', 
+                                type = '', )
                             ], 
                         summary = '', 
                         title = '', 

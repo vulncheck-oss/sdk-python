@@ -7,12 +7,17 @@ advisory.Wordfence
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **affected** | **List[str]** |  | [optional] 
+**credit** | **List[str]** | Credit lists the crediting researchers (0..n). Omitted when empty. | [optional] 
 **cve** | **List[str]** |  | [optional] 
+**cvss_rating** | **str** | CVSSRating is the feed&#39;s textual severity (e.g. \&quot;High\&quot;). | [optional] 
 **cvss_score** | **str** |  | [optional] 
 **cvss_vector** | **str** |  | [optional] 
+**cwe** | **str** | CWE is the feed&#39;s cwe.id (e.g. \&quot;CWE-22\&quot;). | [optional] 
 **date_added** | **str** |  | [optional] 
 **fixed** | **List[str]** |  | [optional] 
+**id** | **str** | ID is the feed&#39;s stable vulnerability id. UUID keys on it. | [optional] 
 **references** | **List[str]** |  | [optional] 
+**software** | [**List[AdvisoryWordfenceSoftware]**](AdvisoryWordfenceSoftware.md) | Software carries the full per-product structure. Affected/Fixed are a flattened view of it; Software is the source of truth for multi-product records. | [optional] 
 **summary** | **str** |  | [optional] 
 **title** | **str** |  | [optional] 
 **updated_at** | **str** |  | [optional] 

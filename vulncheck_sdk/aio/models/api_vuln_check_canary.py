@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from vulncheck_sdk.aio.models.api_c2_frequency import ApiC2Frequency
 from vulncheck_sdk.aio.models.api_client_fingerprints import ApiClientFingerprints
 from vulncheck_sdk.aio.models.api_http_details import ApiHTTPDetails
+from vulncheck_sdk.aio.models.api_pre_exploitation_request import ApiPreExploitationRequest
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -48,6 +49,7 @@ class ApiVulnCheckCanary(BaseModel):
     payload: Optional[StrictStr] = None
     payload_tlsh: Optional[StrictStr] = None
     payload_tooling: Optional[List[StrictStr]] = None
+    pre_exploitation_activity: Optional[List[ApiPreExploitationRequest]] = Field(default=None, description="PreExploitationActivity is up to 10 of the attacking IP's most recent HTTP requests to the canary in the hour before this event, oldest first.")
     severity: Optional[StrictInt] = None
     signature: Optional[StrictStr] = None
     signature_id: Optional[StrictInt] = None
@@ -62,7 +64,7 @@ class ApiVulnCheckCanary(BaseModel):
     src_port: Optional[StrictInt] = None
     tech_vertical: Optional[List[StrictStr]] = None
     timestamp: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["attacker_infrastructure", "attacker_infrastructure_frequency_3d", "c2_frequency_3d", "c2_location", "canary_cves", "canary_id", "canary_product", "canary_vendor", "category", "client_fingerprints", "cve", "dst_country", "event_id", "http", "payload", "payload_tlsh", "payload_tooling", "severity", "signature", "signature_id", "src_as_domain", "src_as_name", "src_asn", "src_country", "src_ip", "src_ip_freq_3d", "src_ip_freq_3d_canary", "src_ip_type_findings", "src_port", "tech_vertical", "timestamp"]
+    __properties: ClassVar[List[str]] = ["attacker_infrastructure", "attacker_infrastructure_frequency_3d", "c2_frequency_3d", "c2_location", "canary_cves", "canary_id", "canary_product", "canary_vendor", "category", "client_fingerprints", "cve", "dst_country", "event_id", "http", "payload", "payload_tlsh", "payload_tooling", "pre_exploitation_activity", "severity", "signature", "signature_id", "src_as_domain", "src_as_name", "src_asn", "src_country", "src_ip", "src_ip_freq_3d", "src_ip_freq_3d_canary", "src_ip_type_findings", "src_port", "tech_vertical", "timestamp"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -121,6 +123,12 @@ class ApiVulnCheckCanary(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of http
         if self.http:
             _dict['http'] = self.http.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in pre_exploitation_activity (list)
+        _items = []
+        if self.pre_exploitation_activity:
+            for _item_pre_exploitation_activity in self.pre_exploitation_activity:
+                _items.append(_item_pre_exploitation_activity.to_dict() if _item_pre_exploitation_activity is not None else None)
+            _dict['pre_exploitation_activity'] = _items
         return _dict
 
     @classmethod
@@ -150,6 +158,7 @@ class ApiVulnCheckCanary(BaseModel):
             "payload": obj.get("payload"),
             "payload_tlsh": obj.get("payload_tlsh"),
             "payload_tooling": obj.get("payload_tooling"),
+            "pre_exploitation_activity": [ApiPreExploitationRequest.from_dict(_item) for _item in obj["pre_exploitation_activity"]] if obj.get("pre_exploitation_activity") is not None else None,
             "severity": obj.get("severity"),
             "signature": obj.get("signature"),
             "signature_id": obj.get("signature_id"),

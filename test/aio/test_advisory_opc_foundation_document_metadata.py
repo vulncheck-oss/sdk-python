@@ -36,6 +36,9 @@ class TestAdvisoryOPCFoundationDocumentMetadata(unittest.TestCase):
         model = AdvisoryOPCFoundationDocumentMetadata()
         if include_optional:
             return AdvisoryOPCFoundationDocumentMetadata(
+                aggregate_severity = vulncheck_sdk.aio.models.advisory/aggregate_severity.advisory.AggregateSeverity(
+                    namespace = '', 
+                    text = '', ),
                 category = '',
                 csaf_version = '',
                 distribution = vulncheck_sdk.aio.models.advisory/opc_foundation_distribution.advisory.OPCFoundationDistribution(

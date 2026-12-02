@@ -50,7 +50,8 @@ class TestAdvisoryRemediationData(unittest.TestCase):
                     ],
                 restart_required = vulncheck_sdk.aio.models.advisory/restart_data.advisory.RestartData(
                     category = '', 
-                    details = '', )
+                    details = '', ),
+                url = ''
             )
         else:
             return AdvisoryRemediationData(

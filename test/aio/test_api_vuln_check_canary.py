@@ -77,6 +77,16 @@ class TestApiVulnCheckCanary(unittest.TestCase):
                 payload_tooling = [
                     ''
                     ],
+                pre_exploitation_activity = [
+                    vulncheck_sdk.aio.models.api/pre_exploitation_request.api.PreExploitationRequest(
+                        count = 56, 
+                        method = '', 
+                        path = '', 
+                        query = '', 
+                        src_ip = '', 
+                        status = 56, 
+                        timestamp = '', )
+                    ],
                 severity = 56,
                 signature = '',
                 signature_id = 56,

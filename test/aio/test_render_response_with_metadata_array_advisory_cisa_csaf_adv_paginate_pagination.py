@@ -76,6 +76,9 @@ class TestRenderResponseWithMetadataArrayAdvisoryCisaCsafAdvPaginatePagination(u
                     vulncheck_sdk.aio.models.advisory/cisa_csaf_adv.advisory.CisaCsafAdv(
                         csaf_json = vulncheck_sdk.aio.models.advisory/csaf.advisory.CSAF(
                             document = vulncheck_sdk.aio.models.advisory/document_metadata.advisory.DocumentMetadata(
+                                aggregate_severity = vulncheck_sdk.aio.models.advisory/aggregate_severity.advisory.AggregateSeverity(
+                                    namespace = '', 
+                                    text = '', ), 
                                 category = '', 
                                 csaf_version = '', 
                                 distribution = vulncheck_sdk.aio.models.advisory/csaf_distribution.advisory.CSAFDistribution(), 
@@ -190,7 +193,8 @@ class TestRenderResponseWithMetadataArrayAdvisoryCisaCsafAdvPaginatePagination(u
                                                 ], 
                                             restart_required = vulncheck_sdk.aio.models.advisory/restart_data.advisory.RestartData(
                                                 category = '', 
-                                                details = '', ), )
+                                                details = '', ), 
+                                            url = '', )
                                         ], 
                                     scores = [
                                         vulncheck_sdk.aio.models.advisory/csaf_score.advisory.CSAFScore(

@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **title** | **str** |  | [optional] 
 **type** | **str** |  | [optional] 
 **update_url** | **str** |  | [optional] 
+**updated_at** | **str** |  | [optional] 
 **updated_date** | [**AdvisoryAlmaDate**](AdvisoryAlmaDate.md) |  | [optional] 
 **updateinfo_id** | **str** |  | [optional] 
 **version** | **str** |  | [optional] 

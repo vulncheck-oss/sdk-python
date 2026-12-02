@@ -38,7 +38,9 @@ class TestAdvisoryCvrf(unittest.TestCase):
             return AdvisoryCvrf(
                 cve = [
                     ''
-                    ]
+                    ],
+                date_added = '',
+                updated_at = ''
             )
         else:
             return AdvisoryCvrf(
