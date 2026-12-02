@@ -36,7 +36,8 @@ class AdvisoryRemediationData(BaseModel):
     group_ids: Optional[List[StrictStr]] = None
     product_ids: Optional[List[StrictStr]] = None
     restart_required: Optional[AdvisoryRestartData] = None
-    __properties: ClassVar[List[str]] = ["category", "date", "details", "entitlements", "group_ids", "product_ids", "restart_required"]
+    url: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["category", "date", "details", "entitlements", "group_ids", "product_ids", "restart_required", "url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,7 +99,8 @@ class AdvisoryRemediationData(BaseModel):
             "entitlements": obj.get("entitlements"),
             "group_ids": obj.get("group_ids"),
             "product_ids": obj.get("product_ids"),
-            "restart_required": AdvisoryRestartData.from_dict(obj["restart_required"]) if obj.get("restart_required") is not None else None
+            "restart_required": AdvisoryRestartData.from_dict(obj["restart_required"]) if obj.get("restart_required") is not None else None,
+            "url": obj.get("url")
         })
         return _obj
 

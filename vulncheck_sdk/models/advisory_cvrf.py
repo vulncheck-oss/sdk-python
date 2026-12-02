@@ -29,7 +29,9 @@ class AdvisoryCvrf(BaseModel):
     advisory.Cvrf
     """ # noqa: E501
     cve: Optional[List[StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["cve"]
+    date_added: Optional[StrictStr] = None
+    updated_at: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["cve", "date_added", "updated_at"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,7 +84,9 @@ class AdvisoryCvrf(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cve": obj.get("cve")
+            "cve": obj.get("cve"),
+            "date_added": obj.get("date_added"),
+            "updated_at": obj.get("updated_at")
         })
         return _obj
 

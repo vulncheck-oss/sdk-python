@@ -36,6 +36,9 @@ class TestAdvisoryDocumentMetadata(unittest.TestCase):
         model = AdvisoryDocumentMetadata()
         if include_optional:
             return AdvisoryDocumentMetadata(
+                aggregate_severity = vulncheck_sdk.models.advisory/aggregate_severity.advisory.AggregateSeverity(
+                    namespace = '', 
+                    text = '', ),
                 category = '',
                 csaf_version = '',
                 distribution = vulncheck_sdk.models.advisory/csaf_distribution.advisory.CSAFDistribution(),

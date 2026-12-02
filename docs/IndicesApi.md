@@ -480,6 +480,7 @@ Method | HTTP request | Description
 [**index_vmware_get**](IndicesApi.md#index_vmware_get) | **GET** /v3/index/vmware | Return vulnerability data stored in index \&quot;vmware\&quot;
 [**index_voidsec_get**](IndicesApi.md#index_voidsec_get) | **GET** /v3/index/voidsec | Return vulnerability data stored in index \&quot;voidsec\&quot;
 [**index_vulncheck_attacker_infrastructure_get**](IndicesApi.md#index_vulncheck_attacker_infrastructure_get) | **GET** /v3/index/vulncheck-attacker-infrastructure | Return vulnerability data stored in index \&quot;vulncheck-attacker-infrastructure\&quot;
+[**index_vulncheck_c2_get**](IndicesApi.md#index_vulncheck_c2_get) | **GET** /v3/index/vulncheck-c2 | Return vulnerability data stored in index \&quot;vulncheck-c2\&quot;
 [**index_vulncheck_canaries10d_get**](IndicesApi.md#index_vulncheck_canaries10d_get) | **GET** /v3/index/vulncheck-canaries-10d | Return vulnerability data stored in index \&quot;vulncheck-canaries-10d\&quot;
 [**index_vulncheck_canaries30d_get**](IndicesApi.md#index_vulncheck_canaries30d_get) | **GET** /v3/index/vulncheck-canaries-30d | Return vulnerability data stored in index \&quot;vulncheck-canaries-30d\&quot;
 [**index_vulncheck_canaries3d_get**](IndicesApi.md#index_vulncheck_canaries3d_get) | **GET** /v3/index/vulncheck-canaries-3d | Return vulnerability data stored in index \&quot;vulncheck-canaries-3d\&quot;
@@ -66215,6 +66216,138 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
         pprint(api_response)
     except Exception as e:
         print("Exception when calling IndicesApi->index_vulncheck_attacker_infrastructure_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| set the page number of the response | [optional] 
+ **limit** | **int**| limit the number of findings in the response | [optional] 
+ **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
+ **start_cursor** | **str**| request server-side paging | [optional] 
+ **order** | **str**| direction of the sort | [optional] 
+ **sort** | **str**| field by which to sort the results | [optional] 
+ **ip** | **str**| Specify one or more IPv4 or IPv6 addresses (comma-delimited) | [optional] 
+ **hostname** | **str**| Match a string in the hostname | [optional] 
+ **port** | **str**| Port number | [optional] 
+ **asn** | **str**| Autonomous system number | [optional] 
+ **country** | **str**| Country name ISO-3166?? format | [optional] 
+ **country_code** | **str**| Country code in ISO-3166?? format | [optional] 
+ **classifications** | **str**| Match one or more classification values | [optional] 
+ **source** | **str**| Match one or more source values | [optional] 
+ **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
+ **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
+ **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
+ **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
+ **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
+ **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
+ **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
+
+### Return type
+
+[**RenderResponseWithMetadataArrayApiAttackerInfrastructurePaginatePagination**](RenderResponseWithMetadataArrayApiAttackerInfrastructurePaginatePagination.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **index_vulncheck_c2_get**
+> RenderResponseWithMetadataArrayApiAttackerInfrastructurePaginatePagination index_vulncheck_c2_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, ip=ip, hostname=hostname, port=port, asn=asn, country=country, country_code=country_code, classifications=classifications, source=source, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+
+Return vulnerability data stored in index \"vulncheck-c2\"
+
+### Overview
+This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-c2 index. \
+By default, a maximum of 100 documents are shown per page.
+
+**Index Description:** VulnCheck C2 Intelligence
+
+### Paging Over Large Data (cursor)
+In order to allow users to iterate over large index datasets, this endpoint provides a server-side
+"cursor" mechanism. To use the cursor, first call `GET /index/vulncheck-c2?start_cursor`, the response will
+have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
+`GET /index/vulncheck-c2?cursor=<next_cursor_id>`
+
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_with_metadata_array_api_attacker_infrastructure_paginate_pagination import RenderResponseWithMetadataArrayApiAttackerInfrastructurePaginatePagination
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.IndicesApi(api_client)
+    page = 56 # int | set the page number of the response (optional)
+    limit = 56 # int | limit the number of findings in the response (optional)
+    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
+    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
+    order = 'order_example' # str | direction of the sort (optional)
+    sort = 'sort_example' # str | field by which to sort the results (optional)
+    ip = 'ip_example' # str | Specify one or more IPv4 or IPv6 addresses (comma-delimited) (optional)
+    hostname = 'hostname_example' # str | Match a string in the hostname (optional)
+    port = 'port_example' # str | Port number (optional)
+    asn = 'asn_example' # str | Autonomous system number (optional)
+    country = 'country_example' # str | Country name ISO-3166?? format (optional)
+    country_code = 'country_code_example' # str | Country code in ISO-3166?? format (optional)
+    classifications = 'classifications_example' # str | Match one or more classification values (optional)
+    source = 'source_example' # str | Match one or more source values (optional)
+    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
+    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
+    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
+    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
+    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
+    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
+    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
+
+    try:
+        # Return vulnerability data stored in index \"vulncheck-c2\"
+        api_response = api_instance.index_vulncheck_c2_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, ip=ip, hostname=hostname, port=port, asn=asn, country=country, country_code=country_code, classifications=classifications, source=source, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+        print("The response of IndicesApi->index_vulncheck_c2_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IndicesApi->index_vulncheck_c2_get: %s\n" % e)
 ```
 
 

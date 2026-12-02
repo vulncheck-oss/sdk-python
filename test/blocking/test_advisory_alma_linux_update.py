@@ -80,6 +80,7 @@ class TestAdvisoryAlmaLinuxUpdate(unittest.TestCase):
                 title = '',
                 type = '',
                 update_url = '',
+                updated_at = '',
                 updated_date = vulncheck_sdk.models.advisory/alma_date.advisory.AlmaDate(
                     __date = 56, ),
                 updateinfo_id = '',

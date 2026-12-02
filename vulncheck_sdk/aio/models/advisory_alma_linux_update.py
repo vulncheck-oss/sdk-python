@@ -51,10 +51,11 @@ class AdvisoryAlmaLinuxUpdate(BaseModel):
     title: Optional[StrictStr] = None
     type: Optional[StrictStr] = None
     update_url: Optional[StrictStr] = None
+    updated_at: Optional[StrictStr] = None
     updated_date: Optional[AdvisoryAlmaDate] = None
     updateinfo_id: Optional[StrictStr] = None
     version: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["bs_repo_id", "cve", "date_added", "description", "fromstr", "id", "issued_date", "pkglist", "pushcount", "references", "release", "rights", "severity", "solution", "status", "summary", "title", "type", "update_url", "updated_date", "updateinfo_id", "version"]
+    __properties: ClassVar[List[str]] = ["bs_repo_id", "cve", "date_added", "description", "fromstr", "id", "issued_date", "pkglist", "pushcount", "references", "release", "rights", "severity", "solution", "status", "summary", "title", "type", "update_url", "updated_at", "updated_date", "updateinfo_id", "version"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -147,6 +148,7 @@ class AdvisoryAlmaLinuxUpdate(BaseModel):
             "title": obj.get("title"),
             "type": obj.get("type"),
             "update_url": obj.get("update_url"),
+            "updated_at": obj.get("updated_at"),
             "updated_date": AdvisoryAlmaDate.from_dict(obj["updated_date"]) if obj.get("updated_date") is not None else None,
             "updateinfo_id": obj.get("updateinfo_id"),
             "version": obj.get("version")

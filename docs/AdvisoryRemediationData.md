@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **group_ids** | **List[str]** |  | [optional] 
 **product_ids** | **List[str]** |  | [optional] 
 **restart_required** | [**AdvisoryRestartData**](AdvisoryRestartData.md) |  | [optional] 
+**url** | **str** |  | [optional] 
 
 ## Example
 

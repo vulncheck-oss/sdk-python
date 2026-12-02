@@ -37,6 +37,9 @@ class TestAdvisoryOPCFoundationRef(unittest.TestCase):
         if include_optional:
             return AdvisoryOPCFoundationRef(
                 document = vulncheck_sdk.models.advisory/opc_foundation_document_metadata.advisory.OPCFoundationDocumentMetadata(
+                    aggregate_severity = vulncheck_sdk.models.advisory/aggregate_severity.advisory.AggregateSeverity(
+                        namespace = '', 
+                        text = '', ), 
                     category = '', 
                     csaf_version = '', 
                     distribution = vulncheck_sdk.models.advisory/opc_foundation_distribution.advisory.OPCFoundationDistribution(
@@ -170,7 +173,8 @@ class TestAdvisoryOPCFoundationRef(unittest.TestCase):
                                     ], 
                                 restart_required = vulncheck_sdk.models.advisory/restart_data.advisory.RestartData(
                                     category = '', 
-                                    details = '', ), )
+                                    details = '', ), 
+                                url = '', )
                             ], 
                         scores = [
                             vulncheck_sdk.models.advisory/csaf_score.advisory.CSAFScore(

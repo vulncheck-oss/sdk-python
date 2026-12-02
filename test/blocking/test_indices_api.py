@@ -3359,6 +3359,13 @@ class TestIndicesApi(unittest.TestCase):
         """
         pass
 
+    def test_index_vulncheck_c2_get(self) -> None:
+        """Test case for index_vulncheck_c2_get
+
+        Return vulnerability data stored in index \"vulncheck-c2\"
+        """
+        pass
+
     def test_index_vulncheck_canaries10d_get(self) -> None:
         """Test case for index_vulncheck_canaries10d_get
 

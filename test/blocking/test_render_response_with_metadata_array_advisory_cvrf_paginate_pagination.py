@@ -76,7 +76,9 @@ class TestRenderResponseWithMetadataArrayAdvisoryCvrfPaginatePagination(unittest
                     vulncheck_sdk.models.advisory/cvrf.advisory.Cvrf(
                         cve = [
                             ''
-                            ], )
+                            ], 
+                        date_added = '', 
+                        updated_at = '', )
                     ]
             )
         else:

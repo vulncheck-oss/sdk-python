@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from vulncheck_sdk.models.advisory_aggregate_severity import AdvisoryAggregateSeverity
 from vulncheck_sdk.models.advisory_csaf_note import AdvisoryCSAFNote
 from vulncheck_sdk.models.advisory_csaf_reference import AdvisoryCSAFReference
 from vulncheck_sdk.models.advisory_publisher import AdvisoryPublisher
@@ -32,6 +33,7 @@ class AdvisoryDocumentMetadata(BaseModel):
     """
     Document contains metadata about the CSAF document itself.  https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html#321-document-property
     """ # noqa: E501
+    aggregate_severity: Optional[AdvisoryAggregateSeverity] = None
     category: Optional[StrictStr] = None
     csaf_version: Optional[StrictStr] = None
     distribution: Optional[Dict[str, Any]] = Field(default=None, description="advisory.CSAFDistribution")
@@ -39,9 +41,9 @@ class AdvisoryDocumentMetadata(BaseModel):
     notes: Optional[List[AdvisoryCSAFNote]] = Field(default=None, description="used by ncsc")
     publisher: Optional[AdvisoryPublisher] = None
     references: Optional[List[AdvisoryCSAFReference]] = None
-    title: Optional[StrictStr] = Field(default=None, description="Aggregate severity is a vehicle that is provided by the document producer to convey the urgency and criticality with which the one or more vulnerabilities reported should be addressed.")
+    title: Optional[StrictStr] = None
     tracking: Optional[AdvisoryTracking] = None
-    __properties: ClassVar[List[str]] = ["category", "csaf_version", "distribution", "lang", "notes", "publisher", "references", "title", "tracking"]
+    __properties: ClassVar[List[str]] = ["aggregate_severity", "category", "csaf_version", "distribution", "lang", "notes", "publisher", "references", "title", "tracking"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +84,9 @@ class AdvisoryDocumentMetadata(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of aggregate_severity
+        if self.aggregate_severity:
+            _dict['aggregate_severity'] = self.aggregate_severity.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in notes (list)
         _items = []
         if self.notes:
@@ -112,6 +117,7 @@ class AdvisoryDocumentMetadata(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "aggregate_severity": AdvisoryAggregateSeverity.from_dict(obj["aggregate_severity"]) if obj.get("aggregate_severity") is not None else None,
             "category": obj.get("category"),
             "csaf_version": obj.get("csaf_version"),
             "distribution": obj.get("distribution"),

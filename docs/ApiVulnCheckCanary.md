@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **payload** | **str** |  | [optional] 
 **payload_tlsh** | **str** |  | [optional] 
 **payload_tooling** | **List[str]** |  | [optional] 
+**pre_exploitation_activity** | [**List[ApiPreExploitationRequest]**](ApiPreExploitationRequest.md) | PreExploitationActivity is up to 10 of the attacking IP&#39;s most recent HTTP requests to the canary in the hour before this event, oldest first. | [optional] 
 **severity** | **int** |  | [optional] 
 **signature** | **str** |  | [optional] 
 **signature_id** | **int** |  | [optional] 

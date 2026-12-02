@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 # Define package exports
 __all__ = [
@@ -65,6 +65,7 @@ __all__ = [
     "AdvisoryAffectedProduct",
     "AdvisoryAffectedRel",
     "AdvisoryAffectedUbuntuPackage",
+    "AdvisoryAggregateSeverity",
     "AdvisoryAlephResearch",
     "AdvisoryAlibaba",
     "AdvisoryAlmaDate",
@@ -791,6 +792,8 @@ __all__ = [
     "AdvisoryWolfiPackage",
     "AdvisoryWolfiSecFix",
     "AdvisoryWordfence",
+    "AdvisoryWordfenceSoftware",
+    "AdvisoryWordfenceVersionRange",
     "AdvisoryXDB",
     "AdvisoryXen",
     "AdvisoryXerox",
@@ -889,6 +892,7 @@ __all__ = [
     "ApiOSSPackageResearchAttributes",
     "ApiOSSPackageVulnerability",
     "ApiPackage",
+    "ApiPreExploitationRequest",
     "ApiReference",
     "ApiRelatedAttackPattern",
     "ApiSSVC",
@@ -1485,6 +1489,7 @@ from vulncheck_sdk.aio.models.advisory_affected_file import AdvisoryAffectedFile
 from vulncheck_sdk.aio.models.advisory_affected_product import AdvisoryAffectedProduct as AdvisoryAffectedProduct
 from vulncheck_sdk.aio.models.advisory_affected_rel import AdvisoryAffectedRel as AdvisoryAffectedRel
 from vulncheck_sdk.aio.models.advisory_affected_ubuntu_package import AdvisoryAffectedUbuntuPackage as AdvisoryAffectedUbuntuPackage
+from vulncheck_sdk.aio.models.advisory_aggregate_severity import AdvisoryAggregateSeverity as AdvisoryAggregateSeverity
 from vulncheck_sdk.aio.models.advisory_aleph_research import AdvisoryAlephResearch as AdvisoryAlephResearch
 from vulncheck_sdk.aio.models.advisory_alibaba import AdvisoryAlibaba as AdvisoryAlibaba
 from vulncheck_sdk.aio.models.advisory_alma_date import AdvisoryAlmaDate as AdvisoryAlmaDate
@@ -2211,6 +2216,8 @@ from vulncheck_sdk.aio.models.advisory_wolfi import AdvisoryWolfi as AdvisoryWol
 from vulncheck_sdk.aio.models.advisory_wolfi_package import AdvisoryWolfiPackage as AdvisoryWolfiPackage
 from vulncheck_sdk.aio.models.advisory_wolfi_sec_fix import AdvisoryWolfiSecFix as AdvisoryWolfiSecFix
 from vulncheck_sdk.aio.models.advisory_wordfence import AdvisoryWordfence as AdvisoryWordfence
+from vulncheck_sdk.aio.models.advisory_wordfence_software import AdvisoryWordfenceSoftware as AdvisoryWordfenceSoftware
+from vulncheck_sdk.aio.models.advisory_wordfence_version_range import AdvisoryWordfenceVersionRange as AdvisoryWordfenceVersionRange
 from vulncheck_sdk.aio.models.advisory_xdb import AdvisoryXDB as AdvisoryXDB
 from vulncheck_sdk.aio.models.advisory_xen import AdvisoryXen as AdvisoryXen
 from vulncheck_sdk.aio.models.advisory_xerox import AdvisoryXerox as AdvisoryXerox
@@ -2309,6 +2316,7 @@ from vulncheck_sdk.aio.models.api_oss_package_hash_info import ApiOSSPackageHash
 from vulncheck_sdk.aio.models.api_oss_package_research_attributes import ApiOSSPackageResearchAttributes as ApiOSSPackageResearchAttributes
 from vulncheck_sdk.aio.models.api_oss_package_vulnerability import ApiOSSPackageVulnerability as ApiOSSPackageVulnerability
 from vulncheck_sdk.aio.models.api_package import ApiPackage as ApiPackage
+from vulncheck_sdk.aio.models.api_pre_exploitation_request import ApiPreExploitationRequest as ApiPreExploitationRequest
 from vulncheck_sdk.aio.models.api_reference import ApiReference as ApiReference
 from vulncheck_sdk.aio.models.api_related_attack_pattern import ApiRelatedAttackPattern as ApiRelatedAttackPattern
 from vulncheck_sdk.aio.models.api_ssvc import ApiSSVC as ApiSSVC

@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from vulncheck_sdk.aio.models.advisory_wordfence_software import AdvisoryWordfenceSoftware
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,17 +30,22 @@ class AdvisoryWordfence(BaseModel):
     advisory.Wordfence
     """ # noqa: E501
     affected: Optional[List[StrictStr]] = None
+    credit: Optional[List[StrictStr]] = Field(default=None, description="Credit lists the crediting researchers (0..n). Omitted when empty.")
     cve: Optional[List[StrictStr]] = None
+    cvss_rating: Optional[StrictStr] = Field(default=None, description="CVSSRating is the feed's textual severity (e.g. \"High\").")
     cvss_score: Optional[StrictStr] = None
     cvss_vector: Optional[StrictStr] = None
+    cwe: Optional[StrictStr] = Field(default=None, description="CWE is the feed's cwe.id (e.g. \"CWE-22\").")
     date_added: Optional[StrictStr] = None
     fixed: Optional[List[StrictStr]] = None
+    id: Optional[StrictStr] = Field(default=None, description="ID is the feed's stable vulnerability id. UUID keys on it.")
     references: Optional[List[StrictStr]] = None
+    software: Optional[List[AdvisoryWordfenceSoftware]] = Field(default=None, description="Software carries the full per-product structure. Affected/Fixed are a flattened view of it; Software is the source of truth for multi-product records.")
     summary: Optional[StrictStr] = None
     title: Optional[StrictStr] = None
     updated_at: Optional[StrictStr] = None
     url: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["affected", "cve", "cvss_score", "cvss_vector", "date_added", "fixed", "references", "summary", "title", "updated_at", "url"]
+    __properties: ClassVar[List[str]] = ["affected", "credit", "cve", "cvss_rating", "cvss_score", "cvss_vector", "cwe", "date_added", "fixed", "id", "references", "software", "summary", "title", "updated_at", "url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +86,12 @@ class AdvisoryWordfence(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in software (list)
+        _items = []
+        if self.software:
+            for _item_software in self.software:
+                _items.append(_item_software.to_dict() if _item_software is not None else None)
+            _dict['software'] = _items
         return _dict
 
     @classmethod
@@ -93,12 +105,17 @@ class AdvisoryWordfence(BaseModel):
 
         _obj = cls.model_validate({
             "affected": obj.get("affected"),
+            "credit": obj.get("credit"),
             "cve": obj.get("cve"),
+            "cvss_rating": obj.get("cvss_rating"),
             "cvss_score": obj.get("cvss_score"),
             "cvss_vector": obj.get("cvss_vector"),
+            "cwe": obj.get("cwe"),
             "date_added": obj.get("date_added"),
             "fixed": obj.get("fixed"),
+            "id": obj.get("id"),
             "references": obj.get("references"),
+            "software": [AdvisoryWordfenceSoftware.from_dict(_item) for _item in obj["software"]] if obj.get("software") is not None else None,
             "summary": obj.get("summary"),
             "title": obj.get("title"),
             "updated_at": obj.get("updated_at"),
