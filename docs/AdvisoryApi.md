@@ -9,11 +9,12 @@ Method | HTTP request | Description
 
 
 # **v4_list_advisory_feeds**
-> SearchV4ListFeedReturnValue v4_list_advisory_feeds()
+> SearchV4ListFeedReturnValue v4_list_advisory_feeds(view=view)
 
 List advisory feeds
 
-Return the advisory feed names your subscription includes
+Return the advisory feeds your subscription includes, each with its name, a short title and an href.
+With view=full, each feed also carries description, its prose description.
 
 ### Example
 
@@ -46,10 +47,11 @@ configuration.api_key['Bearer'] = os.environ["API_KEY"]
 with vulncheck_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vulncheck_sdk.AdvisoryApi(api_client)
+    view = 'basic' # str | basic (default) lists each feed's name, title and href; full adds description, the feed's prose description (optional) (default to 'basic')
 
     try:
         # List advisory feeds
-        api_response = api_instance.v4_list_advisory_feeds()
+        api_response = api_instance.v4_list_advisory_feeds(view=view)
         print("The response of AdvisoryApi->v4_list_advisory_feeds:\n")
         pprint(api_response)
     except Exception as e:
@@ -60,7 +62,10 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **str**| basic (default) lists each feed&#39;s name, title and href; full adds description, the feed&#39;s prose description | [optional] [default to &#39;basic&#39;]
 
 ### Return type
 

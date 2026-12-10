@@ -16,7 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
+from pydantic import Field, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from vulncheck_sdk.models.backup_backup_response import BackupBackupResponse
 from vulncheck_sdk.models.backup_list_backups_response import BackupListBackupsResponse
@@ -315,6 +316,7 @@ class BackupApi:
     @validate_call
     def v4_list_backups(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each feed's name, title and href; full adds description, the feed's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -330,8 +332,10 @@ class BackupApi:
     ) -> BackupListBackupsResponse:
         """List available backups
 
-        Returns the list of advisory feeds for which a backup can be requested
+        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
 
+        :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -355,6 +359,7 @@ class BackupApi:
         """ # noqa: E501
 
         _param = self._v4_list_backups_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -363,6 +368,7 @@ class BackupApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BackupListBackupsResponse",
+            '400': "str",
             '401': "str",
             '503': "str",
         }
@@ -380,6 +386,7 @@ class BackupApi:
     @validate_call
     def v4_list_backups_with_http_info(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each feed's name, title and href; full adds description, the feed's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -395,8 +402,10 @@ class BackupApi:
     ) -> ApiResponse[BackupListBackupsResponse]:
         """List available backups
 
-        Returns the list of advisory feeds for which a backup can be requested
+        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
 
+        :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -420,6 +429,7 @@ class BackupApi:
         """ # noqa: E501
 
         _param = self._v4_list_backups_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -428,6 +438,7 @@ class BackupApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BackupListBackupsResponse",
+            '400': "str",
             '401': "str",
             '503': "str",
         }
@@ -445,6 +456,7 @@ class BackupApi:
     @validate_call
     def v4_list_backups_without_preload_content(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each feed's name, title and href; full adds description, the feed's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -460,8 +472,10 @@ class BackupApi:
     ) -> RESTResponseType:
         """List available backups
 
-        Returns the list of advisory feeds for which a backup can be requested
+        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
 
+        :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -485,6 +499,7 @@ class BackupApi:
         """ # noqa: E501
 
         _param = self._v4_list_backups_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -493,6 +508,7 @@ class BackupApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "BackupListBackupsResponse",
+            '400': "str",
             '401': "str",
             '503': "str",
         }
@@ -505,6 +521,7 @@ class BackupApi:
 
     def _v4_list_backups_serialize(
         self,
+        view,
         _request_auth,
         _content_type,
         _headers,
@@ -530,6 +547,10 @@ class BackupApi:
 
         # process the path parameters
         # process the query parameters
+        if view is not None:
+            
+            _query_params.append(('view', view))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

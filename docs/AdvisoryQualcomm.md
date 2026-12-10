@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **chipsets** | **List[str]** |  | [optional] 
 **cve** | **List[str]** |  | [optional] 
+**cvss_vector** | **str** |  | [optional] 
 **date_added** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 
 **score** | **str** |  | [optional] 

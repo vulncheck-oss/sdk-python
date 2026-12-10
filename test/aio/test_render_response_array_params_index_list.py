@@ -41,7 +41,8 @@ class TestRenderResponseArrayParamsIndexList(unittest.TestCase):
                     vulncheck_sdk.aio.models.params/index_list.params.IndexList(
                         description = '', 
                         href = '', 
-                        name = '', )
+                        name = '', 
+                        title = '', )
                     ]
             )
         else:

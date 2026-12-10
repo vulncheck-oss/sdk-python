@@ -41,10 +41,12 @@ class TestAdvisoryMetaData(unittest.TestCase):
                         href = '', 
                         id = '', 
                         title = '', ), 
-                    cve = vulncheck_sdk.models.advisory/oval_cve.advisory.OvalCVE(
-                        href = '', 
-                        id = '', 
-                        title = '', ), 
+                    cve = [
+                        vulncheck_sdk.models.advisory/oval_cve.advisory.OvalCVE(
+                            href = '', 
+                            id = '', 
+                            title = '', )
+                        ], 
                     issued = vulncheck_sdk.models.issued.issued(), 
                     severity = '', 
                     updated = vulncheck_sdk.models.updated.updated(), ),

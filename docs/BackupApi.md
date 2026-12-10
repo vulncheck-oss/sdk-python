@@ -91,11 +91,12 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v4_list_backups**
-> BackupListBackupsResponse v4_list_backups()
+> BackupListBackupsResponse v4_list_backups(view=view)
 
 List available backups
 
-Returns the list of advisory feeds for which a backup can be requested
+Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href.
+With view=full, each feed also carries description, its prose description.
 
 ### Example
 
@@ -128,10 +129,11 @@ configuration.api_key['Bearer'] = os.environ["API_KEY"]
 with vulncheck_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vulncheck_sdk.BackupApi(api_client)
+    view = 'basic' # str | basic (default) lists each feed's name, title and href; full adds description, the feed's prose description (optional) (default to 'basic')
 
     try:
         # List available backups
-        api_response = api_instance.v4_list_backups()
+        api_response = api_instance.v4_list_backups(view=view)
         print("The response of BackupApi->v4_list_backups:\n")
         pprint(api_response)
     except Exception as e:
@@ -142,7 +144,10 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **str**| basic (default) lists each feed&#39;s name, title and href; full adds description, the feed&#39;s prose description | [optional] [default to &#39;basic&#39;]
 
 ### Return type
 
@@ -162,6 +167,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **503** | Service Unavailable |  -  |
 

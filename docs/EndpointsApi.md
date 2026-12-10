@@ -17,14 +17,20 @@ Method | HTTP request | Description
 [**search_cpe_get**](EndpointsApi.md#search_cpe_get) | **GET** /v3/search/cpe | Return CPEs and associated CPEs by searching CPE fields
 [**search_cve_get**](EndpointsApi.md#search_cve_get) | **GET** /v3/search/cve | Search all indices for a CVE
 [**tags_vulncheck_c2_get**](EndpointsApi.md#tags_vulncheck_c2_get) | **GET** /v3/tags/vulncheck-c2 | Retrieve a list of C2 IP addresses
+[**target_intel_rescan_get**](EndpointsApi.md#target_intel_rescan_get) | **GET** /v3/target-intel/rescan | List your organization&#39;s Target Intelligence rescan requests
+[**target_intel_rescan_id_get**](EndpointsApi.md#target_intel_rescan_id_get) | **GET** /v3/target-intel/rescan/{id} | Report the status of a Target Intelligence rescan request
+[**target_intel_rescan_post**](EndpointsApi.md#target_intel_rescan_post) | **POST** /v3/target-intel/rescan | Request a rescan of Target Intelligence targets
 
 
 # **backup_get**
-> RenderResponseArrayParamsIndexBackupList backup_get()
+> RenderResponseArrayParamsIndexBackupList backup_get(view=view)
 
 Return a list of indexes with backup and endpoint links
 
-Return a list of indexes with backup and endpoint links that the user has access to
+Return a list of indexes with backup and endpoint links that the user has access to.
+Each index has a name, a short title and an href. With view=full, description is the index's prose description: what one record is, where the data comes from and what is in it.
+With view=basic, description repeats the title for existing callers; it is deprecated there, so read title instead.
+Any other query parameter, or any other view, is rejected with 400.
 
 ### Example
 
@@ -57,10 +63,11 @@ configuration.api_key['Bearer'] = os.environ["API_KEY"]
 with vulncheck_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vulncheck_sdk.EndpointsApi(api_client)
+    view = 'basic' # str | basic (default) lists each index's name, title and href; full adds description, the index's prose description (optional) (default to 'basic')
 
     try:
         # Return a list of indexes with backup and endpoint links
-        api_response = api_instance.backup_get()
+        api_response = api_instance.backup_get(view=view)
         print("The response of EndpointsApi->backup_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -71,7 +78,10 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **str**| basic (default) lists each index&#39;s name, title and href; full adds description, the index&#39;s prose description | [optional] [default to &#39;basic&#39;]
 
 ### Return type
 
@@ -91,6 +101,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**400** | Bad Request |  -  |
 **404** | Not Found |  -  |
 **500** | Internal Server Error |  -  |
 
@@ -338,11 +349,14 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **index_get**
-> RenderResponseArrayParamsIndexList index_get()
+> RenderResponseArrayParamsIndexList index_get(view=view)
 
 Return a list of available indexes with endpoint links
 
-Return a list of available indexes with endpoint links that the user has access to
+Return a list of available indexes with endpoint links that the user has access to.
+Each index has a name, a short title and an href. With view=full, description is the index's prose description: what one record is, where the data comes from and what is in it.
+With view=basic, description repeats the title for existing callers; it is deprecated there, so read title instead.
+Any other query parameter, or any other view, is rejected with 400.
 
 ### Example
 
@@ -375,10 +389,11 @@ configuration.api_key['Bearer'] = os.environ["API_KEY"]
 with vulncheck_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vulncheck_sdk.EndpointsApi(api_client)
+    view = 'basic' # str | basic (default) lists each index's name, title and href; full adds description, the index's prose description (optional) (default to 'basic')
 
     try:
         # Return a list of available indexes with endpoint links
-        api_response = api_instance.index_get()
+        api_response = api_instance.index_get(view=view)
         print("The response of EndpointsApi->index_get:\n")
         pprint(api_response)
     except Exception as e:
@@ -389,7 +404,10 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **str**| basic (default) lists each index&#39;s name, title and href; full adds description, the index&#39;s prose description | [optional] [default to &#39;basic&#39;]
 
 ### Return type
 
@@ -409,6 +427,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**400** | Bad Request |  -  |
 **404** | Not Found |  -  |
 **500** | Internal Server Error |  -  |
 
@@ -1070,6 +1089,259 @@ Name | Type | Description  | Notes
 **200** | OK |  -  |
 **404** | Not Found |  -  |
 **500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **target_intel_rescan_get**
+> RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination target_intel_rescan_get(page=page, limit=limit)
+
+List your organization's Target Intelligence rescan requests
+
+Lists the rescan requests made by your organization, newest first, each with the status that GET /target-intel/rescan/{id} reports for it. Requires the Target Intel subscription; trials are not eligible.
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_with_metadata_array_v3controllers_target_intel_rescan_status_response_paginate_pagination import RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.EndpointsApi(api_client)
+    page = 56 # int | page number, from 1 (optional)
+    limit = 100 # int | requests per page, 1 to 500 (optional) (default to 100)
+
+    try:
+        # List your organization's Target Intelligence rescan requests
+        api_response = api_instance.target_intel_rescan_get(page=page, limit=limit)
+        print("The response of EndpointsApi->target_intel_rescan_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling EndpointsApi->target_intel_rescan_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| page number, from 1 | [optional] 
+ **limit** | **int**| requests per page, 1 to 500 | [optional] [default to 100]
+
+### Return type
+
+[**RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination**](RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Bad Request |  -  |
+**401** | Unauthorized |  -  |
+**402** | Payment Required |  -  |
+**503** | Service Unavailable |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **target_intel_rescan_id_get**
+> RenderResponseV3controllersTargetIntelRescanStatusResponse target_intel_rescan_id_get(id)
+
+Report the status of a Target Intelligence rescan request
+
+Reports how far a rescan request made by your organization has got, worked out from the target-intel index: a target is completed once the index holds records carrying the request's id within it; it stays queued until then, becomes no_response once the wait window has passed with nothing in it answering, and stale once your organization has requested the same target again. The records themselves (the open ip:ports found) are paged from GET /index/target-intel?scan_id=<id>. Results reach the index with the daily export, so a completed scan can take more than a day to show. Requires the Target Intel subscription; trials are not eligible.
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_v3controllers_target_intel_rescan_status_response import RenderResponseV3controllersTargetIntelRescanStatusResponse
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.EndpointsApi(api_client)
+    id = 'id_example' # str | Rescan request id
+
+    try:
+        # Report the status of a Target Intelligence rescan request
+        api_response = api_instance.target_intel_rescan_id_get(id)
+        print("The response of EndpointsApi->target_intel_rescan_id_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling EndpointsApi->target_intel_rescan_id_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| Rescan request id | 
+
+### Return type
+
+[**RenderResponseV3controllersTargetIntelRescanStatusResponse**](RenderResponseV3controllersTargetIntelRescanStatusResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**402** | Payment Required |  -  |
+**404** | Not Found |  -  |
+**503** | Service Unavailable |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **target_intel_rescan_post**
+> RenderResponseV3controllersTargetIntelRescanResponse target_intel_rescan_post(target_intel_rescan_post_request)
+
+Request a rescan of Target Intelligence targets
+
+Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_v3controllers_target_intel_rescan_response import RenderResponseV3controllersTargetIntelRescanResponse
+from vulncheck_sdk.models.target_intel_rescan_post_request import TargetIntelRescanPostRequest
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.EndpointsApi(api_client)
+    target_intel_rescan_post_request = vulncheck_sdk.TargetIntelRescanPostRequest() # TargetIntelRescanPostRequest | Targets to rescan
+
+    try:
+        # Request a rescan of Target Intelligence targets
+        api_response = api_instance.target_intel_rescan_post(target_intel_rescan_post_request)
+        print("The response of EndpointsApi->target_intel_rescan_post:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling EndpointsApi->target_intel_rescan_post: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **target_intel_rescan_post_request** | [**TargetIntelRescanPostRequest**](TargetIntelRescanPostRequest.md)| Targets to rescan | 
+
+### Return type
+
+[**RenderResponseV3controllersTargetIntelRescanResponse**](RenderResponseV3controllersTargetIntelRescanResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted |  -  |
+**400** | Bad Request |  -  |
+**401** | Unauthorized |  -  |
+**402** | Payment Required |  -  |
+**429** | Too Many Requests |  -  |
+**503** | Service Unavailable |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

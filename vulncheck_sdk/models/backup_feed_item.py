@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,9 +30,11 @@ class BackupFeedItem(BaseModel):
     """ # noqa: E501
     available: Optional[StrictBool] = None
     backup_written_at: Optional[StrictStr] = None
+    description: Optional[StrictStr] = Field(default=None, description="With view=full, the feed's prose description: where the data comes from and what is in it. Left out with view=basic, and for a feed without one")
     href: Optional[StrictStr] = None
-    name: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["available", "backup_written_at", "href", "name"]
+    name: Optional[StrictStr] = Field(default=None, description="Feed name, as used in /v4/backup/{index}")
+    title: Optional[StrictStr] = Field(default=None, description="Short human-readable title of the feed; left out for a feed without one")
+    __properties: ClassVar[List[str]] = ["available", "backup_written_at", "description", "href", "name", "title"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,8 +89,10 @@ class BackupFeedItem(BaseModel):
         _obj = cls.model_validate({
             "available": obj.get("available"),
             "backup_written_at": obj.get("backup_written_at"),
+            "description": obj.get("description"),
             "href": obj.get("href"),
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "title": obj.get("title")
         })
         return _obj
 

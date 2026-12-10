@@ -42,6 +42,7 @@ class TestAdvisoryQualcomm(unittest.TestCase):
                 cve = [
                     ''
                     ],
+                cvss_vector = '',
                 date_added = '',
                 description = '',
                 score = '',

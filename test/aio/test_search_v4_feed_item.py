@@ -38,7 +38,8 @@ class TestSearchV4FeedItem(unittest.TestCase):
             return SearchV4FeedItem(
                 description = '',
                 href = '',
-                name = ''
+                name = '',
+                title = ''
             )
         else:
             return SearchV4FeedItem(

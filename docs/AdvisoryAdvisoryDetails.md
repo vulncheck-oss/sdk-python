@@ -7,7 +7,7 @@ advisory.AdvisoryDetails
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **bugzilla** | [**AdvisoryBugzilla**](AdvisoryBugzilla.md) |  | [optional] 
-**cve** | [**AdvisoryOvalCVE**](AdvisoryOvalCVE.md) |  | [optional] 
+**cve** | [**List[AdvisoryOvalCVE]**](AdvisoryOvalCVE.md) |  | [optional] 
 **issued** | **object** | advisory.Issued | [optional] 
 **severity** | **str** |  | [optional] 
 **updated** | **object** | advisory.Updated | [optional] 

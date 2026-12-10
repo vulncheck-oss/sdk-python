@@ -40,10 +40,12 @@ class TestAdvisoryAdvisoryDetails(unittest.TestCase):
                     href = '', 
                     id = '', 
                     title = '', ),
-                cve = vulncheck_sdk.aio.models.advisory/oval_cve.advisory.OvalCVE(
-                    href = '', 
-                    id = '', 
-                    title = '', ),
+                cve = [
+                    vulncheck_sdk.aio.models.advisory/oval_cve.advisory.OvalCVE(
+                        href = '', 
+                        id = '', 
+                        title = '', )
+                    ],
                 issued = None,
                 severity = '',
                 updated = None

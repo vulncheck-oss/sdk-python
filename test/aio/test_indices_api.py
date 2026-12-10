@@ -881,6 +881,13 @@ class TestIndicesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_index_cloudlinux_get(self) -> None:
+        """Test case for index_cloudlinux_get
+
+        Return vulnerability data stored in index \"cloudlinux\"
+        """
+        pass
+
     async def test_index_cloudvulndb_get(self) -> None:
         """Test case for index_cloudvulndb_get
 
@@ -962,6 +969,13 @@ class TestIndicesApi(unittest.IsolatedAsyncioTestCase):
         """Test case for index_coreimpact_get
 
         Return vulnerability data stored in index \"coreimpact\"
+        """
+        pass
+
+    async def test_index_corretto_get(self) -> None:
+        """Test case for index_corretto_get
+
+        Return vulnerability data stored in index \"corretto\"
         """
         pass
 
@@ -1672,6 +1686,13 @@ class TestIndicesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
+    async def test_index_ibexa_get(self) -> None:
+        """Test case for index_ibexa_get
+
+        Return vulnerability data stored in index \"ibexa\"
+        """
+        pass
+
     async def test_index_ibm_get(self) -> None:
         """Test case for index_ibm_get
 
@@ -1935,6 +1956,13 @@ class TestIndicesApi(unittest.IsolatedAsyncioTestCase):
         """Test case for index_lg_get
 
         Return vulnerability data stored in index \"lg\"
+        """
+        pass
+
+    async def test_index_liberica_get(self) -> None:
+        """Test case for index_liberica_get
+
+        Return vulnerability data stored in index \"liberica\"
         """
         pass
 

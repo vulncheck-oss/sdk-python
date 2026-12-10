@@ -40,7 +40,8 @@ class TestSearchV4ListFeedReturnValue(unittest.TestCase):
                     vulncheck_sdk.models.search/v4_feed_item.search.V4FeedItem(
                         description = '', 
                         href = '', 
-                        name = '', )
+                        name = '', 
+                        title = '', )
                     ]
             )
         else:
