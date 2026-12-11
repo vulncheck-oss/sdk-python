@@ -6,9 +6,10 @@ params.IndexBackupList
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**description** | **str** |  | [optional] 
+**description** | **str** | With view&#x3D;full, the index&#39;s full prose description: what one record is, where the data comes from and what is in it. With view&#x3D;basic, the index&#39;s title, the same as title: deprecated, use title; it will be left out of view&#x3D;basic. | [optional] 
 **href** | **str** | Href API endpoint URI to detailed backup information | [optional] 
-**name** | **str** |  | [optional] 
+**name** | **str** | Index name, as used in /v3/backup/{index} | [optional] 
+**title** | **str** | Short human-readable title of the index | [optional] 
 
 ## Example
 

@@ -31,7 +31,7 @@ class AdvisoryAdvisoryDetails(BaseModel):
     advisory.AdvisoryDetails
     """ # noqa: E501
     bugzilla: Optional[AdvisoryBugzilla] = None
-    cve: Optional[AdvisoryOvalCVE] = None
+    cve: Optional[List[AdvisoryOvalCVE]] = None
     issued: Optional[Dict[str, Any]] = Field(default=None, description="advisory.Issued")
     severity: Optional[StrictStr] = None
     updated: Optional[Dict[str, Any]] = Field(default=None, description="advisory.Updated")
@@ -79,9 +79,12 @@ class AdvisoryAdvisoryDetails(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of bugzilla
         if self.bugzilla:
             _dict['bugzilla'] = self.bugzilla.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of cve
+        # override the default output from pydantic by calling `to_dict()` of each item in cve (list)
+        _items = []
         if self.cve:
-            _dict['cve'] = self.cve.to_dict()
+            for _item_cve in self.cve:
+                _items.append(_item_cve.to_dict() if _item_cve is not None else None)
+            _dict['cve'] = _items
         return _dict
 
     @classmethod
@@ -95,7 +98,7 @@ class AdvisoryAdvisoryDetails(BaseModel):
 
         _obj = cls.model_validate({
             "bugzilla": AdvisoryBugzilla.from_dict(obj["bugzilla"]) if obj.get("bugzilla") is not None else None,
-            "cve": AdvisoryOvalCVE.from_dict(obj["cve"]) if obj.get("cve") is not None else None,
+            "cve": [AdvisoryOvalCVE.from_dict(_item) for _item in obj["cve"]] if obj.get("cve") is not None else None,
             "issued": obj.get("issued"),
             "severity": obj.get("severity"),
             "updated": obj.get("updated")

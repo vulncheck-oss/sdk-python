@@ -30,12 +30,13 @@ class AdvisoryQualcomm(BaseModel):
     """ # noqa: E501
     chipsets: Optional[List[StrictStr]] = None
     cve: Optional[List[StrictStr]] = None
+    cvss_vector: Optional[StrictStr] = None
     date_added: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
     score: Optional[StrictStr] = None
     title: Optional[StrictStr] = None
     url: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["chipsets", "cve", "date_added", "description", "score", "title", "url"]
+    __properties: ClassVar[List[str]] = ["chipsets", "cve", "cvss_vector", "date_added", "description", "score", "title", "url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +91,7 @@ class AdvisoryQualcomm(BaseModel):
         _obj = cls.model_validate({
             "chipsets": obj.get("chipsets"),
             "cve": obj.get("cve"),
+            "cvss_vector": obj.get("cvss_vector"),
             "date_added": obj.get("date_added"),
             "description": obj.get("description"),
             "score": obj.get("score"),

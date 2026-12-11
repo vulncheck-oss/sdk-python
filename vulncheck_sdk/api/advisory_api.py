@@ -16,7 +16,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from vulncheck_sdk.models.search_v4_advisory_return_value import SearchV4AdvisoryReturnValue
@@ -43,6 +43,7 @@ class AdvisoryApi:
     @validate_call
     def v4_list_advisory_feeds(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each feed's name, title and href; full adds description, the feed's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -58,8 +59,10 @@ class AdvisoryApi:
     ) -> SearchV4ListFeedReturnValue:
         """List advisory feeds
 
-        Return the advisory feed names your subscription includes
+        Return the advisory feeds your subscription includes, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
 
+        :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -83,6 +86,7 @@ class AdvisoryApi:
         """ # noqa: E501
 
         _param = self._v4_list_advisory_feeds_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -110,6 +114,7 @@ class AdvisoryApi:
     @validate_call
     def v4_list_advisory_feeds_with_http_info(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each feed's name, title and href; full adds description, the feed's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -125,8 +130,10 @@ class AdvisoryApi:
     ) -> ApiResponse[SearchV4ListFeedReturnValue]:
         """List advisory feeds
 
-        Return the advisory feed names your subscription includes
+        Return the advisory feeds your subscription includes, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
 
+        :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -150,6 +157,7 @@ class AdvisoryApi:
         """ # noqa: E501
 
         _param = self._v4_list_advisory_feeds_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -177,6 +185,7 @@ class AdvisoryApi:
     @validate_call
     def v4_list_advisory_feeds_without_preload_content(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each feed's name, title and href; full adds description, the feed's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -192,8 +201,10 @@ class AdvisoryApi:
     ) -> RESTResponseType:
         """List advisory feeds
 
-        Return the advisory feed names your subscription includes
+        Return the advisory feeds your subscription includes, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
 
+        :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -217,6 +228,7 @@ class AdvisoryApi:
         """ # noqa: E501
 
         _param = self._v4_list_advisory_feeds_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -239,6 +251,7 @@ class AdvisoryApi:
 
     def _v4_list_advisory_feeds_serialize(
         self,
+        view,
         _request_auth,
         _content_type,
         _headers,
@@ -264,6 +277,10 @@ class AdvisoryApi:
 
         # process the path parameters
         # process the query parameters
+        if view is not None:
+            
+            _query_params.append(('view', view))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

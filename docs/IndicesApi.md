@@ -126,6 +126,7 @@ Method | HTTP request | Description
 [**index_citrix_get**](IndicesApi.md#index_citrix_get) | **GET** /v3/index/citrix | Return vulnerability data stored in index \&quot;citrix\&quot;
 [**index_claroty_get**](IndicesApi.md#index_claroty_get) | **GET** /v3/index/claroty | Return vulnerability data stored in index \&quot;claroty\&quot;
 [**index_cloudbees_get**](IndicesApi.md#index_cloudbees_get) | **GET** /v3/index/cloudbees | Return vulnerability data stored in index \&quot;cloudbees\&quot;
+[**index_cloudlinux_get**](IndicesApi.md#index_cloudlinux_get) | **GET** /v3/index/cloudlinux | Return vulnerability data stored in index \&quot;cloudlinux\&quot;
 [**index_cloudvulndb_get**](IndicesApi.md#index_cloudvulndb_get) | **GET** /v3/index/cloudvulndb | Return vulnerability data stored in index \&quot;cloudvulndb\&quot;
 [**index_cnnvd_get**](IndicesApi.md#index_cnnvd_get) | **GET** /v3/index/cnnvd | Return vulnerability data stored in index \&quot;cnnvd\&quot;
 [**index_cnvd_bulletins_get**](IndicesApi.md#index_cnvd_bulletins_get) | **GET** /v3/index/cnvd-bulletins | Return vulnerability data stored in index \&quot;cnvd-bulletins\&quot;
@@ -138,6 +139,7 @@ Method | HTTP request | Description
 [**index_composer_get**](IndicesApi.md#index_composer_get) | **GET** /v3/index/composer | Return vulnerability data stored in index \&quot;composer\&quot;
 [**index_conan_get**](IndicesApi.md#index_conan_get) | **GET** /v3/index/conan | Return vulnerability data stored in index \&quot;conan\&quot;
 [**index_coreimpact_get**](IndicesApi.md#index_coreimpact_get) | **GET** /v3/index/coreimpact | Return vulnerability data stored in index \&quot;coreimpact\&quot;
+[**index_corretto_get**](IndicesApi.md#index_corretto_get) | **GET** /v3/index/corretto | Return vulnerability data stored in index \&quot;corretto\&quot;
 [**index_cpe_vulnerable_get**](IndicesApi.md#index_cpe_vulnerable_get) | **GET** /v3/index/cpe-vulnerable | Return vulnerability data stored in index \&quot;cpe-vulnerable\&quot;
 [**index_crestron_get**](IndicesApi.md#index_crestron_get) | **GET** /v3/index/crestron | Return vulnerability data stored in index \&quot;crestron\&quot;
 [**index_crowdsec_get**](IndicesApi.md#index_crowdsec_get) | **GET** /v3/index/crowdsec | Return vulnerability data stored in index \&quot;crowdsec\&quot;
@@ -239,6 +241,7 @@ Method | HTTP request | Description
 [**index_huawei_ips_get**](IndicesApi.md#index_huawei_ips_get) | **GET** /v3/index/huawei-ips | Return vulnerability data stored in index \&quot;huawei-ips\&quot;
 [**index_huawei_psirt_get**](IndicesApi.md#index_huawei_psirt_get) | **GET** /v3/index/huawei-psirt | Return vulnerability data stored in index \&quot;huawei-psirt\&quot;
 [**index_iava_get**](IndicesApi.md#index_iava_get) | **GET** /v3/index/iava | Return vulnerability data stored in index \&quot;iava\&quot;
+[**index_ibexa_get**](IndicesApi.md#index_ibexa_get) | **GET** /v3/index/ibexa | Return vulnerability data stored in index \&quot;ibexa\&quot;
 [**index_ibm_get**](IndicesApi.md#index_ibm_get) | **GET** /v3/index/ibm | Return vulnerability data stored in index \&quot;ibm\&quot;
 [**index_idemia_get**](IndicesApi.md#index_idemia_get) | **GET** /v3/index/idemia | Return vulnerability data stored in index \&quot;idemia\&quot;
 [**index_igel_get**](IndicesApi.md#index_igel_get) | **GET** /v3/index/igel | Return vulnerability data stored in index \&quot;igel\&quot;
@@ -277,6 +280,7 @@ Method | HTTP request | Description
 [**index_lenovo_get**](IndicesApi.md#index_lenovo_get) | **GET** /v3/index/lenovo | Return vulnerability data stored in index \&quot;lenovo\&quot;
 [**index_lexmark_get**](IndicesApi.md#index_lexmark_get) | **GET** /v3/index/lexmark | Return vulnerability data stored in index \&quot;lexmark\&quot;
 [**index_lg_get**](IndicesApi.md#index_lg_get) | **GET** /v3/index/lg | Return vulnerability data stored in index \&quot;lg\&quot;
+[**index_liberica_get**](IndicesApi.md#index_liberica_get) | **GET** /v3/index/liberica | Return vulnerability data stored in index \&quot;liberica\&quot;
 [**index_libre_office_get**](IndicesApi.md#index_libre_office_get) | **GET** /v3/index/libre-office | Return vulnerability data stored in index \&quot;libre-office\&quot;
 [**index_linux_get**](IndicesApi.md#index_linux_get) | **GET** /v3/index/linux | Return vulnerability data stored in index \&quot;linux\&quot;
 [**index_lol_advs_get**](IndicesApi.md#index_lol_advs_get) | **GET** /v3/index/lol-advs | Return vulnerability data stored in index \&quot;lol-advs\&quot;
@@ -529,7 +533,7 @@ Return vulnerability data stored in index \"7zip\"
 This endpoint allows you to retrieve a paginated list of all documents from the 7zip index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** 7Zip Security Advisories
+**Index Description:** Each record is one 7-Zip release entry from the project's version history, identified by its version number in title (for example 24.07), with a summary of the fixes in that release and the CVEs it resolves in cve. Entries come from the 7-Zip history file published by the 7-Zip project, so a record describes a release rather than a standalone advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -667,7 +671,7 @@ Return vulnerability data stored in index \"a10\"
 This endpoint allows you to retrieve a paginated list of all documents from the a10 index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** A10 Networks Security Advisories
+**Index Description:** Each record is one A10 Networks security advisory, titled by the issue and the CVEs it covers (for example POODLE, Log4j or an ACOS command injection), with a summary of how it affects A10 products, the advisory url, affected and fixed product lists where A10 gives them, the CVEs in cve and third-party references such as ZDI advisories. Advisories are published by A10 Networks.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -805,7 +809,7 @@ Return vulnerability data stored in index \"abb\"
 This endpoint allows you to retrieve a paginated list of all documents from the abb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ABB Vulnerabilities
+**Index Description:** Each record is one ABB cybersecurity advisory, identified by its ABB document_id (for example 9AKK108471A8107 or 2NGA001142), with the CVEs it covers, any ABB vulnerability IDs in abb_vulnerability_id, a link to the advisory document and, on newer advisories, a link to its CSAF file in csaf. Older B&R Industrial Automation advisories, numbered like #01/2021, also appear here and in bandr. Hitachi Energy advisories are in hitachi-energy, and a few document numbers appear in both indices.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -943,7 +947,7 @@ Return vulnerability data stored in index \"abbott\"
 This endpoint allows you to retrieve a paginated list of all documents from the abbott index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Abbott Product Advisories
+**Index Description:** Each record is one product security bulletin published by Abbott, with its title, a summary, a link to the bulletin page and the CVEs it names. Most bulletins assess widely publicised third-party issues for Abbott products, such as Ripple20, Apache Log4j and Microsoft RDP and CryptoAPI flaws, and most carry no CVE. Records have no vendor advisory ID, so title and url identify them; a few are duplicates or carry only a url.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -1081,7 +1085,7 @@ Return vulnerability data stored in index \"absolute\"
 This endpoint allows you to retrieve a paginated list of all documents from the absolute index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Absolute Security Advisories
+**Index Description:** Each record is one entry from the Absolute Software vulnerability archive, titled by the affected Absolute product release (for example Insights for Network 4.06 or Secure Access 14.56) or by a CVE, with a short summary, the archive url and the CVEs addressed in cve, which can include CVEs in third-party components bundled with the product, such as Splunk. Entries are published by Absolute.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -1219,7 +1223,7 @@ Return vulnerability data stored in index \"acronis\"
 This endpoint allows you to retrieve a paginated list of all documents from the acronis index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Acronis Security Advisories
+**Index Description:** Each record is one Acronis security advisory, identified by its SEC- number in id, with a one-line summary of the flaw, a CVSS score in cvss, the advisory url and the CVEs it covers in cve. Advisories are published by Acronis.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -1357,7 +1361,7 @@ Return vulnerability data stored in index \"adobe\"
 This endpoint allows you to retrieve a paginated list of all documents from the adobe index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Adobe Vulnerabilities
+**Index Description:** Each record is one Adobe security bulletin, identified by its APSB number in BulletinId, with the affected products, versions and platforms in Affected, the fixed releases in Solutions, and per-CVE CVSS vectors and scores in adobe_cves alongside the full CVE list in cve. Bulletins are published by Adobe for its products, such as Adobe Animate.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -1495,7 +1499,7 @@ Return vulnerability data stored in index \"advantech\"
 This endpoint allows you to retrieve a paginated list of all documents from the advantech index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Advantech Security Advisories
+**Index Description:** Each record is one Advantech security advisory, identified by its ACIRT- number in advisory_id, with the advisory title naming the affected Advantech product (such as WISE-6610), a url to the advisory document and the CVEs it covers in cve. Advisories are published by Advantech.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -1633,7 +1637,7 @@ Return vulnerability data stored in index \"advisories\"
 This endpoint allows you to retrieve a paginated list of all documents from the advisories index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Advisories
+**Index Description:** Each record is one reference to an advisory, scanner signature or other write-up, given by its url and name, with the CVEs it mentions in cve, its tags (for example Vendor Advisory or VDB Entry), lang and date_added. refsource names the source the reference was drawn from, such as nessus, jvndb, ghsa or vulncheck-cvelist-v5. A record can list several CVEs or none, and one CVE can appear in many records. VulnCheck curates and generates the references; they point to where a CVE is written up rather than describing the vulnerability.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -1771,7 +1775,7 @@ Return vulnerability data stored in index \"aix\"
 This endpoint allows you to retrieve a paginated list of all documents from the aix index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AIX Security Advisories
+**Index Description:** Each record is one IBM AIX security advisory, titled by the affected AIX component (for example lpd, OpenSSL or BIND) and often the CVE, with a summary, the advisory url on IBM's AIX efixes site, a CVSS score and vector, the CVEs in cve and references. Advisories are published by IBM for the AIX operating system; IBM security bulletins for other IBM products are in the ibm index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -1909,7 +1913,7 @@ Return vulnerability data stored in index \"aleph-research\"
 This endpoint allows you to retrieve a paginated list of all documents from the aleph-research index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Aleph Research Vulnerability Reports
+**Index Description:** Each record is one vulnerability report from Aleph Research, the research group of HCL Technologies, on a flaw its researchers found in a third-party product. Records give the title, a summary, the url of the report on alephsecurity.com (its path carries the aleph report number), the CVEs it covers in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -2047,7 +2051,7 @@ Return vulnerability data stored in index \"alibaba-advs\"
 This endpoint allows you to retrieve a paginated list of all documents from the alibaba-advs index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Alibaba Security Advisories
+**Index Description:** Each record is one entry from the Alibaba Cloud Vulnerability Database (AVD), identified by its AVD- number in id, with the title, summary and mitigation in Chinese (title_cn, summary_cn, mitigation_cn), a CVSS score and vector, CWE IDs, references and the CVEs in cve. Entries are published by Alibaba Cloud and cover third-party software, such as Veritas NetBackup.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -2185,7 +2189,7 @@ Return vulnerability data stored in index \"alibabacloud-eol\"
 This endpoint allows you to retrieve a paginated list of all documents from the alibabacloud-eol index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Alibaba Cloud End of Life Notices
+**Index Description:** Each record is one operating system image release offered on Alibaba Cloud ECS, such as a SUSE, Ubuntu, Debian, Windows Server or Alibaba Cloud Linux version, named in product.product_name with Alibaba Cloud as product.vendor_name. core gives end_of_sales, end_of_life and end_of_security_support dates (a 1970-01-01 value marks a date the source does not give), and vcInfo.references links the Alibaba Cloud lifecycle page it came from. Records carry no CVEs. The eol-alibaba index is a separate feed of lifecycle dates for the same kinds of operating system images in a flat layout (product, version, eol_name, eol_date).
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -2323,7 +2327,7 @@ Return vulnerability data stored in index \"alma\"
 This endpoint allows you to retrieve a paginated list of all documents from the alma index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Alma Linux Advisories
+**Index Description:** Each record is one AlmaLinux errata update, identified by its updateinfo_id (ALSA security advisories, ALBA bug fix updates and others), taken from the updateinfo metadata the AlmaLinux project publishes for its repositories. Records carry type, severity, title, summary, issued_date and updated_date, the CVEs addressed in cve (empty for non-security updates), and pkglist naming the repository and the fixed RPM packages with version, release, epoch, architecture and filename. references and update_url link to the AlmaLinux errata page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -2461,7 +2465,7 @@ Return vulnerability data stored in index \"alpine\"
 This endpoint allows you to retrieve a paginated list of all documents from the alpine index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Alpine Linux Advisories
+**Index Description:** Each record is one Alpine Linux security database (secdb) file for a single release, repository and architecture, identified by distroversion, reponame and archs. packages lists each package with its secfixes: the fixed package version and the CVEs that version resolves, and cve collects every CVE in the record. Data comes from the Alpine Linux secdb. For lookups of one package version by purl, use alpine-purls instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -2599,7 +2603,7 @@ Return vulnerability data stored in index \"alpine-purls\"
 This endpoint allows you to retrieve a paginated list of all documents from the alpine-purls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Alpine Purls
+**Index Description:** Each record is one Alpine Linux package version, identified by name and version, with its Package URLs in purl (pkg:apk/alpine/, qualified by arch and Alpine release in distro). cves lists the CVEs affecting that version, and vulnerabilities pairs each CVE (detection) with the fixed_version that resolves it; licenses and published_date are filled where the source has them. VulnCheck compiles the mapping. The alpine index holds the Alpine security database itself rather than per-version package records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -2737,7 +2741,7 @@ Return vulnerability data stored in index \"amazon-cve\"
 This endpoint allows you to retrieve a paginated list of all documents from the amazon-cve index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Amazon CVEs
+**Index Description:** Each record is one CVE as tracked by the Amazon Linux security center, with the CVE ID as title, a summary, CVSS score and vector, references, and an affected list giving the status of each package on each Amazon Linux platform along with the fixing advisory and release date where there is one. Data comes from Amazon's ALAS explorer. For one record per ALAS advisory with fixed package builds, see amazon; for AWS service bulletins, see aws.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -2875,7 +2879,7 @@ Return vulnerability data stored in index \"amazon\"
 This endpoint allows you to retrieve a paginated list of all documents from the amazon index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Amazon Linux Security Center
+**Index Description:** Each record is one Amazon Linux Security Advisory, identified by its ALAS ID in id (such as ALAS2-2026-3317), for one Amazon Linux release in os_version and one architecture in os_arch. It carries the severity, issued and updated dates, the CVEs it fixes in cve and references, and the fixed packages with name, version, release and filename in packages. Advisories are published by Amazon. For one record per CVE with per-platform package status, see amazon-cve.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -3013,7 +3017,7 @@ Return vulnerability data stored in index \"amazon-purls\"
 This endpoint allows you to retrieve a paginated list of all documents from the amazon-purls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Amazon Linux Purls
+**Index Description:** Each record is one Amazon Linux 2 (amzn2) or Amazon Linux 2023 (amzn2023) RPM package version, identified by name and version, with its Package URLs in purl (pkg:rpm/amazon/). cves lists the CVEs affecting that version, and vulnerabilities pairs each CVE (detection) with the fixed_version that resolves it; licenses and published_date are filled where the source has them. VulnCheck compiles the mapping. The amazon and amazon-cve indices hold Amazon's advisories and CVE notices rather than per-version package records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -3151,7 +3155,7 @@ Return vulnerability data stored in index \"amd\"
 This endpoint allows you to retrieve a paginated list of all documents from the amd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AMD Security Bulletins
+**Index Description:** Each record is one AMD product security bulletin, identified by its AMD-SB number in bulletin_id, with a title naming the issue or the affected AMD product (such as Vitis or SEV), the bulletin url, the CVEs it covers in cve and its publication and update dates. Bulletins are published by AMD.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -3289,7 +3293,7 @@ Return vulnerability data stored in index \"ami\"
 This endpoint allows you to retrieve a paginated list of all documents from the ami index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AMI Security Advisories
+**Index Description:** Each record is one AMI security advisory, identified by its AMI-SA number in id, with a url to the advisory document and the CVEs it covers in cve. Advisories are published by AMI; records carry little detail beyond the identifier, link, CVEs and dates.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -3427,7 +3431,7 @@ Return vulnerability data stored in index \"anchore-nvd-override\"
 This endpoint allows you to retrieve a paginated list of all documents from the anchore-nvd-override index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Anchore NVD Data Overrides
+**Index Description:** Each record is one override file for a CVE, identified by cve, from Anchore's nvd-data-overrides repository. The override object holds data Anchore adds or corrects where NVD's record is missing it, such as CPE configurations, with an _annotation giving the reason, and url links to the file. It holds only the overriding data, not the full NVD record, so it is read alongside nist-nvd2.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -3565,7 +3569,7 @@ Return vulnerability data stored in index \"android\"
 This endpoint allows you to retrieve a paginated list of all documents from the android index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Android Security Bulletins
+**Index Description:** Each record is one Android Security Bulletin entry in OSV format, identified by its ASB-A or PUB-A ID in id, with the CVE and Android bug ID in aliases, a summary, published and modified dates, references to the monthly bulletin, and an affected list naming the Android package (for example platform/frameworks/base) and its affected versions. Data is published by Google through the Android OSV feed.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -3703,7 +3707,7 @@ Return vulnerability data stored in index \"anthropic-cvd\"
 This endpoint allows you to retrieve a paginated list of all documents from the anthropic-cvd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Anthropic Red CVD
+**Index Description:** Each record is one finding in the coordinated vulnerability disclosure ledger published by Anthropic's Frontier Red Team, identified by hash, the hash of its sealed report. It gives the status (such as disclosed, fixed, merged or withdrawn), date_committed and the snapshot of the ledger it was read from; entry adds claude_severity, discovered_on and reveal_tier. Once a finding is revealed, entry also gives its ant_id, project, bug_class, CVE and GHSA IDs, patched_at and vendor_confirmed, and the top-level cve and ghsa fields list the identifiers. Unrevealed findings carry no project or CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -3841,7 +3845,7 @@ Return vulnerability data stored in index \"apache-activemq\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-activemq index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache ActiveMQ Security Advisories
+**Index Description:** Each record is one security advisory published by the Apache ActiveMQ project, covering ActiveMQ and ActiveMQ Artemis. A record holds the CVEs it announces in cve, a title, a summary, the affected_versions text naming the vulnerable releases, and url pointing to the project's announcement file for that CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -3979,7 +3983,7 @@ Return vulnerability data stored in index \"apache-archiva\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-archiva index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Archiva Security Vulnerabilities
+**Index Description:** Each record is one vulnerability listed on the Apache Archiva project's security page, with the CVE it was assigned in cve, a short title, a summary of the flaw, and an affected field describing the vulnerable Archiva release ranges in free text. url points to the Archiva security page the entry was taken from.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -4117,7 +4121,7 @@ Return vulnerability data stored in index \"apache-arrow\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-arrow index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Arrow Security Issues
+**Index Description:** Each record is one Apache Arrow vulnerability, keyed by the CVE in cve, as published by the Apache Software Foundation for the Arrow project, which includes the C++ Parquet implementation and PyArrow. A record holds a title, a summary of the flaw and url, which points to the CVE JSON record on security.apache.org. No affected or fixed version fields are present in the records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -4255,7 +4259,7 @@ Return vulnerability data stored in index \"apache-camel\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-camel index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Camel Security Advisories
+**Index Description:** Each record is one Apache Camel security advisory, keyed by the CVE in cve, as published by the Apache Camel project. A record holds a summary of the flaw, affected listing the vulnerable Camel release lines (for example 4.0.0 before 4.18.6), fixed naming the releases that resolve it, and url pointing to the advisory page on camel.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -4393,7 +4397,7 @@ Return vulnerability data stored in index \"apache-commons\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-commons index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Commons Known Security Vulnerabilities
+**Index Description:** Each record is one vulnerability announced by the Apache Commons project for one of its components, such as Commons Net or Commons Text. A record carries the CVE in cve, a title naming the component and flaw, a summary of the disclosure, references to the CVE record and issue tracker, and url pointing to the component's security page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -4531,7 +4535,7 @@ Return vulnerability data stored in index \"apache-couchdb\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-couchdb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache CouchDB Security Issues
+**Index Description:** Each record is one Apache CouchDB security issue, keyed by the CVE in cve, as published in the CouchDB documentation's CVE pages. A record holds a title, a summary of the flaw, an affected field naming the vulnerable CouchDB releases in free text, and url pointing to the CVE page in the CouchDB docs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -4669,7 +4673,7 @@ Return vulnerability data stored in index \"apache-flink\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-flink index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Flink Security Updates
+**Index Description:** Each record is one vulnerability affecting Apache Flink or its subprojects such as Flink CDC, keyed by the CVE in cve, as listed by the Apache Software Foundation for the Flink project. A record holds affected, naming the vulnerable component and version range, fixed (which may be empty), references to the mailing list announcement, and url pointing to the project's page on security.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -4807,7 +4811,7 @@ Return vulnerability data stored in index \"apache-guacamole\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-guacamole index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Guacamole Security Reports
+**Index Description:** Each record is one Apache Guacamole security report, keyed by the CVE in cve, as published on the Guacamole project's security page. A record holds a title, a summary of the flaw that typically names the affected Guacamole versions, and url linking to that CVE's entry on the security page. No separate affected or fixed version fields are present.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -4945,7 +4949,7 @@ Return vulnerability data stored in index \"apache-hadoop\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-hadoop index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Hadoop CVEs
+**Index Description:** Each record is one Apache Hadoop vulnerability from the project's CVE list, keyed by the CVE in cve. A record holds a title naming the CVE and flaw, a summary, affected listing the vulnerable Hadoop version ranges (for example 3.2.0 to 3.2.2), fixed naming the releases that resolve it, and url linking to the entry on hadoop.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -5083,7 +5087,7 @@ Return vulnerability data stored in index \"apache-http\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-http index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache HTTP Security Vulnerabilities
+**Index Description:** Each record is one Apache HTTP Server release that fixed security issues, as listed on the httpd project's vulnerability pages, so the title names the release (for example Fixed in Apache HTTP Server 2.4.56) and cve lists every CVE that release resolves, from one to many. url links to that release's section of the vulnerability page. Records are per fixed release, not per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -5221,7 +5225,7 @@ Return vulnerability data stored in index \"apache-jspwiki\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-jspwiki index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache JSPWiki CVEs
+**Index Description:** Each record is one Apache JSPWiki vulnerability, keyed by the CVE in cve, as published on the JSPWiki project's CVE pages. A record holds a title, a summary of the flaw, an affected field naming the vulnerable JSPWiki versions (for example up to 2.11.0.M4), and url linking to the CVE page on the JSPWiki wiki.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -5359,7 +5363,7 @@ Return vulnerability data stored in index \"apache-kafka\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-kafka index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Kafka Security Vulnerabilities
+**Index Description:** Each record is one Apache Kafka vulnerability from the project's CVE list, keyed by the CVE in cve. A record holds a title naming the CVE and flaw, a summary describing the issue, and url linking to the entry on kafka.apache.org. No separate affected or fixed version fields are present, so any version details appear only in the summary, and many summaries name none.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -5497,7 +5501,7 @@ Return vulnerability data stored in index \"apache-loggingservices\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-loggingservices index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Logging Services Known Vulnerabilities
+**Index Description:** Each record is one vulnerability published by the Apache Logging Services project, which covers Log4j and its sibling logging libraries, keyed by the CVE in cve. A record holds a title, a summary, affected as a version range expression (for example [2.14.0, 2.25.4)), fixed naming the release that resolves it, references, and url linking to the entry on logging.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -5635,7 +5639,7 @@ Return vulnerability data stored in index \"apache-nifi\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-nifi index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache NiFi Security Vulnerabilities
+**Index Description:** Each record is one Apache NiFi vulnerability, keyed by the CVE in cve, as published on the NiFi project's security page. A record holds a title, a summary of the flaw, affected_version giving the vulnerable NiFi range (for example 1.0.0 to 2.12.0), fixed_versions naming the release that resolves it, references to the CVE record, and url linking to the entry on nifi.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -5773,7 +5777,7 @@ Return vulnerability data stored in index \"apache-ofbiz\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-ofbiz index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache OFBiz Security Vulnerabilities
+**Index Description:** Each record is one Apache OFBiz vulnerability, keyed by the CVE in cve, as listed on the OFBiz project's security page. A record holds affected describing the vulnerable releases, fixed naming the release and sometimes the commit that resolves it (for example 18.12.17 with commit 761fb67d7f), references to the CVE record and source commits, and url pointing to the security page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -5911,7 +5915,7 @@ Return vulnerability data stored in index \"apache-openmeetings\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-openmeetings index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache OpenMeetings Security Vulnerabilities
+**Index Description:** Each record is one Apache OpenMeetings vulnerability, keyed by the CVE in cve, as published on the OpenMeetings project's security page. A record holds a title, a summary of the flaw, an affected field giving the vulnerable version range (for example from 3.0.0 before 4.0.2), and url linking to that CVE's entry on openmeetings.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -6049,7 +6053,7 @@ Return vulnerability data stored in index \"apache-openoffice\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-openoffice index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache OpenOffice Security Bulletins
+**Index Description:** Each record is one Apache OpenOffice security bulletin, as published on the OpenOffice security pages, and may cover several related CVEs listed in cve. A record holds a title, a summary of the flaw, and url linking to the bulletin page on openoffice.org. Older bulletins cover OpenOffice.org. No separate affected or fixed version fields are present.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -6187,7 +6191,7 @@ Return vulnerability data stored in index \"apache-pulsar\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-pulsar index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Pulsar Security Advisories
+**Index Description:** Each record is one Apache Pulsar security advisory, keyed by the CVE in cve, as published on the Pulsar project's security pages. A record holds a title naming the CVE and flaw, a summary, affected listing the vulnerable Pulsar release lines (for example 2.4.0 before 2.10.6), references to the mailing list announcement and CVE record, and url linking to the advisory on pulsar.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -6325,7 +6329,7 @@ Return vulnerability data stored in index \"apache-shiro\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-shiro index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Shiro Vulnerability Reports
+**Index Description:** Each record is one Apache Shiro vulnerability report, keyed by the CVE in cve, as published on the Shiro project's security reports page. A record holds a summary of the flaw, which usually names the affected Shiro versions, and url linking to that CVE's entry on shiro.apache.org. No separate affected or fixed version fields are present.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -6463,7 +6467,7 @@ Return vulnerability data stored in index \"apache-spark\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-spark index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Spark Known Security Issues
+**Index Description:** Each record is one Apache Spark security issue, keyed by the CVE in cve, as published on the Spark project's security page. A record holds a title, a summary of the flaw, an affected field naming the vulnerable Spark versions (for example 3.2.1 and earlier; 3.3.0), and url linking to that CVE's entry on spark.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -6601,7 +6605,7 @@ Return vulnerability data stored in index \"apache-struts\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-struts index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Struts Security Bulletins
+**Index Description:** Each record is one Apache Struts security bulletin, identified by its S2 number in id (for example S2-022), as published by the Struts project. A record carries the CVEs in cve, a title, a summary, impact, the project's rating (such as Moderate or Critical), vulnerable_version listing the affected Struts ranges, remediation describing the release to upgrade to, and url linking to the bulletin.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -6739,7 +6743,7 @@ Return vulnerability data stored in index \"apache-subversion\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-subversion index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Subversion Security Advisories
+**Index Description:** Each record is one Apache Subversion security advisory, keyed by the CVE in cve, as published by the Subversion project. A record holds a summary of the flaw, an affected field naming the vulnerable Subversion version ranges (for example 1.7.0-1.7.20 and 1.8.0-1.8.13), and url linking to the advisory text file on subversion.apache.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -6877,7 +6881,7 @@ Return vulnerability data stored in index \"apache-superset\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-superset index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Superset CVEs
+**Index Description:** Each record is one Apache Superset vulnerability, keyed by the CVE in cve, as listed on the Superset project's CVE page. A record holds a title describing the flaw, an affected field giving the vulnerable version constraint (for example < 4.1.0), and url linking to the section of the Superset CVE page the entry appears under.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -7015,7 +7019,7 @@ Return vulnerability data stored in index \"apache-tomcat\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-tomcat index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache Tomcat Security Vunlnerabilities
+**Index Description:** Each record is one Apache Tomcat release that fixed security issues, as listed on the Tomcat project's per-branch security pages, so the title names the release and its date (for example Fixed in Apache Tomcat 7.0.14) and cve lists the CVEs that release resolves. url links to that release's section of the security page. Records are per fixed release, not per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -7153,7 +7157,7 @@ Return vulnerability data stored in index \"apache-zookeeper\"
 This endpoint allows you to retrieve a paginated list of all documents from the apache-zookeeper index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apache ZooKeeper Vulnerability Reports
+**Index Description:** Each record is one Apache ZooKeeper vulnerability report, keyed by the CVE in cve, as published on the ZooKeeper project's security page. A record holds a title, a summary of the flaw, and url linking to that CVE's entry on zookeeper.apache.org. No separate affected or fixed version fields are present, and most summaries do not name the affected versions.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -7291,7 +7295,7 @@ Return vulnerability data stored in index \"appcheck\"
 This endpoint allows you to retrieve a paginated list of all documents from the appcheck index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AppCheck Security Alerts
+**Index Description:** Each record is one security alert or blog post from AppCheck about vulnerabilities in third-party software, including roundups such as monthly Microsoft Patch Tuesday summaries. Records give the title, a summary, the url of the post, the CVEs it discusses in cve (a roundup can list dozens) and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -7429,7 +7433,7 @@ Return vulnerability data stored in index \"appgate\"
 This endpoint allows you to retrieve a paginated list of all documents from the appgate index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Appgate SDP Security Advisories
+**Index Description:** Each record is one Appgate SDP security advisory, identified by its date-based number in id (such as 2023-05-0001), with a title, a summary of the flaw, a url to the advisory document and any CVEs in cve. Advisories are published by Appgate for its Software Defined Perimeter product.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -7567,7 +7571,7 @@ Return vulnerability data stored in index \"apple\"
 This endpoint allows you to retrieve a paginated list of all documents from the apple index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Apple Security Updates
+**Index Description:** Each record is one Apple security content page for a software release, named in name (such as About the security content of Apple Support 2.4 for iOS), with its url and the CVEs it fixes in cve. A components list breaks the release down per component, giving the platforms it is available for, the impact, a description, the CVEs, and an itw_exploit flag marking issues Apple reports as exploited in the wild. Pages are published by Apple.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -7705,7 +7709,7 @@ Return vulnerability data stored in index \"arch\"
 This endpoint allows you to retrieve a paginated list of all documents from the arch index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Arch Linux
+**Index Description:** Each record is one Arch Linux vulnerability group from the Arch security tracker, identified by its AVG number in Name (for example AVG-1682). A record carries Packages, the Affected and Fixed Arch package versions, Status, Severity, the vulnerability Type, Issues and cve listing the CVEs in the group, any Arch security Advisories issued for it, and References. For lookups of one package version by purl, use arch-purls instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -7843,7 +7847,7 @@ Return vulnerability data stored in index \"arista\"
 This endpoint allows you to retrieve a paginated list of all documents from the arista index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Arista Networks Security Advisories
+**Index Description:** Each record is one Arista Networks security advisory, titled by its advisory number (for example Security Advisory 0100), with the advisory url, a CSAF document link in csaf_url where available, references and the CVEs it covers in cve. Advisories are published by Arista.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -7981,7 +7985,7 @@ Return vulnerability data stored in index \"aruba\"
 This endpoint allows you to retrieve a paginated list of all documents from the aruba index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Aruba Security Advisories
+**Index Description:** Each record is one Aruba Networks security advisory, located by its url, which usually carries the ARUBA-PSA identifier (some older records link to aid- alert files instead). Fields for id, title, summary, csaf and cve exist but are empty on many records, so this index is mainly a list of links to Aruba's advisory texts. Advisories are published by Aruba; HPE advisories are in the hpe index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -8119,7 +8123,7 @@ Return vulnerability data stored in index \"asrg\"
 This endpoint allows you to retrieve a paginated list of all documents from the asrg index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ASRG Security Advisories
+**Index Description:** Each record is one advisory from the Automotive Security Research Group (ASRG), typically titled by the single CVE it covers in an automotive product such as an infotainment unit. Records give the title, description, affected_products, the CWE in problem_type, the attack pattern in capec, CVSS in cvss (a vector or a bare score), the advisory url, references and the CVE in cve.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -8257,7 +8261,7 @@ Return vulnerability data stored in index \"assetnote\"
 This endpoint allows you to retrieve a paginated list of all documents from the assetnote index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AssetNote Security Advisories
+**Index Description:** Each record is one research post or advisory from Assetnote describing vulnerabilities its researchers found in third-party software and services. Records give the title, a summary, the url of the post, references and the CVEs discussed in cve (empty for research posts with no CVE assigned). date_added is not populated.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -8395,7 +8399,7 @@ Return vulnerability data stored in index \"asterisk\"
 This endpoint allows you to retrieve a paginated list of all documents from the asterisk index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Asterisk Security Advisories
+**Index Description:** Each record is one Asterisk security advisory from the Asterisk project, identified by the advisory URL in id, whose AST number (for example AST-2014-005) names the advisory. A record carries the CVEs in cve, a title, a summary of the flaw, references to patch diffs and the issue tracker, and the advisory's publication and update dates.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -8533,7 +8537,7 @@ Return vulnerability data stored in index \"astra\"
 This endpoint allows you to retrieve a paginated list of all documents from the astra index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Astra Linux Security Bulletins
+**Index Description:** Each record is one Astra Linux security bulletin, identified by bulletin_id (for example 2026-0708SE17MD), as published on the Astra Linux wiki. Titles and summaries are in Russian, in title_ru and summary_ru. A record lists the CVEs it covers in cve and, where given, the matching identifiers from the Russian FSTEC vulnerability database in bdu (for example BDU:2026-02532), plus references and url to the bulletin page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -8671,7 +8675,7 @@ Return vulnerability data stored in index \"asus\"
 This endpoint allows you to retrieve a paginated list of all documents from the asus index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ASUSTek Computer Inc.
+**Index Description:** Each record is one ASUS product security advisory, with a numeric id where ASUS assigns one, a title naming the affected product or app, the advisory text as HTML in details, any CVEs in cve, and its added and updated dates. Advisories are published by ASUS for its hardware, firmware and software.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -8809,7 +8813,7 @@ Return vulnerability data stored in index \"atlassian\"
 This endpoint allows you to retrieve a paginated list of all documents from the atlassian index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Atlassian Security Advisories
+**Index Description:** Each record is one Atlassian security advisory, security bulletin or advisories overview page, with the title, a link, and where Atlassian gives them a summary, severity, the affected_version and fixed_version, the products affected, references and the CVEs in cve. Many bulletin and overview records carry only the title, link and CVEs. Published by Atlassian. For one record per Jira-tracked vulnerability with affected and fixed versions per product, see atlassian-vulns.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -8947,7 +8951,7 @@ Return vulnerability data stored in index \"atlassian-vulns\"
 This endpoint allows you to retrieve a paginated list of all documents from the atlassian-vulns index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Atlassian Vulnerabilities
+**Index Description:** Each record is one Atlassian vulnerability as tracked in Atlassian's public Jira (the url points to the issue, such as JSWSERVER-27098), with a title naming the flaw and affected component, a summary, the CVEs in cve, and a products list giving each affected Atlassian product with its affected and fixed versions. Published by Atlassian. For Atlassian's advisory pages and monthly overviews, see atlassian.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -9085,7 +9089,7 @@ Return vulnerability data stored in index \"atredis\"
 This endpoint allows you to retrieve a paginated list of all documents from the atredis index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Atredis Partners Security Advisories
+**Index Description:** Each record is one Atredis Partners advisory, identified by the ATREDIS-YYYY-NNNN ID in its url on Atredis's GitHub advisories repository, for a flaw its researchers found in a third-party product. Records list the affected vendors and products (with firmware versions where given), a title and summary of the flaw, references, the CVEs in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -9223,7 +9227,7 @@ Return vulnerability data stored in index \"audiocodes\"
 This endpoint allows you to retrieve a paginated list of all documents from the audiocodes index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AudioCodes Product Notices
+**Index Description:** Each record is one AudioCodes product notice, with its title, the url of the notice document and its date. Notices cover end-of-life announcements, software updates and release announcements for AudioCodes products such as SBCs and gateways, and most carry no CVEs, so this is not primarily a vulnerability feed. Notices are published by AudioCodes.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -9361,7 +9365,7 @@ Return vulnerability data stored in index \"auscert\"
 This endpoint allows you to retrieve a paginated list of all documents from the auscert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AusCERT Bulletins
+**Index Description:** Each record is one AusCERT bulletin, identified by BulletinId: mostly external security bulletins (ESB-YYYY.NNNN) that relay a vendor's security notice, along with AusCERT's own security bulletins (ASB), advisories (AA) and alerts (AL). Records give the Product, Publisher and OperatingSystem it concerns, the Resolution (for example Patch/Upgrade), CVSS where present, the CVEs in cve, a Link to the bulletin and the bulletin text, usually PGP-signed, in Body.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -9499,7 +9503,7 @@ Return vulnerability data stored in index \"austin-hackers\"
 This endpoint allows you to retrieve a paginated list of all documents from the austin-hackers index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AHA! — Austin Hackers Anonymous
+**Index Description:** Each record is one vulnerability disclosure from AHA! (Austin Hackers Anonymous), published through its CVE Numbering Authority and identified by the CVE in cve, with a GCVE identifier in gcve on some records. Records give the title, summary, a technical description, impact, the CWE in cwe, credit to the researchers, references, the disclosure url on takeonme.org, date_added and updated_at, and on a few records cvss_vector, cvss_score and mitigation.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -9637,7 +9641,7 @@ Return vulnerability data stored in index \"autodesk\"
 This endpoint allows you to retrieve a paginated list of all documents from the autodesk index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Autodesk Security Advisories
+**Index Description:** Each record is one Autodesk security advisory, identified by its ADSK-SA number in id, with the title naming the affected Autodesk products (for example the AutoCAD family), a summary of the flaws, the advisory url and the CVEs it covers in cve. Advisories are published by Autodesk.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -9775,7 +9779,7 @@ Return vulnerability data stored in index \"avaya\"
 This endpoint allows you to retrieve a paginated list of all documents from the avaya index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Avaya Security Advisories
+**Index Description:** Each record is one Avaya security advisory, identified by its ASA number in advisory_number, with a title, an overview, a severity, the advisory url, the last_revised date and the CVEs in cve. Some advisories track third-party fixes, such as Red Hat package updates, as they apply to Avaya products. Advisories are published by Avaya.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -9913,7 +9917,7 @@ Return vulnerability data stored in index \"aveva\"
 This endpoint allows you to retrieve a paginated list of all documents from the aveva index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AVEVA Group Limited
+**Index Description:** Each record is one AVEVA security bulletin, identified by aveva_vulnerability_id (AVEVA-2024-004, or LFSEC numbers for older bulletins), with its title, severity rating, CWEs, CVEs and a link to the bulletin. published_by names the response center that issued it: older InduSoft and InTouch bulletins were issued by the Schneider Electric Software Security Response Center. Schneider Electric's own notifications are in schneider-electric.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -10051,7 +10055,7 @@ Return vulnerability data stored in index \"avidml-advs\"
 This endpoint allows you to retrieve a paginated list of all documents from the avidml-advs index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AI Vulnerability Database
+**Index Description:** Each record is one report from the AI Vulnerability Database (AVID), identified by id in the form AVID-2026-R0542. Reports describe a failure or harm found when evaluating an AI model, dataset or system, for example a Garak LLM scan result showing a model will complete partial API keys, or a software vulnerability in AI-related software, in which case its CVE is in cve. Records give title, description, references and url linking to the report in the avid-db GitHub repository, plus date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -10189,7 +10193,7 @@ Return vulnerability data stored in index \"avigilon\"
 This endpoint allows you to retrieve a paginated list of all documents from the avigilon index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Avigilon Security Advisories
+**Index Description:** Each record is one Avigilon security advisory for its Alta Video and Alta Aware products, with id (an Ava, Alta-Aware or Vaion number such as Ava-293, though some records hold only Alta), a title carrying the advisory number, a summary of the issue, a link to the advisory and the CVEs it references. Many advisories describe issues that have no CVE, so cve is often empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -10327,7 +10331,7 @@ Return vulnerability data stored in index \"aws\"
 This endpoint allows you to retrieve a paginated list of all documents from the aws index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AWS Security Bulletins
+**Index Description:** Each record is one AWS security bulletin, with its title, a summary (sometimes only a last-updated or publication date line), the bulletin url, which carries the AWS bulletin number on most records (such as AWS-2019-007) and a descriptive slug on others, any CVEs it discusses in cve, and its added and updated dates. Bulletins are published by Amazon Web Services. Amazon Linux package advisories are in amazon and per-CVE Amazon Linux status is in amazon-cve.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -10465,7 +10469,7 @@ Return vulnerability data stored in index \"aws-rds\"
 This endpoint allows you to retrieve a paginated list of all documents from the aws-rds index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** AWS Relational Database Service Advisories
+**Index Description:** Each record is one CVE fixed in an Amazon RDS or Aurora database engine release, with the cve, the service (for example aurora-postgresql), vendor, product and the url of the Amazon Web Services release notes it comes from. affected_versions lists each engine branch with version_start_including and version_end_excluding, giving the affected range and the first fixed version per branch. Records also carry date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -10603,7 +10607,7 @@ Return vulnerability data stored in index \"axis\"
 This endpoint allows you to retrieve a paginated list of all documents from the axis index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Axis OS Security Advisories
+**Index Description:** Each record is one entry from the Axis security advisory list, normally for a single CVE: title is usually the CVE ID (a few use Axis ACV numbers, and some are empty), with a summary of the issue that often credits the AXIS OS Bug Bounty researcher who reported it, cve, date_added and url. url points at the advisory PDF on newer entries and at the Axis security advisories page on many others. Records carry no vendor advisory ID; the cve identifies them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -10741,7 +10745,7 @@ Return vulnerability data stored in index \"azul\"
 This endpoint allows you to retrieve a paginated list of all documents from the azul index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Azul Common Vulnerabilities and Exposures
+**Index Description:** Each record is one CVE as listed in Azul's CVE pages for a quarterly release, with the release in release (such as 23_07), the CVSS base_score, the CVE in cve, and the Azul Zulu and Azul Platform Prime builds listed against it in zulu_version and prime_version, the latter giving the Prime build and the JDK versions it corresponds to. Data is published by Azul for its OpenJDK distributions.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -10879,7 +10883,7 @@ Return vulnerability data stored in index \"azure-linux-purls\"
 This endpoint allows you to retrieve a paginated list of all documents from the azure-linux-purls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Azure Linux Purls
+**Index Description:** Each record is one Azure Linux RPM package version, identified by name and version, with its Package URLs in purl (pkg:rpm/azure-linux/, versions such as 5.15.87.1-1.cm2). cves lists the CVEs affecting that version, and vulnerabilities pairs each CVE (detection) with the fixed_version that resolves it; licenses and published_date are filled where the source has them. VulnCheck compiles the mapping. The cbl-mariner index holds vulnerability data for the same distribution keyed by vulnerability rather than by package version.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -11017,7 +11021,7 @@ Return vulnerability data stored in index \"bandr\"
 This endpoint allows you to retrieve a paginated list of all documents from the bandr index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** B&R Security Advisories
+**Index Description:** Each record is one B&R Industrial Automation cyber security advisory or notice, identified by document_id (SA26P012 style for newer advisories, #01/2021 style for older ones, and empty on a few whose number is in the title), with a title (the affected product on newer advisories), a summary, the CVEs it addresses, references and a link to the advisory PDF. Covers B&R products such as mapp Services, Automation Studio and Automation Runtime. Many of the older #nn/yyyy advisories also appear in abb.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -11155,7 +11159,7 @@ Return vulnerability data stored in index \"baxter\"
 This endpoint allows you to retrieve a paginated list of all documents from the baxter index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Baxter Security Advisories
+**Index Description:** Each record is one Baxter product security bulletin for its medical devices and software, with a title naming the affected product or issue (often with the matching ICS advisory number, such as ICSMA-20-170-01), a link to the bulletin, the CVEs it addresses, date_added and date_last_updated. Many bulletins assess third-party flaws, such as Microsoft Windows, Ripple20 and Apache Log4j vulnerabilities, for Baxter products. Records carry no vendor advisory ID, so title and url identify them, and some appear more than once. Bulletins published on Hillrom's own site are in hillrom.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -11293,7 +11297,7 @@ Return vulnerability data stored in index \"bbraun\"
 This endpoint allows you to retrieve a paginated list of all documents from the bbraun index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** B. Braun Medical Security Advisories
+**Index Description:** Each record is one B. Braun product security statement or advisory, with a title that usually leads with its publication month (02/2021 style), the CVEs and CWEs it covers and a link. Advisories for B. Braun's own products also fill vendor, equipment (the affected devices, such as SpaceCom), vulnerabilities (the weakness types) and attention (an exploitability statement or CVSS score); statements on third-party issues such as Ripple20 leave those empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -11431,7 +11435,7 @@ Return vulnerability data stored in index \"bd\"
 This endpoint allows you to retrieve a paginated list of all documents from the bd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Becton Dickinson Advisories
+**Index Description:** Each record is one Becton Dickinson (BD) product security bulletin, with a title naming the product and issue, products_affected (a list of affected product names such as BD Pyxis and Alaris systems), the CVEs it addresses and a link to the bulletin. Some bulletins are notices without a CVE, such as operating system end-of-life notices. Records carry no vendor advisory ID, so title and url identify them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -11569,7 +11573,7 @@ Return vulnerability data stored in index \"bdu\"
 This endpoint allows you to retrieve a paginated list of all documents from the bdu index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** BDU Advisories
+**Index Description:** Each record is one entry from BDU, the vulnerability data bank of Russia's FSTEC, identified by bdu_id (BDU:YYYY-NNNNN). Text is in Russian (name_ru, description_ru, solution_ru, severity_ru), with English values in vul_status_en, exploit_status_en and fix_status_en. Records also give vulnerable_software (vendor, name, version), environment, CVSS 2 and 3 vectors and scores in cvss and cvss3, the CWE, source links, the CVEs in cve and identify_date.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -11707,7 +11711,7 @@ Return vulnerability data stored in index \"beckhoff\"
 This endpoint allows you to retrieve a paginated list of all documents from the beckhoff index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Beckhoff Security Advisories
+**Index Description:** Each record is one Beckhoff Automation security advisory, identified by beckhoff_id (for example 2021-002), with the advisory name, CVEs, CWEs, the matching CERT@VDE IDs in vde, date_last_revised and a link to the advisory document. Covers TwinCAT, OPC UA and other Beckhoff components. The vde index carries CERT@VDE advisories across many vendors; this index holds only Beckhoff's own.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -11845,7 +11849,7 @@ Return vulnerability data stored in index \"beckman-coulter\"
 This endpoint allows you to retrieve a paginated list of all documents from the beckman-coulter index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Beckman Coulter Product Security Updates
+**Index Description:** Each record is one Beckman Coulter product security update, with a title naming the vulnerability (often a widely known third-party issue such as Log4j), a summary of its impact on Beckman Coulter products, the url of the update page and the CVEs in cve. Updates are published by Beckman Coulter.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -11983,7 +11987,7 @@ Return vulnerability data stored in index \"belden\"
 This endpoint allows you to retrieve a paginated list of all documents from the belden index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Belden Security Bulletins Security Advisories
+**Index Description:** Each record is one Belden security bulletin, identified by belden_id (BSECV-2017-3 or PSIRT-8 style), with its title, document version, CVEs, CWEs, date_last_updated and a link to the bulletin. Covers Belden brands such as Hirschmann (HiOS, HiSecOS, HiLCOS, BAT), GarrettCom and Industrial HiVision. Many bulletins have no CVE assigned.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -12121,7 +12125,7 @@ Return vulnerability data stored in index \"beyond-trust\"
 This endpoint allows you to retrieve a paginated list of all documents from the beyond-trust index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Beyond Trust Security Advisories
+**Index Description:** Each record is one BeyondTrust security advisory, identified by its BT number in id (such as BT24-02), with a title, a summary of the flaw, the advisory url and the CVEs in cve. Some records carry only the advisory ID and url. Advisories are published by BeyondTrust for products such as Privileged Remote Access and Privilege Management for Windows.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -12259,7 +12263,7 @@ Return vulnerability data stored in index \"binarly\"
 This endpoint allows you to retrieve a paginated list of all documents from the binarly index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Binarly Advisories
+**Index Description:** Each record is one Binarly advisory, identified by id (for example BRLY-2021-007 or BRLY-LOGOFAIL-2023-014), describing a vulnerability Binarly's researchers found in third-party firmware such as UEFI components. Records give the title, a summary, the advisory url on binarly.io, references, the CVEs in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -12397,7 +12401,7 @@ Return vulnerability data stored in index \"bitbucket-exploits\"
 This endpoint allows you to retrieve a paginated list of all documents from the bitbucket-exploits index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Bitbucket Exploits
+**Index Description:** Each record is one exploit or proof-of-concept file in a public Bitbucket repository, linked to the single cve it targets. It gives the repository (repo_id, repo_full_path, repo_owner, repo_name, html_url and clone URLs), the reference_url of the exploit file, an exploit_type such as initial-access, stars, forks and the repository's date_added and date_last_revised. commit_hash and date_cached identify the commit VulnCheck froze in its own cached clone, at clone_ssh_url_cached. The github-exploits, gitlab-exploits, gitee-exploits and codeberg-exploits indices hold the same record for other hosts; exploits summarises all exploits per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -12535,7 +12539,7 @@ Return vulnerability data stored in index \"bitdefender\"
 This endpoint allows you to retrieve a paginated list of all documents from the bitdefender index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Bitdefender Security Advisories
+**Index Description:** Each record is one Bitdefender security advisory, with a title naming the weakness, a CVSS score and calculator link in cvss, the affected_vendors and affected_products, a description in details, fix information in additional_details, the researcher in credit, the advisory url and the CVEs in cve. Advisories are published by Bitdefender.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -12673,7 +12677,7 @@ Return vulnerability data stored in index \"blackberry\"
 This endpoint allows you to retrieve a paginated list of all documents from the blackberry index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** BlackBerry Security Advisories
+**Index Description:** Each record is one BlackBerry security knowledge base article, located by its url on BlackBerry's support site, with the CVEs it covers in cve. Titles are either Knowledge Base or empty, the summary and bsrt fields are empty, and many records list no CVEs, so the link is often the only content. Articles are published by BlackBerry.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -12811,7 +12815,7 @@ Return vulnerability data stored in index \"bls\"
 This endpoint allows you to retrieve a paginated list of all documents from the bls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Black Lantern Security Advisories
+**Index Description:** Each record is one Black Lantern Security vulnerability disclosure, tied to the CVE in cve, with the affected vendor, product (spelled prodcut in the record) and a cvss score. The url points at the Black Lantern blog post or, for some records, the NVD entry or a vendor page. The title and summary are sometimes empty or hold an HTTP error page title rather than the advisory name, so cve, vendor and prodcut are the reliable fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -12949,7 +12953,7 @@ Return vulnerability data stored in index \"bosch\"
 This endpoint allows you to retrieve a paginated list of all documents from the bosch index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Bosch Security Advisories
+**Index Description:** Each record is one Bosch PSIRT security advisory, identified by bosch_id (BOSCH-SA-835563-BT style, or BOSCH-2019-0101 style for older ones), with its title, the CVEs and CWEs it covers, date_last_revised and a link to the advisory. Covers Bosch products such as IP cameras and video management software, access and fire systems, and Rexroth ctrlX and PRC7000 controllers.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -13087,7 +13091,7 @@ Return vulnerability data stored in index \"boston-scientific\"
 This endpoint allows you to retrieve a paginated list of all documents from the boston-scientific index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Boston Scientific Advisories
+**Index Description:** Each record is one Boston Scientific product security statement or advisory, with a title naming the issue, the CVEs and CWEs it covers and a link to the document. Many records assess widely publicised third-party flaws (BlueKeep, CryptoAPI Curveball) for Boston Scientific devices; others cover its own products such as the Zoom Latitude programmer. Records carry no vendor advisory ID, so title and url identify them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -13225,7 +13229,7 @@ Return vulnerability data stored in index \"botnets\"
 This endpoint allows you to retrieve a paginated list of all documents from the botnets index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Botnets
+**Index Description:** Each record is one botnet, named in botnet_name, with the CVEs it is reported to exploit and cve_references giving the source url and date_added for each. VulnCheck curates it and adds the associated MITRE ATT&CK techniques, CAPECs and CWEs, and a malpedia_url where there is one. It maps botnets to vulnerabilities; ioc-botnets holds the IP addresses, domains and file hashes associated with botnet families instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -13363,7 +13367,7 @@ Return vulnerability data stored in index \"ca-cyber-centre\"
 This endpoint allows you to retrieve a paginated list of all documents from the ca-cyber-centre index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Canadian Centre for Cyber Security Alerts and Advisories
+**Index Description:** Each record is one alert or advisory from the Canadian Centre for Cyber Security, identified by serial_number (for example AV26-185), often relaying a vendor's security advisory. Records give the title, the html_url of the publication, the CVEs in cve (empty when the publication lists none), a control_systems flag for industrial control system advisories, date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -13501,7 +13505,7 @@ Return vulnerability data stored in index \"canvas\"
 This endpoint allows you to retrieve a paginated list of all documents from the canvas index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CANVAS Exploit Packs
+**Index Description:** Each record is one exploit module in the CANVAS exploit pack, identified by name (for example owa_rce), with the CVEs it targets, the exploit_pack it belongs to, a short description, the url of its entry on the Immunity exploit list and date_added. It records that a commercial CANVAS exploit exists for a CVE; it carries no exploit code.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -13639,7 +13643,7 @@ Return vulnerability data stored in index \"carestream\"
 This endpoint allows you to retrieve a paginated list of all documents from the carestream index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Carestream Product Security Advisories
+**Index Description:** Each record is one Carestream product security advisory for its medical imaging products, identified by carestream_id (for example CARESTREAM-XRS-2017-01 or CARESTREAM-2021-04), with its title, the CVEs it addresses, date_last_updated and a link to the advisory document. Several advisories assess third-party flaws such as KRACK, Meltdown and Spectre. Some records carry only a url, with empty ID, title and dates.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -13777,7 +13781,7 @@ Return vulnerability data stored in index \"cargo\"
 This endpoint allows you to retrieve a paginated list of all documents from the cargo index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cargo (Rust) packages with package versions
+**Index Description:** Each record is one Rust crate package version, identified by name and version, with its Package URLs in purl (pkg:cargo/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.source download URLs on crates.io. VulnCheck compiles the CVE mapping. The rustsec-advisories index holds the RustSec advisories themselves.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -13915,7 +13919,7 @@ Return vulnerability data stored in index \"carrier\"
 This endpoint allows you to retrieve a paginated list of all documents from the carrier index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Carrier Product Security Advisories
+**Index Description:** Each record is one Carrier product security advisory, identified by advisory_id (CARR-PSA-006-0622 or CARR-PSA-2025-04 style), with affected_product, a short summary naming the issue, the CVEs it addresses and a link to the advisory. Products span Carrier brands such as LenelS2, Automated Logic WebCTRL and Viessmann Vitogate; advisories on third-party issues such as Log4j and Spring4Shell often leave cve empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -14053,7 +14057,7 @@ Return vulnerability data stored in index \"cbl-mariner\"
 This endpoint allows you to retrieve a paginated list of all documents from the cbl-mariner index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CBL-Mariner Vulnerabilities
+**Index Description:** Each record is one vulnerable package entry from the OVAL data Microsoft publishes for CBL-Mariner and Azure Linux, identified by advisory_id. A record pairs one CVE in cve with the affected package and a version constraint such as < 6.6.157.1-1, meaning versions before the fix are vulnerable, along with severity, a title and summary, and url pointing to the OVAL file it came from.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -14191,7 +14195,7 @@ Return vulnerability data stored in index \"centos\"
 This endpoint allows you to retrieve a paginated list of all documents from the centos index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CentOS Security Advisories
+**Index Description:** Each record is one CentOS errata or security advisory, identified by ID (for example CentOS Errata and Security Advisory 2012:0743) as announced by the CentOS project. A record carries OsRelease, Arch, IssueDate, the CVEs addressed in cve, Packages with the fixed package Name, Version and Filename, and References to the matching Red Hat advisory and the CentOS mailing list post. For lookups of one package version by purl, use centos-purls instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -14329,7 +14333,7 @@ Return vulnerability data stored in index \"cert-be\"
 This endpoint allows you to retrieve a paginated list of all documents from the cert-be index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cert BE Security Advisories
+**Index Description:** Each record is one advisory or warning from CERT.be at the Centre for Cybersecurity Belgium (CCB), identified by its url and, on some records, an id such as 2022-019. Records give the title, summary, the risk assessment in risk, the CCB's recommended mitigation, references, the CVEs in cve (a Patch Tuesday warning can list dozens), date_added and updated_at, with affected_software and vulnerability_type on some records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -14467,7 +14471,7 @@ Return vulnerability data stored in index \"cert-in\"
 This endpoint allows you to retrieve a paginated list of all documents from the cert-in index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CERT IN Security Advisories
+**Index Description:** Each record is one vulnerability note from CERT-In, India's national Computer Emergency Response Team, identified by id (CIAD-YYYY-NNNN). Records give the title, a summary of the affected products and impact, the note url on cert-in.org.in, references, the CVEs in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -14605,7 +14609,7 @@ Return vulnerability data stored in index \"cert-ir-security-alerts\"
 This endpoint allows you to retrieve a paginated list of all documents from the cert-ir-security-alerts index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cert IR Security Warnings
+**Index Description:** Each record is one item published by Iran's national CERT on cert.ir, with its title and summary in Persian in title_fa and summary_fa. Items include security warnings as well as announcements and service reports, so many records carry no CVE. Records give the url of the item, references, any CVEs in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -14743,7 +14747,7 @@ Return vulnerability data stored in index \"cert-se\"
 This endpoint allows you to retrieve a paginated list of all documents from the cert-se index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cert SE Security Advisories
+**Index Description:** Each record is one advisory or news item from CERT-SE, Sweden's national CSIRT, written in Swedish with the title in title_sv and a summary in summary_sv. Records give the url of the item on cert.se, the CVEs it mentions in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -14881,7 +14885,7 @@ Return vulnerability data stored in index \"cert-ua\"
 This endpoint allows you to retrieve a paginated list of all documents from the cert-ua index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cert UA Security Advisories
+**Index Description:** Each record is one article from CERT-UA, Ukraine's government CERT, with the title and summary in Ukrainian in title_ua and summary_ua. Many articles are threat or campaign warnings rather than vulnerability advisories, so cve is often empty. Records give the url of the article on cert.gov.ua, references (sometimes to other agencies' alerts), any CVEs in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -15019,7 +15023,7 @@ Return vulnerability data stored in index \"certeu\"
 This endpoint allows you to retrieve a paginated list of all documents from the certeu index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CERT-EU The Computer Emergency Response Team for the EU Institutions
+**Index Description:** Each record is one security advisory from CERT-EU, the CERT for the EU institutions, identified by AdvisoryId (for example 2024-083). Records give the Title, Summary, TechnicalDetails, AffectedProducts, Recommendations, References, a History of revisions, the CVEs in cve, a Link to the advisory and date_added. Some text fields are empty on older advisories, where the content sits in Summary.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -15157,7 +15161,7 @@ Return vulnerability data stored in index \"certfr\"
 This endpoint allows you to retrieve a paginated list of all documents from the certfr index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cert FR Security Alerts
+**Index Description:** Each record is one publication from CERT-FR, the French national government CERT, identified by Reference (for example CERTFR-2026-AVI-0940) and written in French. Records give the title in title_fr, a summary in resume_fr, risks_fr, affected_systems_fr with version ranges, solution_fr, the vendor sources in source_fr, References, the CVEs in cve, the url on cert.ssi.gouv.fr and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -15295,7 +15299,7 @@ Return vulnerability data stored in index \"chainguard\"
 This endpoint allows you to retrieve a paginated list of all documents from the chainguard index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ChainGuard Security Advisories
+**Index Description:** Each record is the Chainguard security database (secdb) for its package repository, in the same layout as the Alpine secdb: reponame, urlprefix, apkurl and archs describe the repository, and packages lists packages by name with their secfixes, each pairing a fixed package version with the CVEs it resolves. For lookups of one package version by purl, with its vulnerabilities and fixed versions, use chainguard-purls instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -15433,7 +15437,7 @@ Return vulnerability data stored in index \"checkpoint\"
 This endpoint allows you to retrieve a paginated list of all documents from the checkpoint index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CheckPoint Security Advisories
+**Index Description:** Each record is one Check Point advisory, identified by reference (CPAI-YYYY-NNN), describing a vulnerability in a third-party product, as published on Check Point's defense advisories site. Records give the title (usually naming the product and the vendor bulletin or CVEs), severity, the advisory url, references, the CVEs in cve, date_added and date_updated.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -15571,7 +15575,7 @@ Return vulnerability data stored in index \"chrome\"
 This endpoint allows you to retrieve a paginated list of all documents from the chrome index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Google Chrome Release Updates
+**Index Description:** Each record is one Google Chrome release post from the Chrome Releases blog, such as a Stable Channel Update for Desktop or a ChromeOS channel update, with its Title and Url, the security fixes it ships in cve, and, where the post gives them, an affected list naming each Chrome product and channel with the fixed_version or fixed_versions that resolve them. Posts are published by the Google Chrome team.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -15709,7 +15713,7 @@ Return vulnerability data stored in index \"ciena\"
 This endpoint allows you to retrieve a paginated list of all documents from the ciena index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Ciena
+**Index Description:** Each record is one Ciena security advisory, identified by its SA number in security_advisory_number with an issue_no revision, with a title, a summary, the advisory document url, the CVEs in cves, and vulnerable_products giving each affected Ciena product name and version range. Advisories are published by Ciena.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -15847,7 +15851,7 @@ Return vulnerability data stored in index \"circl\"
 This endpoint allows you to retrieve a paginated list of all documents from the circl index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Computer Incident Response Center Luxembourg (CIRCL)
+**Index Description:** Each record is one vulnerability published by CIRCL, the Computer Incident Response Center Luxembourg, on vulnerability.circl.lu, identified by a GCVE ID in gcve (GCVE-1-...) and a CVE in cve where one exists. Records give the title, summary, references, the url, date_added, updated_at and the full CVE JSON 5 record in circl_ref.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -15985,7 +15989,7 @@ Return vulnerability data stored in index \"cisa-alerts\"
 This endpoint allows you to retrieve a paginated list of all documents from the cisa-alerts index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CISA Security Advisories
+**Index Description:** Each record is one CISA alert or advisory, identified by AlertID: industrial control system advisories (ICSA-..., flagged by ICSA), medical device advisories (flagged by ICSMA), cybersecurity advisories (AA...) and news alerts, whose AlertID is a slug of the title. Records give the Title, ReleaseDate, the CVEs in cve, CVEExploitedITW, an Archived flag and the Url; ICS advisories also give the Vendor, AffectedProducts, Mitigations and usually a CVSS score. CISA's CSAF advisory documents are in cisa-csaf, and the exploited-vulnerability catalogue is cisa-kev.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -16123,7 +16127,7 @@ Return vulnerability data stored in index \"cisa-csaf\"
 This endpoint allows you to retrieve a paginated list of all documents from the cisa-csaf index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CISA Security Advisories - CSAF
+**Index Description:** Each record is one CISA advisory as a CSAF document from CISA's public CSAF repository, identified by id (for example VA-26-328-01). Records give the title, summary, the CVEs in cve, references, date_added, updated_at, the url of the CSAF JSON file and the parsed document in csaf_json, including its product_tree and per-vulnerability details. Unlike cisa-alerts, which flattens advisories into named fields, this index keeps the machine-readable CSAF structure.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -16261,7 +16265,7 @@ Return vulnerability data stored in index \"cisa-kev\"
 This endpoint allows you to retrieve a paginated list of all documents from the cisa-kev index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CISA KEV (Known Exploited Vulnerabilities)
+**Index Description:** Each record is one entry in CISA's Known Exploited Vulnerabilities catalog, keyed by cve, with vendorProject, product, vulnerabilityName, shortDescription, cwes, the requiredAction, the remediation dueDate, knownRansomwareCampaignUse, notes, date_added and updated_at. It holds what CISA publishes and nothing more; vulncheck-kev is VulnCheck's own, separately maintained catalog, which also links the exploits and exploitation reports behind each entry.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -16399,7 +16403,7 @@ Return vulnerability data stored in index \"cisco-csaf\"
 This endpoint allows you to retrieve a paginated list of all documents from the cisco-csaf index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cisco CSAF
+**Index Description:** Each record is one Cisco security advisory in CSAF format, identified by its cisco-sa ID in identifier, with the title, url and CVEs in cve, and the complete CSAF document in csaf with its document metadata, product_tree and per-vulnerability details. Advisories are published by the Cisco PSIRT. The cisco index has the same advisories as flat fields (severity, CWE, bug IDs) without the CSAF product tree.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -16537,7 +16541,7 @@ Return vulnerability data stored in index \"cisco\"
 This endpoint allows you to retrieve a paginated list of all documents from the cisco index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cisco Security Advisories
+**Index Description:** Each record is one Cisco security advisory, identified by its cisco-sa ID in identifier, with the title, summary, severity, workarounds, CWE, the Cisco bug IDs in ciscoBugId, the CVEs in cve, and links to the advisory and its CSAF and CVRF documents. Advisories are published by the Cisco PSIRT. For the same advisories with the full CSAF document, including product trees, see cisco-csaf.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -16675,7 +16679,7 @@ Return vulnerability data stored in index \"cisco-known-good-values\"
 This endpoint allows you to retrieve a paginated list of all documents from the cisco-known-good-values index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cisco Known Good Values
+**Index Description:** Each record is one Cisco software file, identified by filename, with its known good hash values in md5 and sha512 (and sha1 and sha256 on some records), the file type in dtype (such as osimage), the platform and boot integrity visibility values in biv_category and biv_hash where given, and the published date. Values are published by Cisco so a running image or boot file can be checked against them. Records carry no CVEs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -16813,7 +16817,7 @@ Return vulnerability data stored in index \"cisco-talos\"
 This endpoint allows you to retrieve a paginated list of all documents from the cisco-talos index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Cisco Talos Advisories
+**Index Description:** Each record is one Cisco Talos vulnerability report, identified by talos_id (TALOS-YYYY-NNNN), on a flaw Talos researchers found, mostly in third-party products such as router SDKs, drivers and document parsers. Records give the title, the report url on talosintelligence.com, the CVEs in cve and date_added. Cisco's own product security advisories are in the cisco index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -16951,7 +16955,7 @@ Return vulnerability data stored in index \"citrix\"
 This endpoint allows you to retrieve a paginated list of all documents from the citrix index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Citrix Security Advisories
+**Index Description:** Each record is one Citrix security bulletin, identified by its CTX article number in CitrixId, with the Title, Severity, a Description of the vulnerabilities, the affected Products, the Link and the CVEs in cve. Bulletins are published by Citrix for products such as Citrix ADC, Citrix Gateway, Virtual Apps and Desktops and XenServer.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -17089,7 +17093,7 @@ Return vulnerability data stored in index \"claroty\"
 This endpoint allows you to retrieve a paginated list of all documents from the claroty index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Team 82: The Claroty Research Team
+**Index Description:** Each record is one vulnerability disclosed by Team82, Claroty's research team, keyed by the CVE in cve and linked to its entry on Claroty's disclosure dashboard in claroty_url. Records name the affected vendor and product, with the cvss_v3 score, a link to the vendor's advisory or product page in advisory_url (empty on some records) and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -17227,7 +17231,7 @@ Return vulnerability data stored in index \"cloudbees\"
 This endpoint allows you to retrieve a paginated list of all documents from the cloudbees index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CloudBees Security Advisories
+**Index Description:** Each record is one issue from a CloudBees security advisory, identified in id by its issue number (usually SECURITY-, sometimes BEE- or CTR-), with a title naming the flaw and affected plugin or product, a summary giving the affected versions, the url of the advisory section and any CVEs in cve. Advisories are published by CloudBees and cover Jenkins plugins, such as Simple Queue Plugin, as well as CloudBees products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -17356,6 +17360,144 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **index_cloudlinux_get**
+> RenderResponseWithMetadataArrayAdvisoryCloudLinuxPaginatePagination index_cloudlinux_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+
+Return vulnerability data stored in index \"cloudlinux\"
+
+### Overview
+This endpoint allows you to retrieve a paginated list of all documents from the cloudlinux index. \
+By default, a maximum of 100 documents are shown per page.
+
+**Index Description:** Each record is one CloudLinux security advisory, identified by its CLSA number in id (such as CLSA-2026:65160), with a title giving its severity and the updated package, a summary of the fixes, the errata url, the CVEs it fixes in cve, and the fixed packages with architecture, RPM file name and checksum in packages. Advisories are published by CloudLinux.
+
+### Paging Over Large Data (cursor)
+In order to allow users to iterate over large index datasets, this endpoint provides a server-side
+"cursor" mechanism. To use the cursor, first call `GET /index/cloudlinux?start_cursor`, the response will
+have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
+`GET /index/cloudlinux?cursor=<next_cursor_id>`
+
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_with_metadata_array_advisory_cloud_linux_paginate_pagination import RenderResponseWithMetadataArrayAdvisoryCloudLinuxPaginatePagination
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.IndicesApi(api_client)
+    page = 56 # int | set the page number of the response (optional)
+    limit = 56 # int | limit the number of findings in the response (optional)
+    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
+    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
+    order = 'order_example' # str | direction of the sort (optional)
+    sort = 'sort_example' # str | field by which to sort the results (optional)
+    cve = 'cve_example' # str | Specify a CVE ID to search with. (optional)
+    alias = 'alias_example' # str | Specify a vulnerability alias to search with. (optional)
+    iava = 'iava_example' # str | Specify an IAVA ID to search with. (optional)
+    jvndb = 'jvndb_example' # str | Specify a JVNDB ID to search with. (optional)
+    ilvn = 'ilvn_example' # str | Specify an ILVN ID to search with. (optional)
+    threat_actor = 'threat_actor_example' # str | Specify a threat actor name to search with. (optional)
+    mitre_id = 'mitre_id_example' # str | Specify a MITRE ID to search with. (optional)
+    misp_id = 'misp_id_example' # str | Specify a MISP ID to search with. (optional)
+    ransomware = 'ransomware_example' # str | Specify a ransomeware family name to search with. (optional)
+    botnet = 'botnet_example' # str | Specify a botnet name to search with. (optional)
+    published = 'published_example' # str | Specify a published date (optional)
+    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
+    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
+    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
+    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
+    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
+    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
+    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
+
+    try:
+        # Return vulnerability data stored in index \"cloudlinux\"
+        api_response = api_instance.index_cloudlinux_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+        print("The response of IndicesApi->index_cloudlinux_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IndicesApi->index_cloudlinux_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| set the page number of the response | [optional] 
+ **limit** | **int**| limit the number of findings in the response | [optional] 
+ **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
+ **start_cursor** | **str**| request server-side paging | [optional] 
+ **order** | **str**| direction of the sort | [optional] 
+ **sort** | **str**| field by which to sort the results | [optional] 
+ **cve** | **str**| Specify a CVE ID to search with. | [optional] 
+ **alias** | **str**| Specify a vulnerability alias to search with. | [optional] 
+ **iava** | **str**| Specify an IAVA ID to search with. | [optional] 
+ **jvndb** | **str**| Specify a JVNDB ID to search with. | [optional] 
+ **ilvn** | **str**| Specify an ILVN ID to search with. | [optional] 
+ **threat_actor** | **str**| Specify a threat actor name to search with. | [optional] 
+ **mitre_id** | **str**| Specify a MITRE ID to search with. | [optional] 
+ **misp_id** | **str**| Specify a MISP ID to search with. | [optional] 
+ **ransomware** | **str**| Specify a ransomeware family name to search with. | [optional] 
+ **botnet** | **str**| Specify a botnet name to search with. | [optional] 
+ **published** | **str**| Specify a published date | [optional] 
+ **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
+ **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
+ **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
+ **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
+ **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
+ **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
+ **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
+
+### Return type
+
+[**RenderResponseWithMetadataArrayAdvisoryCloudLinuxPaginatePagination**](RenderResponseWithMetadataArrayAdvisoryCloudLinuxPaginatePagination.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **index_cloudvulndb_get**
 > RenderResponseWithMetadataArrayAdvisoryCloudVulnDBAdvisoryPaginatePagination index_cloudvulndb_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
 
@@ -17365,7 +17507,7 @@ Return vulnerability data stored in index \"cloudvulndb\"
 This endpoint allows you to retrieve a paginated list of all documents from the cloudvulndb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CloudVulnDB
+**Index Description:** Each record is one cloud service vulnerability or security issue from CloudVulnDB (cloudvulndb.org), identified by its Title and Link, with the AffectedServices, References, any cve and date_added. Most entries have no CVE. open-cvdb draws on the same database in a layout that adds summary, affected_platforms, known exploitation and remediation fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -17503,7 +17645,7 @@ Return vulnerability data stored in index \"cnnvd\"
 This endpoint allows you to retrieve a paginated list of all documents from the cnnvd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** The Chinese National Vulnerability Database
+**Index Description:** Each record is one entry in China's National Vulnerability Database of Information Security (CNNVD), identified by id in the form CNNVD-202403-2755, with its CVE in cve where one exists. It carries the Chinese title in name_cn and description in vuln-description_cn, severity and vulnerability type in both Chinese and English (severity_cn, severity_en, vuln-type_cn, vuln-type_en), published-date, modified-date, a url to the CNNVD page and, on some entries, a source. CNNVD is distinct from CNVD, whose data is in cnvd-bulletins and cnvd-flaws.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -17641,7 +17783,7 @@ Return vulnerability data stored in index \"cnvd-bulletins\"
 This endpoint allows you to retrieve a paginated list of all documents from the cnvd-bulletins index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CNVD Bulletins
+**Index Description:** Each record is one security bulletin from CNVD, the China National Vulnerability Database, identified by id and its CNTA number in cnta, with the title in Chinese. Records list the CNVD vulnerability IDs it covers in cnvd, the CVEs in cve, reference_urls, the bulletin date and url. Bulletins are notices about notable vulnerabilities; the individual CNVD vulnerability entries are in cnvd-flaws.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -17779,7 +17921,7 @@ Return vulnerability data stored in index \"cnvd-flaws\"
 This endpoint allows you to retrieve a paginated list of all documents from the cnvd-flaws index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CNVD Flaws
+**Index Description:** Each record is one vulnerability entry in CNVD, the China National Vulnerability Database, identified by its CNVD ID (CNVD-YYYY-NNNNN) in id and cnvd. Text is in Chinese: title_cn, affected_products_cn, vuln_description_cn, vuln_type_cn, vuln_solution_cn and vendor_patch_cn, with harm_level giving the severity and CVSS 2 vector. Records also give the CVEs in cve, reference_urls, public_date, submission_time and update_time. CNVD bulletins are in cnvd-bulletins, and the separate CNNVD database is in cnnvd.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -17917,7 +18059,7 @@ Return vulnerability data stored in index \"cocoapods\"
 This endpoint allows you to retrieve a paginated list of all documents from the cocoapods index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CocoaPods packages with package versions
+**Index Description:** Each record is one CocoaPods (Swift, Objective-C) pod package version, identified by name and version, with its Package URLs in purl (pkg:cocoapods/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.source links to the pod's source repository or archive. VulnCheck compiles the CVE mapping. swift covers Swift Package Manager packages instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -18055,7 +18197,7 @@ Return vulnerability data stored in index \"codeberg-exploits\"
 This endpoint allows you to retrieve a paginated list of all documents from the codeberg-exploits index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Codeberg Exploits
+**Index Description:** Each record is one exploit or proof-of-concept file in a public Codeberg repository, linked to the single cve it targets. It gives the repository (repo_id, repo_full_path, repo_owner, repo_name, html_url and clone URLs), the reference_url of the exploit file, an exploit_type such as remote-with-credentials, stars, forks and the repository's date_added and date_last_revised. commit_hash and date_cached identify the commit VulnCheck froze in its own cached clone, at clone_ssh_url_cached. The github-exploits, gitlab-exploits, gitee-exploits and bitbucket-exploits indices hold the same record for other hosts; exploits summarises all exploits per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -18193,7 +18335,7 @@ Return vulnerability data stored in index \"codesys\"
 This endpoint allows you to retrieve a paginated list of all documents from the codesys index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Codesys Advisories
+**Index Description:** Each record is one CODESYS security advisory, identified by codesys_id (year, sequence and internal ticket, for example 2026-18_RTS-107), with its title, CVEs, CWEs, date_last_revised, a link to the advisory and, on newer advisories, csaf_url pointing at the CSAF document hosted by CERT@VDE. Covers the CODESYS runtime, development system and web server, which many PLC vendors embed.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -18331,7 +18473,7 @@ Return vulnerability data stored in index \"commvault\"
 This endpoint allows you to retrieve a paginated list of all documents from the commvault index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Commvault Cloud Security Advisories
+**Index Description:** Each record is one Commvault security advisory, identified in id by its advisory number (such as CV_2026_11_1) or, on a few older records, a short name, with a title, a description, a severity (which can be NO IMPACT for advisories stating a product is unaffected), a CVSS range where given, the resolution, the impacted products, references and any CVEs in cve. Advisories are published by Commvault.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -18469,7 +18611,7 @@ Return vulnerability data stored in index \"compass-security\"
 This endpoint allows you to retrieve a paginated list of all documents from the compass-security index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Compass Security Advisories
+**Index Description:** Each record is one Compass Security advisory, identified by csnc_id (CSNC-YYYY-NNN), describing a vulnerability its researchers found in a third-party product. Records name the vendor and product, with risk, severity and effect (for example Locally exploitable), an introduction to the product and flaw, the advisory url, references, any CVEs in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -18607,7 +18749,7 @@ Return vulnerability data stored in index \"composer\"
 This endpoint allows you to retrieve a paginated list of all documents from the composer index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PHP Composer packages with package versions
+**Index Description:** Each record is one PHP Composer package version, identified by name and version, with its Package URLs in purl (pkg:composer/vendor/name@version). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.source and artifacts.binary links plus published_date. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -18745,7 +18887,7 @@ Return vulnerability data stored in index \"conan\"
 This endpoint allows you to retrieve a paginated list of all documents from the conan index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** C/C++ packages with package versions
+**Index Description:** Each record is one Conan (C/C++) package version, identified by name and version, with its Package URLs in purl (pkg:conan/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.source archive URLs. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -18883,7 +19025,7 @@ Return vulnerability data stored in index \"coreimpact\"
 This endpoint allows you to retrieve a paginated list of all documents from the coreimpact index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Core Impact
+**Index Description:** Each record is one module in the Core Impact penetration testing product, identified by its title, with any CVEs it targets in cve, the platform it runs against (Windows and so on), exploit_type such as Exploits / Client Side, Exploits / Remote or Denial of Service / Remote, and date_added. Records show that Core Impact has a module for a CVE but contain no exploit code; metasploit and exploitdb cover other exploit collections.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -19012,6 +19154,144 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **index_corretto_get**
+> RenderResponseWithMetadataArrayAdvisoryCorrettoPaginatePagination index_corretto_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+
+Return vulnerability data stored in index \"corretto\"
+
+### Overview
+This endpoint allows you to retrieve a paginated list of all documents from the corretto index. \
+By default, a maximum of 100 documents are shown per page.
+
+**Index Description:** Each record is one Amazon Corretto release, identified by its version number in id (for example 8.312.07.1), taken from the CHANGELOG file in that Corretto major version's GitHub repository. A record lists the CVEs fixed in that release in cve and links the changelog in url. Records hold no title or summary, so they answer which Corretto release fixed a CVE rather than describing the flaw.
+
+### Paging Over Large Data (cursor)
+In order to allow users to iterate over large index datasets, this endpoint provides a server-side
+"cursor" mechanism. To use the cursor, first call `GET /index/corretto?start_cursor`, the response will
+have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
+`GET /index/corretto?cursor=<next_cursor_id>`
+
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_with_metadata_array_advisory_corretto_paginate_pagination import RenderResponseWithMetadataArrayAdvisoryCorrettoPaginatePagination
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.IndicesApi(api_client)
+    page = 56 # int | set the page number of the response (optional)
+    limit = 56 # int | limit the number of findings in the response (optional)
+    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
+    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
+    order = 'order_example' # str | direction of the sort (optional)
+    sort = 'sort_example' # str | field by which to sort the results (optional)
+    cve = 'cve_example' # str | Specify a CVE ID to search with. (optional)
+    alias = 'alias_example' # str | Specify a vulnerability alias to search with. (optional)
+    iava = 'iava_example' # str | Specify an IAVA ID to search with. (optional)
+    jvndb = 'jvndb_example' # str | Specify a JVNDB ID to search with. (optional)
+    ilvn = 'ilvn_example' # str | Specify an ILVN ID to search with. (optional)
+    threat_actor = 'threat_actor_example' # str | Specify a threat actor name to search with. (optional)
+    mitre_id = 'mitre_id_example' # str | Specify a MITRE ID to search with. (optional)
+    misp_id = 'misp_id_example' # str | Specify a MISP ID to search with. (optional)
+    ransomware = 'ransomware_example' # str | Specify a ransomeware family name to search with. (optional)
+    botnet = 'botnet_example' # str | Specify a botnet name to search with. (optional)
+    published = 'published_example' # str | Specify a published date (optional)
+    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
+    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
+    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
+    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
+    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
+    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
+    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
+
+    try:
+        # Return vulnerability data stored in index \"corretto\"
+        api_response = api_instance.index_corretto_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+        print("The response of IndicesApi->index_corretto_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IndicesApi->index_corretto_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| set the page number of the response | [optional] 
+ **limit** | **int**| limit the number of findings in the response | [optional] 
+ **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
+ **start_cursor** | **str**| request server-side paging | [optional] 
+ **order** | **str**| direction of the sort | [optional] 
+ **sort** | **str**| field by which to sort the results | [optional] 
+ **cve** | **str**| Specify a CVE ID to search with. | [optional] 
+ **alias** | **str**| Specify a vulnerability alias to search with. | [optional] 
+ **iava** | **str**| Specify an IAVA ID to search with. | [optional] 
+ **jvndb** | **str**| Specify a JVNDB ID to search with. | [optional] 
+ **ilvn** | **str**| Specify an ILVN ID to search with. | [optional] 
+ **threat_actor** | **str**| Specify a threat actor name to search with. | [optional] 
+ **mitre_id** | **str**| Specify a MITRE ID to search with. | [optional] 
+ **misp_id** | **str**| Specify a MISP ID to search with. | [optional] 
+ **ransomware** | **str**| Specify a ransomeware family name to search with. | [optional] 
+ **botnet** | **str**| Specify a botnet name to search with. | [optional] 
+ **published** | **str**| Specify a published date | [optional] 
+ **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
+ **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
+ **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
+ **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
+ **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
+ **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
+ **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
+
+### Return type
+
+[**RenderResponseWithMetadataArrayAdvisoryCorrettoPaginatePagination**](RenderResponseWithMetadataArrayAdvisoryCorrettoPaginatePagination.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **index_cpe_vulnerable_get**
 > RenderResponseWithMetadataArrayAdvisoryVCVulnerableCPEsPaginatePagination index_cpe_vulnerable_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
 
@@ -19021,7 +19301,7 @@ Return vulnerability data stored in index \"cpe-vulnerable\"
 This endpoint allows you to retrieve a paginated list of all documents from the cpe-vulnerable index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Unrolled VulnCheck CPEs
+**Index Description:** Each record is one CVE, in cve, with unrolled: the list of individual CPE 2.3 names, one per product version, that VulnCheck has generated as vulnerable to it. It is a flat lookup of vulnerable product versions; vulncheck-config holds VulnCheck's CPE configurations for a CVE as match criteria and version ranges instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -19159,7 +19439,7 @@ Return vulnerability data stored in index \"crestron\"
 This endpoint allows you to retrieve a paginated list of all documents from the crestron index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Crestron Security Advisories
+**Index Description:** Each record is one Crestron security advisory, with a title naming the affected products or the issue (for example AirMedia AM-100 and AM-101, or a named CVE such as KR00K), the advisory text in threat, any CVEs in cve and references. Advisories are published by Crestron.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -19297,7 +19577,7 @@ Return vulnerability data stored in index \"crowdsec\"
 This endpoint allows you to retrieve a paginated list of all documents from the crowdsec index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CrowdSec Security Advisories
+**Index Description:** Each record is one entry in CrowdSec's CVE explorer, named for a CVE, with that CVE (occasionally alongside related ones) in cve, a title, a summary of the flaw and a url to the CrowdSec page. eitw marks whether CrowdSec has seen it exploited in the wild, first_seen records when CrowdSec first saw it, and date_added is included. Use it for exploitation evidence rather than for affected products or fixes.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -19435,7 +19715,7 @@ Return vulnerability data stored in index \"curl\"
 This endpoint allows you to retrieve a paginated list of all documents from the curl index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Curl CVEs
+**Index Description:** Each record is one curl vulnerability, keyed by the CVE in cve, as published by the curl project. The info field holds the project's OSV-format record for it, with an id such as CURL-CVE-2026-80230, aliases, summary, details, published and modified dates, affected version ranges and credits. url links to the vulnerability page on curl.se.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -19573,7 +19853,7 @@ Return vulnerability data stored in index \"cves_identity_mappings\"
 This endpoint allows you to retrieve a paginated list of all documents from the cves_identity_mappings index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CVE To Various IDs Mapping. This index holds cves to different ids mappings
+**Index Description:** Each record maps one CVE, in cve, to its equivalent identifiers in other vulnerability databases. mappings lists each one as a source, id and url, for example an EUVD ID from ENISA, a JVNDB entry or a GHSA advisory. VulnCheck builds the cross-reference from the sources it ingests. Use it to go from a CVE to the regional or platform-specific record of the same flaw; vulnerability-aliases maps CVEs to common names such as Log4Shell instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -19713,7 +19993,7 @@ Return vulnerability data stored in index \"cwe\"
 This endpoint allows you to retrieve a paginated list of all documents from the cwe index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Common Weakness Enumeration Database
+**Index Description:** Each record is one weakness from MITRE's Common Weakness Enumeration, identified by weakness_id (for example 1126), with its weakness_name, abstraction, structure, status, description and relationships to other CWEs. VulnCheck adds kev_count and vulncheck_nvd_count, the number of known exploited and NVD vulnerabilities assigned the weakness, and a weighted_score. Records are keyed by weakness, not by CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -19851,7 +20131,7 @@ Return vulnerability data stored in index \"dahua\"
 This endpoint allows you to retrieve a paginated list of all documents from the dahua index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Dahua Security Advisories
+**Index Description:** Each record is one Dahua PSIRT security advisory, with id (the trusted-center page number or, on newer advisories, the DHCC-SA advisory number), a title that leads with the DHCC advisory number, a summary of the affected products and issue, the CVEs it addresses and a link. Covers Dahua IP cameras, NVRs and software such as DSS, and third-party issues such as Apache Struts and Log4j. Many records hold only a url, with id, title, summary and cve empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -19989,7 +20269,7 @@ Return vulnerability data stored in index \"danfoss\"
 This endpoint allows you to retrieve a paginated list of all documents from the danfoss index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Danfoss Security Advisories
+**Index Description:** Each record is one Danfoss security advisory, identified by its DSA number in id, with a title, summary and description of the flaw, the affected_products and the versions they are fixed in, mitigation steps, references, the advisory url and the CVEs in cve. Advisories are published by Danfoss through its coordinated vulnerability disclosure page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -20127,7 +20407,7 @@ Return vulnerability data stored in index \"dassault\"
 This endpoint allows you to retrieve a paginated list of all documents from the dassault index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Dassault Systèmes Security Advisories
+**Index Description:** Each record is one Dassault Systemes security advisory, normally for a single CVE, with its title, details, affected_products (for example ENOVIA, DELMIA Apriso or SOLIDWORKS eDrawings), affected_versions as a release range, a severity rating and a link to the advisory. Records carry no vendor advisory ID; the cve and url identify them. Some records hold unrelated page text in title, with cve and the other fields empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -20265,7 +20545,7 @@ Return vulnerability data stored in index \"debian-dsa\"
 This endpoint allows you to retrieve a paginated list of all documents from the debian-dsa index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Debian Security Advisories
+**Index Description:** Each record is one Debian Security Advisory (DSA) or Debian LTS Advisory (DLA), identified in dsa (for example DLA-856-1), as listed by the Debian Security Tracker. A record carries a short title, affected_packages with the package name and fixed version, the CVEs it addresses in cve (empty for some updates), the date it was added, and url to the tracker page. For per-package CVE status across Debian releases, use debian instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -20403,7 +20683,7 @@ Return vulnerability data stored in index \"debian\"
 This endpoint allows you to retrieve a paginated list of all documents from the debian index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Debian Security Advisories
+**Index Description:** Each record is one Debian source package from the Debian Security Tracker, identified by package_name, with every CVE tracked against it. associated_cves gives, for each CVE, its description, the Debian bug number, scope, and per-release status (for example bookworm or trixie) with the package version in each repository, the fixed_version and urgency. cve lists all the CVEs. Unlike debian-dsa, which holds the advisories themselves, this index is per package.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -20541,7 +20821,7 @@ Return vulnerability data stored in index \"debian-packages\"
 This endpoint allows you to retrieve a paginated list of all documents from the debian-packages index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Debian Packages
+**Index Description:** Each record is one Debian package, identified by Name, with a versions list giving each release, version, arch and published_date it appears in, from Debian 9 Stretch onward. It also carries the package's cve list, SecFixes, license and a binary flag. debian-purls holds the same packages one version per record, keyed by Package URL with per-version CVEs and fixed versions; debian and debian-dsa hold Debian's security tracker and advisories.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -20679,7 +20959,7 @@ Return vulnerability data stored in index \"debian-purls\"
 This endpoint allows you to retrieve a paginated list of all documents from the debian-purls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Debian PURLs
+**Index Description:** Each record is one Debian package version, identified by name and version, with its Package URLs in purl (pkg:deb/debian/, qualified by release in distro such as debian-13, from Debian 9 Stretch onward). cves lists the CVEs affecting that version, and vulnerabilities pairs each CVE (detection) with the fixed_version that resolves it; licenses and published_date are filled where the source has them. VulnCheck compiles the mapping. debian-packages instead groups all versions of a package name into one record, and debian and debian-dsa hold Debian's security tracker and advisories.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -20817,7 +21097,7 @@ Return vulnerability data stored in index \"dell\"
 This endpoint allows you to retrieve a paginated list of all documents from the dell index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Dell Security Advisories
+**Index Description:** Each record is one Dell security advisory, titled with its DSA number (such as DSA-2023-449) and identified by its knowledge base ArticleNumber, with the Severity, the affected product slugs in CombinedProductList, the Url and the CVEs in cve. Advisories are published by Dell.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -20955,7 +21235,7 @@ Return vulnerability data stored in index \"delta\"
 This endpoint allows you to retrieve a paginated list of all documents from the delta index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Delta Controls Security Bulletins
+**Index Description:** Each record is one Delta Controls security bulletin for its building automation products, identified by Id (SecB0017 style), with Title, Description, AffectedProducts, RecommendedAction, CVSS, the CVEs it addresses and Link to the bulletin PDF. Bulletins cover Delta products such as enteliWEB and third-party components such as Niagara. Some records leave Title and AffectedProducts empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -21093,7 +21373,7 @@ Return vulnerability data stored in index \"dfn-cert\"
 This endpoint allows you to retrieve a paginated list of all documents from the dfn-cert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** DFN-CERT Security Advisories
+**Index Description:** Each record is one advisory from the German DFN-CERT, written in German and numbered at the start of its title (for example 2026-3586), summarising vulnerabilities in third-party software such as Suricata. Records give title_de and summary_de, the url on the DFN-CERT advisory archive, the CVEs in cve, date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -21231,7 +21511,7 @@ Return vulnerability data stored in index \"django\"
 This endpoint allows you to retrieve a paginated list of all documents from the django index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Django Security Issues
+**Index Description:** Each record is one Django security issue, keyed by the CVE in cve, as announced by the Django project in its security release posts. A record holds a title describing the flaw, affected listing the vulnerable Django release series (for example Django 1.9 and Django 1.8), the date it was announced, and url linking to the security release post on djangoproject.com.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -21369,7 +21649,7 @@ Return vulnerability data stored in index \"dlink\"
 This endpoint allows you to retrieve a paginated list of all documents from the dlink index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** DLink Security Advisories
+**Index Description:** Each record is one D-Link security announcement, identified by its SAP number in id (such as SAP10199), with a title naming the affected product, the announcement url and any CVEs in cve; the summary field is usually empty. Announcements are published by D-Link.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -21507,7 +21787,7 @@ Return vulnerability data stored in index \"dnn\"
 This endpoint allows you to retrieve a paginated list of all documents from the dnn index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** DNN Security Advisories
+**Index Description:** Each record is one DNN Platform (DotNetNuke) security bulletin, with a title that usually gives its number and severity (such as 2011-10 (Low)), a summary of the flaw, affected and fixed version fields where given, a url to the DNN security center or to a GitHub security advisory for DNN Platform, and any CVEs in cve. Bulletins are published by the DNN project.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -21645,7 +21925,7 @@ Return vulnerability data stored in index \"dotcms\"
 This endpoint allows you to retrieve a paginated list of all documents from the dotcms index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** DotCMS Security Advisories
+**Index Description:** Each record is one dotCMS known security issue, identified by its SI number in issue_id, with a title, a numeric severity, the fixed_version, a description, mitigation steps, the researcher in credit, references and any CVEs in cve. Issues are published by dotCMS for its content management system.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -21783,7 +22063,7 @@ Return vulnerability data stored in index \"draeger\"
 This endpoint allows you to retrieve a paginated list of all documents from the draeger index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Draeger Security Advisories
+**Index Description:** Each record is one Draeger product security advisory, identified by vendor_id (for example PSA-26-296-1-PHP-Security-Vulnerabilities), with the CVEs it addresses, the url of the advisory document on Draeger's security site, date_added and updated_at. The record holds the identifiers and dates; the affected products and remediation are in the linked advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -21921,7 +22201,7 @@ Return vulnerability data stored in index \"dragos\"
 This endpoint allows you to retrieve a paginated list of all documents from the dragos index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Dragos Security Advisories
+**Index Description:** Each record is one Dragos advisory, mostly about vulnerabilities in industrial control system products such as PLC programming software, SCADA software or safety system modules. Records are minimal: a Title naming the product, a Link to Dragos's advisories page rather than the individual advisory, and the CVEs in cve; date_added and updated_at are unset.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -22059,7 +22339,7 @@ Return vulnerability data stored in index \"draytek\"
 This endpoint allows you to retrieve a paginated list of all documents from the draytek index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** DrayTek Security Advisories
+**Index Description:** Each record is one DrayTek security advisory, located by its url, with a title naming the issue or affected Vigor models, an affected list of product and firmware versions, and the CVEs in cve. Titles and affected lists are empty on some records. Advisories are published by DrayTek for its routers and networking products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -22197,7 +22477,7 @@ Return vulnerability data stored in index \"drupal\"
 This endpoint allows you to retrieve a paginated list of all documents from the drupal index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Drupal Security Advisories
+**Index Description:** Each record is one Drupal security advisory from the Drupal Security Team, covering Drupal core or a contributed project. id is the drupal.org node ID and the title carries the advisory ID (for example SA-CONTRIB-2018-026) and project name, and in newer advisories the risk level and vulnerability type. Records hold project, a summary, risk as the Drupal risk calculator vector, affected, cve (often empty) and url to the advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -22335,7 +22615,7 @@ Return vulnerability data stored in index \"eaton\"
 This endpoint allows you to retrieve a paginated list of all documents from the eaton index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Eaton Advisories
+**Index Description:** Each record is one Eaton security advisory or bulletin, identified by eaton_id: ETN-VA numbers (ETN-VA-2025-1003 style) for vulnerabilities in Eaton products and ETN-SB numbers (ETN-SB-2018-1008 style) for security bulletins, many of them on third-party issues such as WannaCry, BlueKeep, Ripple20 and Wibu-Systems CodeMeter. Each carries its title, the CVEs and CWEs it covers and a link to the document.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -22473,7 +22753,7 @@ Return vulnerability data stored in index \"elastic\"
 This endpoint allows you to retrieve a paginated list of all documents from the elastic index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Elastic Security Advisories
+**Index Description:** Each record is one Elastic security announcement, identified by its ESA number in ESAId (such as ESA-2026-85), with a Summary naming the product and fixed release, Remediation guidance including workarounds for users who cannot upgrade, and the CVEs in cve. Announcements are published by Elastic for Elasticsearch, Kibana and its other products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -22611,7 +22891,7 @@ Return vulnerability data stored in index \"elspec\"
 This endpoint allows you to retrieve a paginated list of all documents from the elspec index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Elspec Security Advisories
+**Index Description:** Each record is one vulnerability in Elspec products, chiefly the G5 digital fault recorder, normally for a single CVE, with its description as the title, a severity rating, the affected versions, the fixed version and a link to the Elspec release notes. affected and fixed make it usable for version checks. Records carry no vendor advisory ID; the cve identifies them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -22749,7 +23029,7 @@ Return vulnerability data stored in index \"emerging-threats-snort\"
 This endpoint allows you to retrieve a paginated list of all documents from the emerging-threats-snort index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Emerging Threats Snort
+**Index Description:** Each record is one Snort rule from Proofpoint's Emerging Threats open ruleset, identified by sid and rev, with the rule_name, references, any CVEs the rule detects, rule_disabled, the url of the ruleset file it was taken from, date_added and updated_at. Many rules detect malware traffic or other network indicators rather than a vulnerability, in which case cve is empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -22887,7 +23167,7 @@ Return vulnerability data stored in index \"emerson\"
 This endpoint allows you to retrieve a paginated list of all documents from the emerson index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Emerson Cyber Security Notifications
+**Index Description:** Each record is one Emerson cyber security notification, with emerson_id (EMR.RMT23001 style, though often empty), its title, the CVEs it addresses and a link to the notification document. Covers Emerson automation products such as DeltaV, Rosemount, WirelessHART and Aventics, and its statements on third-party issues such as Ripple20, WannaCry and Log4j, most of which carry no CVE. Some notifications appear more than once.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -23025,7 +23305,7 @@ Return vulnerability data stored in index \"endoflife\"
 This endpoint allows you to retrieve a paginated list of all documents from the endoflife index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** End Of Life
+**Index Description:** Each record is one product from endoflife.date, identified by name, with the source url and a cycles list giving each release cycle with its releaseDate, eol date or flag, isEol, latest version, latestReleaseDate and lts flag. Data is published by the endoflife.date project and carries no CVEs. The eol index holds release lifecycles keyed by CPE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -23163,7 +23443,7 @@ Return vulnerability data stored in index \"endress\"
 This endpoint allows you to retrieve a paginated list of all documents from the endress index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Endress & Hauser Security Advisories
+**Index Description:** Each record is one Endress+Hauser security advisory, identified in id by its advisory number, usually a VDE number (such as VDE-2026-003), with a title, a summary, the impact, mitigation guidance, the url of the advisory document and the CVEs in cve. Advisories are published by Endress+Hauser and can cover flaws in third-party runtimes bundled in its devices, such as e!Runtime.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -23301,7 +23581,7 @@ Return vulnerability data stored in index \"eol-alibaba\"
 This endpoint allows you to retrieve a paginated list of all documents from the eol-alibaba index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Alibaba EOL
+**Index Description:** Each record is one operating system version in Alibaba Cloud's lifecycle data, with the product and version (such as FreeBSD 11.4 or Red Hat 7), its release_date, the kind of end date in eol_name (for example End-of-maintenance date) and that date in eol_date, plus a source url. Records carry no CVEs. The alibabacloud-eol index holds similar Alibaba Cloud lifecycle data in a nested layout.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -23439,7 +23719,7 @@ Return vulnerability data stored in index \"eol\"
 This endpoint allows you to retrieve a paginated list of all documents from the eol index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck EOL Coverage
+**Index Description:** Each record is one product release with its end-of-life status: vendor, product, release_name, release_date, eol_date, already_eol, a cpe for the release and the source_url the dates come from. VulnCheck compiles it, mainly for operating systems; Windows releases also carry windows_current_build and whether they are an Insider preview. Records are keyed by release, not by CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -23577,7 +23857,7 @@ Return vulnerability data stored in index \"eol-microsoft\"
 This endpoint allows you to retrieve a paginated list of all documents from the eol-microsoft index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Microsoft EOL
+**Index Description:** Deprecated and no longer updated: use microsoft-eol for current Microsoft end-of-life data. Each record is one Microsoft product release, with the product, edition and release, its support_policy, and the start, mainstream, extended end and retirement dates, plus the lifecycle page url. Data comes from Microsoft's lifecycle pages and carries no CVEs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -23715,7 +23995,7 @@ Return vulnerability data stored in index \"epss\"
 This endpoint allows you to retrieve a paginated list of all documents from the epss index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** EPSS Data
+**Index Description:** Each record is one CVE, in cve, with its Exploit Prediction Scoring System values from FIRST: epss_score, the estimated probability that the vulnerability will be exploited in the wild, and epss_percentile, where that score ranks among all scored CVEs. It holds only these two values; the exploits index carries the same EPSS data alongside VulnCheck's exploit and exploitation evidence.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -23853,7 +24133,7 @@ Return vulnerability data stored in index \"euvd\"
 This endpoint allows you to retrieve a paginated list of all documents from the euvd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** European Union Vulnerability Database
+**Index Description:** Each record is one vulnerability in the European Union Vulnerability Database run by ENISA, identified by its EUVD ID in id (EUVD-YYYY-NNNNN), with aliases such as the CVE and GHSA IDs. Records give the description, base_score with its version and vector, epss, the assigner, affected products and vendors with ENISA IDs (enisa_id_product, enisa_id_vendor), an exploited flag with exploited_since, references, date_added and date_updated. It is ENISA's catalogue, separate from NVD (nist-nvd2).
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -23991,7 +24271,7 @@ Return vulnerability data stored in index \"exodus-intel\"
 This endpoint allows you to retrieve a paginated list of all documents from the exodus-intel index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Exodus Intelligence Security Advisories
+**Index Description:** Each record is one Exodus Intelligence public advisory, identified by id (EIP-...), describing a vulnerability its researchers found in a third-party product. Records give the title, summary, the advisory url, the CVEs in cve, the disclosure timeline in disclosed_vendor (when the vendor was told) and disclosed_public, and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -24129,7 +24409,7 @@ Return vulnerability data stored in index \"exploit-chains\"
 This endpoint allows you to retrieve a paginated list of all documents from the exploit-chains index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Exploit Chains
+**Index Description:** Each record is one exploit chain, in which several vulnerabilities are used in sequence by an attacker. cves lists the CVEs in the chain, each with its role as type (for example initial-access), url links to the report describing the chain and date_added gives its date. VulnCheck curates the chains. For the exploits for a single CVE, use exploits.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -24267,7 +24547,7 @@ Return vulnerability data stored in index \"exploitdb\"
 This endpoint allows you to retrieve a paginated list of all documents from the exploitdb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** The Exploit Database
+**Index Description:** Each record is one exploit in OffSec's Exploit Database, identified by edb_id, with its title, author, the CVEs it targets, the url of its exploit-db.com page and date_added. It is a listing of that archive only; the exploits index gathers the exploits for a CVE from ExploitDB and other sources.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -24405,7 +24685,7 @@ Return vulnerability data stored in index \"exploits-changelog\"
 This endpoint allows you to retrieve a paginated list of all documents from the exploits-changelog index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Changelog for VC Exploits Data
+**Index Description:** Each record is the change history of one exploits record, keyed by cve: changes lists every change with its change_time and change_type, such as the record being created, updated or a value deleted. Use it to see when VulnCheck's exploit intelligence for a CVE changed; the current state of the record is in exploits.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -24543,7 +24823,7 @@ Return vulnerability data stored in index \"exploits\"
 This endpoint allows you to retrieve a paginated list of all documents from the exploits index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Exploit Intelligence Data
+**Index Description:** Each record is one CVE, in id, summarising VulnCheck's exploit intelligence for it: whether public, commercial or weaponized exploits exist and max_exploit_maturity; whether it is reported exploited, and by threat actors, ransomware, botnets, honeypots or VulnCheck canaries; inKEV and inVCKEV; epss; counts; trending; and a timeline from NVD publication to the first exploit and threat actor report. exploits lists each known exploit with its maturity and validation_level, and reported_exploitation the sources reporting attacks. exploits-changelog records how each record changed, and the per-host indices such as github-exploits hold the exploit repositories.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -24689,7 +24969,7 @@ Return vulnerability data stored in index \"f5\"
 This endpoint allows you to retrieve a paginated list of all documents from the f5 index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** F5 Security Advisories
+**Index Description:** Each record is one F5 security article, identified by its K number in id (such as K000164306), with a title naming the vulnerability, a summary, the article url and the CVEs in cve. Articles are published by F5 and can cover third-party components F5 ships, such as Apache CXF, as well as F5's own products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -24827,7 +25107,7 @@ Return vulnerability data stored in index \"f-secure\"
 This endpoint allows you to retrieve a paginated list of all documents from the f-secure index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** F-Secure Security Advisories
+**Index Description:** Each record is one F-Secure security advisory, with a title naming the flaw and affected product, a summary, the affected product versions in affected, the advisory url and the CVEs in cve. Advisories are published by F-Secure.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -24965,7 +25245,7 @@ Return vulnerability data stored in index \"fanuc\"
 This endpoint allows you to retrieve a paginated list of all documents from the fanuc index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Fanuc Security Advisories
+**Index Description:** Each record is one FANUC security advisory, with its title (sometimes a FANUC document number), a summary, affected (a list of affected products and versions), the CVEs it addresses and a link to the advisory PDF. Covers FANUC robot controllers, ROBOGUIDE and LINKi software, including third-party components they bundle.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -25103,7 +25383,7 @@ Return vulnerability data stored in index \"fastly\"
 This endpoint allows you to retrieve a paginated list of all documents from the fastly index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Fastly Security Advisories
+**Index Description:** Each record is one Fastly security advisory, with a title naming the flaw (such as a Cranelift code generation issue), a summary, the url of the advisory post and any CVEs in cve. Advisories are published by Fastly and can cover open source projects such as Cranelift.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -25241,7 +25521,7 @@ Return vulnerability data stored in index \"fedora\"
 This endpoint allows you to retrieve a paginated list of all documents from the fedora index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Fedora Security Advisories
+**Index Description:** Each record is one Fedora update advisory, identified by its FEDORA- id (for example FEDORA-2018-d5aa3e1d90), for one Fedora release and architecture given in os_version and os_arch. A record carries type, severity, a title naming the updated build, description, the CVEs addressed in cve, issued and updated dates, references to Red Hat Bugzilla, and packages with the name, version, release and filename of each fixed package.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -25379,7 +25659,7 @@ Return vulnerability data stored in index \"festo\"
 This endpoint allows you to retrieve a paginated list of all documents from the festo index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Festo Security Advisories
+**Index Description:** Each record is one Festo security advisory, identified by its FSA number in id (for example FSA-202603), with its title, a summary, the CVEs it addresses, a link to the advisory and csaf_url pointing at its CSAF document. Covers Festo automation and Festo Didactic products, including flaws in bundled components such as CODESYS.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -25517,7 +25797,7 @@ Return vulnerability data stored in index \"filecloud\"
 This endpoint allows you to retrieve a paginated list of all documents from the filecloud index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** FileCloud Security Advisories
+**Index Description:** Each record is one FileCloud security advisory, titled with its advisory number (such as Advisory: 2019-12), with a summary, affected and fixed version fields, the url of the advisory page and any CVEs in cve. Advisories are published by FileCloud.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -25655,7 +25935,7 @@ Return vulnerability data stored in index \"filezilla\"
 This endpoint allows you to retrieve a paginated list of all documents from the filezilla index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** FileZilla Security Advisories
+**Index Description:** Each record is one FileZilla release entry from the project's version history, titled by version and date (such as 3.9.0.6 (2014-10-20)), with a summary of the security-relevant change and the CVEs it addresses in cve. Entries come from the FileZilla versions page, so a record describes a release rather than a standalone advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -25793,7 +26073,7 @@ Return vulnerability data stored in index \"flatt-security\"
 This endpoint allows you to retrieve a paginated list of all documents from the flatt-security index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Flatt Security Advisories
+**Index Description:** Each record is one Flatt Security advisory for a CVE its researchers reported in third-party software, with some titles given in both English and Japanese. Records give the title, a summary, the advisory url on flatt.tech (keyed by CVE), the CVE in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -25931,7 +26211,7 @@ Return vulnerability data stored in index \"forgerock\"
 This endpoint allows you to retrieve a paginated list of all documents from the forgerock index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ForgeRock Security Advisories
+**Index Description:** Each record is one ForgeRock security advisory, titled by product and advisory number (such as DS Security Advisory 202108), with a summary, the url of the knowledge base article, references and any CVEs in cve. Advisories are published by ForgeRock for products such as Directory Services.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -26069,7 +26349,7 @@ Return vulnerability data stored in index \"fortinet\"
 This endpoint allows you to retrieve a paginated list of all documents from the fortinet index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** FortiGuard Fortinet
+**Index Description:** Each record is one Fortinet PSIRT advisory from FortiGuard, identified by IRNumber (FG-IR-YY-NNN), for a vulnerability in Fortinet's own products. Records give the Title, Summary, CVSSv3 score, AffectedProducts, Solutions, an Acknowledgement of the reporter, References, the CVEs in cve, a Link to the advisory, date_added and updated_at. FortiGuard's IPS signatures are in fortinet-ips.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -26207,7 +26487,7 @@ Return vulnerability data stored in index \"fortinet-ips\"
 This endpoint allows you to retrieve a paginated list of all documents from the fortinet-ips index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Fortinet Labs Threat Encyclopedia
+**Index Description:** Each record is one IPS signature from the FortiGuard Labs threat encyclopedia, identified by its numeric id, that detects attempts to exploit a vulnerability. Records give the signature name in title, a summary of the attack it detects, the affected product and version, an epss value, the CVEs in cve, references, the encyclopedia url, date_added and updated_at. Fortinet's advisories for its own products are in fortinet.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -26345,7 +26625,7 @@ Return vulnerability data stored in index \"foxit\"
 This endpoint allows you to retrieve a paginated list of all documents from the foxit index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Foxit Security Bulletins
+**Index Description:** Each record is one Foxit security bulletin entry, titled by the release that fixes it (such as Foxit PDF Editor 12.1.7), with a summary, an affected list of products and versions, the url and any CVEs in cve. Bulletins are published by Foxit for its PDF products, such as Foxit PDF Editor.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -26483,7 +26763,7 @@ Return vulnerability data stored in index \"freebsd\"
 This endpoint allows you to retrieve a paginated list of all documents from the freebsd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** FreeBSD Security Advisories
+**Index Description:** Each record is one FreeBSD security advisory from the FreeBSD security team, identified by Name (for example FreeBSD-SA-02:25.bzip2). A record carries Topic, Category, Module, Announced date, Credits, Affects naming the vulnerable FreeBSD releases, Corrections listing each branch or release and when it was corrected, the CVEs in cve where assigned, and url to the signed advisory text.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -26621,7 +26901,7 @@ Return vulnerability data stored in index \"fresenius\"
 This endpoint allows you to retrieve a paginated list of all documents from the fresenius index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Fresenius Security Advisories
+**Index Description:** Each record is one Fresenius cybersecurity statement or bulletin, typically on a named vulnerability (BLUFFS, OpenSSH, Follina), with a title carrying its publication date, a summary, description, mitigation, the CVEs and references it cites and a link to the statement. Records carry no vendor advisory ID, so title and url identify them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -26759,7 +27039,7 @@ Return vulnerability data stored in index \"gallagher\"
 This endpoint allows you to retrieve a paginated list of all documents from the gallagher index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Gallagher Security Advisories
+**Index Description:** Each record is one Gallagher security advisory for a single CVE, with Title set to the CVE ID, Severity (rating and CVSS vector), Affected product, ReportedBy, ActiveExploitation, Description, Fixes and Url. Fixes, where given, lists the fixed release per maintained version as text. Covers Gallagher Command Centre, its controllers and readers.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -26897,7 +27177,7 @@ Return vulnerability data stored in index \"gcp\"
 This endpoint allows you to retrieve a paginated list of all documents from the gcp index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GCP Security Bulletins
+**Index Description:** Each record is one Google Cloud security bulletin, identified by its GCP number in id (such as gcp-2024-047), with a summary or latest update note, the bulletin url, references to the per-product bulletin sections (for example GKE), the CVEs in cve, and its added and updated dates. Bulletins are published by Google Cloud.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -27035,7 +27315,7 @@ Return vulnerability data stored in index \"ge-gas\"
 This endpoint allows you to retrieve a paginated list of all documents from the ge-gas index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GE Gas Product Security Advisories
+**Index Description:** Each record is one GE Gas Power product security advisory, linked on the GE Vernova site, with a title naming the affected product or issue (a few carry only the advisory date), a summary, the CVEs it addresses and a link to the advisory document. Covers GE control software such as ToolboxST, WorkstationST and Mark VIe, and many assessments of third-party flaws, such as VMware ESXi, FortiOS and Log4j issues. Records carry no vendor advisory ID. Medical device advisories from GE HealthCare are in ge-healthcare.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -27173,7 +27453,7 @@ Return vulnerability data stored in index \"ge-healthcare\"
 This endpoint allows you to retrieve a paginated list of all documents from the ge-healthcare index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GE Healthcare Advisories
+**Index Description:** Each record is one GE HealthCare product security notice, with its title, description, base_score, the CVEs it addresses, references, date_last_updated and a link to the notice. Many notices assess third-party issues such as SolarWinds or VMware ESXi malware for GE HealthCare devices. Some notices without a CVE carry a placeholder in cve (for example CVE-2022-00001) rather than an assigned ID. Not to be confused with ge-gas.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -27311,7 +27591,7 @@ Return vulnerability data stored in index \"gem\"
 This endpoint allows you to retrieve a paginated list of all documents from the gem index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Ruby (gem) packages with package versions
+**Index Description:** Each record is one Ruby gem package version, identified by name and version, with its Package URLs in purl (pkg:gem/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.binary links to the .gem file on rubygems.org plus published_date. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -27449,7 +27729,7 @@ Return vulnerability data stored in index \"gen\"
 This endpoint allows you to retrieve a paginated list of all documents from the gen index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Gen Security Advisories
+**Index Description:** Each record is one Gen Digital security advisory entry, with the CVE in cve, a summary, a CVSS vector and score, and on some records a title, covering products such as Avast and AVG Antivirus, Norton, CCleaner and Symantec Endpoint Protection. The id and affected fields are empty and every record links to the same advisories page, so the CVE is the reliable key. Advisories are published by Gen Digital.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -27587,7 +27867,7 @@ Return vulnerability data stored in index \"genetec\"
 This endpoint allows you to retrieve a paginated list of all documents from the genetec index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Genetec Security Advisories
+**Index Description:** Each record is one Genetec security advisory, with its title, a summary, the CVEs it addresses and a link to the advisory. Covers Genetec Security Center and its roles, such as ALPR Manager, and Genetec's notices on third-party issues such as Intel security advisories. Records carry no vendor advisory ID, so title and url identify them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -27725,7 +28005,7 @@ Return vulnerability data stored in index \"ghsa\"
 This endpoint allows you to retrieve a paginated list of all documents from the ghsa index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GHSA
+**Index Description:** Each record is one GitHub security advisory as published in the github/advisory-database repository, both GitHub-reviewed and unreviewed, with the advisory in OSV format under ghsa: its GHSA id, aliases, summary, details, severity, affected packages with version ranges, references and database_specific fields such as cwe_ids and github_reviewed. cve lists the CVEs and url links to the advisory file. github-security-advisories holds GitHub's advisories in the GraphQL API shape instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -27863,7 +28143,7 @@ Return vulnerability data stored in index \"gigabyte\"
 This endpoint allows you to retrieve a paginated list of all documents from the gigabyte index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GIGABYTE Security Advisories
+**Index Description:** Each record is one GIGABYTE security advisory, with a title naming the issue (often a BIOS update for a processor vendor advisory, such as Intel SA-00329), the advisory link, the CVEs in cve, and its added and updated dates. Advisories are published by GIGABYTE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -28001,7 +28281,7 @@ Return vulnerability data stored in index \"gitee-exploits\"
 This endpoint allows you to retrieve a paginated list of all documents from the gitee-exploits index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Gitee Exploits
+**Index Description:** Each record is one exploit or proof-of-concept file in a public Gitee repository, linked to the single cve it targets. It gives the repository (repo_id, repo_full_path, repo_owner, repo_name, html_url and clone URLs), the reference_url of the exploit file, an exploit_type such as remote-with-credentials, stars, forks and the repository's date_added and date_last_revised. commit_hash and date_cached identify the commit VulnCheck froze in its own cached clone, at clone_ssh_url_cached. The github-exploits, gitlab-exploits, codeberg-exploits and bitbucket-exploits indices hold the same record for other hosts; exploits summarises all exploits per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -28139,7 +28419,7 @@ Return vulnerability data stored in index \"github-exploits\"
 This endpoint allows you to retrieve a paginated list of all documents from the github-exploits index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GitHub Exploits
+**Index Description:** Each record is one exploit or proof-of-concept file in a public GitHub repository, linked to the single cve it targets. It gives the repository (repo_id, repo_full_path, repo_owner, repo_name, html_url and clone URLs), the reference_url of the exploit file, an exploit_type such as denial-of-service, stars, forks, language, currently_trending and the repository's date_added and date_last_revised. commit_hash and date_cached identify the commit VulnCheck froze in its own cached clone, at clone_ssh_url_cached. The gitlab-exploits, gitee-exploits, codeberg-exploits and bitbucket-exploits indices hold the same record for other hosts; exploits summarises all exploits per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -28277,7 +28557,7 @@ Return vulnerability data stored in index \"github-security-advisories\"
 This endpoint allows you to retrieve a paginated list of all documents from the github-security-advisories index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Github Security Advisories
+**Index Description:** Each record is one GitHub security advisory in the shape of GitHub's GraphQL API, identified by ghsaId (GHSA-xxxx-xxxx-xxxx) with its CVEs in cve and identifiers. It gives summary, description, severity, cvss score and vector, cwes, classification, publishedAt and updatedAt, and vulnerabilities.nodes listing each affected package by ecosystem and name with its vulnerableVersionRange and firstPatchedVersion. ghsa holds the same advisory source in OSV format from the github/advisory-database repository.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -28415,7 +28695,7 @@ Return vulnerability data stored in index \"gitlab-advisories-community\"
 This endpoint allows you to retrieve a paginated list of all documents from the gitlab-advisories-community index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GitLab Advisory Database
+**Index Description:** Each record is one advisory from GitLab's advisories-community database, identified by identifier (a CVE, GHSA or GitLab GMS ID) and uuid, for one package named by package_manager, package_name and package_slug such as pypi/strands-agents. It gives title, description, affected_range, affected_versions, fixed_versions, not_impacted, solution, cvss_v2 and cvss_v3 vectors, cwe, cve and ghsa lists, urls, and gitlab_url pointing at the source YAML file. It covers packages from language ecosystems, not flaws in GitLab itself.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -28553,7 +28833,7 @@ Return vulnerability data stored in index \"gitlab-exploits\"
 This endpoint allows you to retrieve a paginated list of all documents from the gitlab-exploits index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GitLab Exploits
+**Index Description:** Each record is one exploit or proof-of-concept file in a public GitLab repository, linked to the single cve it targets. It gives the repository (repo_id, repo_full_path, repo_owner, repo_name, html_url and clone URLs), the reference_url of the exploit file, an exploit_type such as info-leak, stars, forks, language and the repository's date_added and date_last_revised. commit_hash and date_cached identify the commit VulnCheck froze in its own cached clone, at clone_ssh_url_cached. The github-exploits, gitee-exploits, codeberg-exploits and bitbucket-exploits indices hold the same record for other hosts; exploits summarises all exploits per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -28691,7 +28971,7 @@ Return vulnerability data stored in index \"glibc\"
 This endpoint allows you to retrieve a paginated list of all documents from the glibc index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Glibc Security Advisories
+**Index Description:** Each record is one GNU C Library security advisory, identified by its GLIBC-SA id (for example GLIBC-SA-2026-0005), as published in the advisories directory of the glibc source repository. A record carries the CVE in cve, a title, a summary of the flaw, and affected and fixed given as glibc git commit hashes rather than release versions, plus url to the advisory file.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -28829,7 +29109,7 @@ Return vulnerability data stored in index \"gmo-cybersecurity\"
 This endpoint allows you to retrieve a paginated list of all documents from the gmo-cybersecurity index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GMO Cybersecurity Advisories
+**Index Description:** Each record is one GMO Cybersecurity advisory for a CVE its researchers reported in third-party software, written in Japanese with title_ja and summary_ja. Records give the affected version range in affected, the CVE in cve, the advisory url on gmo-cybersecurity.com (keyed by CVE), date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -28967,7 +29247,7 @@ Return vulnerability data stored in index \"gnutls\"
 This endpoint allows you to retrieve a paginated list of all documents from the gnutls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GnuTLS Security Advisories
+**Index Description:** Each record is one GnuTLS security advisory, identified by its GNUTLS-SA id (for example GNUTLS-SA-2006-02-06), as published on the GnuTLS security page. A record carries the CVEs in cve, a summary that includes the project's upgrade recommendation, references to mailing list announcements, the advisory date, and url linking to the advisory's entry on gnutls.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -29105,7 +29385,7 @@ Return vulnerability data stored in index \"go-vulndb\"
 This endpoint allows you to retrieve a paginated list of all documents from the go-vulndb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Go Vulnerability Database
+**Index Description:** Each record is one Go vulnerability report from the Go vulnerability database curated by the Go security team, identified by go_advisory_id (for example GO-2026-4536). A record carries aliases split into cve and ghsa, details, affected Go modules with their vulnerable version ranges and ecosystem_specific details, references, credits, and published and modified dates. Unlike golang, which holds one record per module version, this index holds the advisories.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -29243,7 +29523,7 @@ Return vulnerability data stored in index \"golang\"
 This endpoint allows you to retrieve a paginated list of all documents from the golang index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Golang packages with package versions
+**Index Description:** Each record is one Go module package version, identified by name and version, with its Package URLs in purl (pkg:golang/module-path@version, including pseudo-versions). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and published_date. VulnCheck compiles the CVE mapping. The go-vulndb index holds the Go vulnerability database reports themselves.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -29381,7 +29661,7 @@ Return vulnerability data stored in index \"google-0day-itw\"
 This endpoint allows you to retrieve a paginated list of all documents from the google-0day-itw index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Project Zero In the Wild Exploits
+**Index Description:** Each record is one zero-day vulnerability exploited in the wild, as tracked by Google Project Zero, with the cve, vendor, product, vulnerability_type, a short description, date_discovered, date_patched and the vendor advisory link. Where Project Zero records them it also gives claimed_attribution, analysis and root cause analysis links, reported_by, affected and first patched versions, and patch and bug-introducing change list URLs; these fields are often empty, and an unknown date shows as 1970-01-01.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -29519,7 +29799,7 @@ Return vulnerability data stored in index \"google-container-optimized-os\"
 This endpoint allows you to retrieve a paginated list of all documents from the google-container-optimized-os index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Container OS Release Notes
+**Index Description:** Each record is one Container-Optimized OS release notes page for a milestone (such as Milestone 85 or COS 105), with its url and an updates list giving each build in that milestone with its id, reference link, and its changed, featured, fixed and security notes. The CVEs fixed across the milestone are in cve, which is empty for older milestones. Release notes are published by Google.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -29657,7 +29937,7 @@ Return vulnerability data stored in index \"grafana\"
 This endpoint allows you to retrieve a paginated list of all documents from the grafana index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Grafana Labs Security Fixes
+**Index Description:** Each record is one Grafana Labs security post, with its Title, the Url of the blog post and any CVEs it covers in cve. Posts include security release announcements and incident reviews, so not every record names a CVE. Posts are published by Grafana Labs about Grafana and its other products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -29795,7 +30075,7 @@ Return vulnerability data stored in index \"greynoise-metadata\"
 This endpoint allows you to retrieve a paginated list of all documents from the greynoise-metadata index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** GreyNoise Metadata
+**Index Description:** Each record is one GreyNoise tag, identified by id and slug, describing a kind of internet scanning or attack traffic GreyNoise observes, such as attempts to exploit a specific CVE. It gives the tag name, label, category, intention (for example malicious), recommend_block, description, references, related_tags, the CVEs the tag covers and the url of the tag on GreyNoise. It holds the tag definitions, not the IP addresses seen carrying them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -29933,7 +30213,7 @@ Return vulnerability data stored in index \"hackage\"
 This endpoint allows you to retrieve a paginated list of all documents from the hackage index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hackage (Haskell) packages with package versions
+**Index Description:** Each record is one Hackage (Haskell) package version, identified by name and version, with its Package URLs in purl (pkg:hackage/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.source archive URLs on hackage.haskell.org. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -30071,7 +30351,7 @@ Return vulnerability data stored in index \"hacktivity\"
 This endpoint allows you to retrieve a paginated list of all documents from the hacktivity index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hackerone Hacktivity
+**Index Description:** Each record is one CVE with HackerOne Hacktivity statistics: the CVE in cve, its description in summary, a rank, the number of reports_submitted, and an unlabelled numeric score in float64. Most records show zero reports_submitted and share the same rank, and records have no report links or dates, so they do not describe individual reports. Data comes from HackerOne Hacktivity.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -30209,7 +30489,7 @@ Return vulnerability data stored in index \"harmonyos\"
 This endpoint allows you to retrieve a paginated list of all documents from the harmonyos index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** HarmonyOS Security Updates
+**Index Description:** Each record is one monthly HarmonyOS security bulletin (such as HarmonyOS Security Bulletin - June 2022), with a summary, the bulletin url and the CVEs fixed that month in cve. Bulletins are published by Huawei for HarmonyOS devices; Huawei's PSIRT advisories for other products are in huawei-psirt.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -30347,7 +30627,7 @@ Return vulnerability data stored in index \"hashicorp\"
 This endpoint allows you to retrieve a paginated list of all documents from the hashicorp index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** HashiCorp Security Updates
+**Index Description:** Each record is one HashiCorp security bulletin, identified by its HCSEC number in bulletin_id, with a title, the affected_products with affected and fixed versions as HashiCorp states them, a summary, background, details, remediation guidance, the discussion forum url and the CVEs in cve. Bulletins are published by HashiCorp for its products, such as the Vault Terraform Provider.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -30485,7 +30765,7 @@ Return vulnerability data stored in index \"haskell-sadb\"
 This endpoint allows you to retrieve a paginated list of all documents from the haskell-sadb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Haskell Security Advisory DB
+**Index Description:** Each record is one advisory from the Haskell Security Advisory Database, identified by advisory_id (for example HSEC-2026-0019), filed against packages published on Hackage. A record carries affected_packages with each package's CVSS vector and affected version ranges, cwes, keywords, aliases, cve where one is assigned, and references such as fix commits. For Hackage package versions themselves, use hackage instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -30623,7 +30903,7 @@ Return vulnerability data stored in index \"hcl\"
 This endpoint allows you to retrieve a paginated list of all documents from the hcl index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** HCLSoftware Security Bulletins
+**Index Description:** Each record is one HCLSoftware security bulletin, with a title naming the product and flaw, a summary, a description giving the CVE details, the bulletin url and the CVEs in cve. Bulletins are published by HCLSoftware for its products, such as HCL Launch.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -30761,7 +31041,7 @@ Return vulnerability data stored in index \"hex\"
 This endpoint allows you to retrieve a paginated list of all documents from the hex index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hex (Erlang) packages with package versions
+**Index Description:** Each record is one Hex (Erlang, Elixir) package version, identified by name and version, with its Package URLs in purl (pkg:hex/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.source tarball URLs on repo.hex.pm. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -30899,7 +31179,7 @@ Return vulnerability data stored in index \"hikvision\"
 This endpoint allows you to retrieve a paginated list of all documents from the hikvision index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hikvision Security Advisories
+**Index Description:** Each record is one Hikvision security advisory, identified by advisory_id (HSRC-202311-02 style), with its title, a description of each vulnerability, the CVEs it addresses and a link to the advisory. Covers Hikvision cameras, NVRs, DVRs and client software such as web browser plug-ins.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -31037,7 +31317,7 @@ Return vulnerability data stored in index \"hillrom\"
 This endpoint allows you to retrieve a paginated list of all documents from the hillrom index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hillrom Advisories
+**Index Description:** Each record is one Hillrom product security advisory or customer service bulletin, with its title, the CVEs and CWEs it covers and a link to the document on the Hillrom site. Some records are Hillrom's notices for ICS medical advisories (titles such as ICSMA-21-152-01); others are Customer Service Bulletins titled by number or as CSB- followed by the issue. Records carry no vendor advisory ID. Baxter bulletins are in baxter.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -31175,7 +31455,7 @@ Return vulnerability data stored in index \"hitachi-energy\"
 This endpoint allows you to retrieve a paginated list of all documents from the hitachi-energy index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hitachi Energy Cybersecurity Advisories and Notifications
+**Index Description:** Each record is one Hitachi Energy cybersecurity advisory or notification, identified by advisory_id (a document number such as 9AKK107991A9058 or 8DBD000101), with its title, the CVEs it addresses, products (Hitachi Energy product taxonomy tags), exploited, csaf_url and a link to the document. Covers grid automation products such as MicroSCADA, RTU500, Relion and HVDC systems. Not to be confused with hitachi (Hitachi IT software); a few advisories also appear in abb under the same document number.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -31313,7 +31593,7 @@ Return vulnerability data stored in index \"hitachi\"
 This endpoint allows you to retrieve a paginated list of all documents from the hitachi index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hitachi Software Vulnerabilities
+**Index Description:** Each record is one Hitachi software vulnerability notice, with HitachiId (hitachi-sec-2017-112 style, or HS05-001 style for older notices; empty on many, where url identifies the notice), its title, AffectedProducts and FixedProducts (as text), the CVEs it addresses, References and a link to the notice. Covers Hitachi IT software such as JP1, Cosminexus, Hitachi Command Suite and Hitachi Ops Center. Hitachi Energy's grid and automation advisories are in hitachi-energy.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -31451,7 +31731,7 @@ Return vulnerability data stored in index \"hkcert\"
 This endpoint allows you to retrieve a paginated list of all documents from the hkcert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hong Kong CERT Security Bulletins
+**Index Description:** Each record is one security bulletin from the Hong Kong CERT (HKCERT) on vulnerabilities in third-party products such as browsers and operating systems. Records give the Title, Risk, Type, Summary, Impact, Affected, Solutions, RelatedLinks, the CVEs in cve and a Link to the bulletin. Some records have empty fields or a placeholder Title such as 404 where the bulletin page could not be read.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -31589,7 +31869,7 @@ Return vulnerability data stored in index \"hms\"
 This endpoint allows you to retrieve a paginated list of all documents from the hms index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** HMS (Hardware Meets Software) Security Advisories
+**Index Description:** Each record is one HMS Networks security advisory, identified by its HMSSAR number in id, with a title, a summary, the impact, mitigation guidance, the affected_products, the url of the advisory document and any CVEs in cve. Advisories are published by HMS Networks for its products, such as Intesis.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -31727,7 +32007,7 @@ Return vulnerability data stored in index \"honeywell\"
 This endpoint allows you to retrieve a paginated list of all documents from the honeywell index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Honeywell Cyber Security Notifications
+**Index Description:** Each record is one Honeywell cyber security notification, with id (an SN number with its date, for example SN 2023-12-20 02, where set), its title, a summary, the CVEs it addresses and a link to the notification document. Covers Honeywell building, safety and productivity products such as IP cameras, recorders, Voice Console, printers and mobile computers. Many records have an empty id, and some carry a title taken from the wrong part of the document (an address or heading) or placeholder dates.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -31865,7 +32145,7 @@ Return vulnerability data stored in index \"hp-eol\"
 This endpoint allows you to retrieve a paginated list of all documents from the hp-eol index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** End of Life Data for Hewlett-Packard Products
+**Index Description:** Each record is one retired HP (HP Inc.) product such as a desktop PC or notebook, named in product.product_name, with a numeric HP product ID in product.product_version and HP as product.vendor_name. core gives end_of_sales, end_of_life and end_of_security_support dates in the OpenEOX layout (a 1970-01-01 value marks a date the source does not give), and vcInfo.references links HP's retired product page. Records carry no CVEs. hpe-eol covers Hewlett Packard Enterprise products separately.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -32003,7 +32283,7 @@ Return vulnerability data stored in index \"hp\"
 This endpoint allows you to retrieve a paginated list of all documents from the hp index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** HP Security Bulletins
+**Index Description:** Each record is one HP security bulletin, identified by its HPSB number in Id (such as HPSBHF04029), with the Title, Severity, the Link to the bulletin and the CVEs in cve. Bulletins are published by HP Inc. Advisories from Hewlett Packard Enterprise are in the hpe index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -32141,7 +32421,7 @@ Return vulnerability data stored in index \"hpe-eol\"
 This endpoint allows you to retrieve a paginated list of all documents from the hpe-eol index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Hewlett-Packard Enterprise End of Life Data
+**Index Description:** Each record is one Hewlett Packard Enterprise product, part or support offering, such as a server, switch, cord or support licence, named in product.product_name with its HPE part number in product.product_version. core gives end_of_sales, end_of_life and end_of_security_support dates in the OpenEOX layout (a 1970-01-01 value marks a date the source does not give), vcInfo.replacement names a successor product where HPE lists one, and vcInfo.references cites the HPE source. Records carry no CVEs. hp-eol covers HP Inc. products separately.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -32279,7 +32559,7 @@ Return vulnerability data stored in index \"hpe\"
 This endpoint allows you to retrieve a paginated list of all documents from the hpe index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** HPE Security Advisories
+**Index Description:** Each record is one Hewlett Packard Enterprise security bulletin, identified by its document id (such as hpesbgn04446en_us), with a title giving the HPESB number and revision and naming the affected products, the bulletin url, a CSAF link where given, and the CVEs in cve. Bulletins are published by HPE. HP Inc. bulletins are in the hp index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -32417,7 +32697,7 @@ Return vulnerability data stored in index \"huawei-euleros\"
 This endpoint allows you to retrieve a paginated list of all documents from the huawei-euleros index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OpenEuler Operating System Security Advisories
+**Index Description:** Each record is one EulerOS security advisory, identified by its EulerOS-SA number in title with a numeric id, with a synopsis naming the updated package, a description, the severity, the affected EulerOS products, the package name in packages, the advisory url and the CVEs in cve. Advisories are published by Huawei for its EulerOS Linux distribution. Huawei product advisories are in huawei-psirt.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -32555,7 +32835,7 @@ Return vulnerability data stored in index \"huawei-ips\"
 This endpoint allows you to retrieve a paginated list of all documents from the huawei-ips index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Huawei IPS Vulnerabilities
+**Index Description:** Each record is one vulnerability entry in Huawei's intrusion prevention system threat database, identified by threat_id, with its name, severity, vendor, the CVEs and CNNVD ID it covers, the url of the entry on Huawei's security portal, date_added and date_updated. It shows that Huawei IPS has a detection for a CVE; it carries no affected or fixed versions.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -32693,7 +32973,7 @@ Return vulnerability data stored in index \"huawei-psirt\"
 This endpoint allows you to retrieve a paginated list of all documents from the huawei-psirt index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Huawei Security Bulletins
+**Index Description:** Each record is one Huawei PSIRT security advisory, identified by its huawei-sa number in sa_number, with a title, a summary that includes the affected and resolved product versions, the advisory url and the CVEs in cve. Advisories are published by Huawei. EulerOS advisories are in huawei-euleros and HarmonyOS bulletins in harmonyos.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -32831,7 +33111,7 @@ Return vulnerability data stored in index \"iava\"
 This endpoint allows you to retrieve a paginated list of all documents from the iava index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Information Assurance Vulnerability Alerts (IAVA)
+**Index Description:** Each record maps one US Department of Defense Information Assurance Vulnerability Alert, identified by its number in IAVA (for example 2025-A-0848, some with an -S suffix), to the CVEs it covers in cve. IAVAs mark vulnerabilities that require corrective action on DoD systems. Records hold only these identifiers, with no title, description or affected products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -32960,6 +33240,144 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **index_ibexa_get**
+> RenderResponseWithMetadataArrayAdvisoryIbexaPaginatePagination index_ibexa_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+
+Return vulnerability data stored in index \"ibexa\"
+
+### Overview
+This endpoint allows you to retrieve a paginated list of all documents from the ibexa index. \
+By default, a maximum of 100 documents are shown per page.
+
+**Index Description:** Each record is one Ibexa security advisory, identified by its IBEXA-SA id (for example IBEXA-SA-2025-004), as published on the Ibexa developer site. A record carries a title, a summary of the vulnerabilities resolved, affected naming the vulnerable Ibexa DXP release lines, fixed naming the releases that resolve them, cve where assigned (often empty), and url to the advisory.
+
+### Paging Over Large Data (cursor)
+In order to allow users to iterate over large index datasets, this endpoint provides a server-side
+"cursor" mechanism. To use the cursor, first call `GET /index/ibexa?start_cursor`, the response will
+have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
+`GET /index/ibexa?cursor=<next_cursor_id>`
+
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_with_metadata_array_advisory_ibexa_paginate_pagination import RenderResponseWithMetadataArrayAdvisoryIbexaPaginatePagination
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.IndicesApi(api_client)
+    page = 56 # int | set the page number of the response (optional)
+    limit = 56 # int | limit the number of findings in the response (optional)
+    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
+    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
+    order = 'order_example' # str | direction of the sort (optional)
+    sort = 'sort_example' # str | field by which to sort the results (optional)
+    cve = 'cve_example' # str | Specify a CVE ID to search with. (optional)
+    alias = 'alias_example' # str | Specify a vulnerability alias to search with. (optional)
+    iava = 'iava_example' # str | Specify an IAVA ID to search with. (optional)
+    jvndb = 'jvndb_example' # str | Specify a JVNDB ID to search with. (optional)
+    ilvn = 'ilvn_example' # str | Specify an ILVN ID to search with. (optional)
+    threat_actor = 'threat_actor_example' # str | Specify a threat actor name to search with. (optional)
+    mitre_id = 'mitre_id_example' # str | Specify a MITRE ID to search with. (optional)
+    misp_id = 'misp_id_example' # str | Specify a MISP ID to search with. (optional)
+    ransomware = 'ransomware_example' # str | Specify a ransomeware family name to search with. (optional)
+    botnet = 'botnet_example' # str | Specify a botnet name to search with. (optional)
+    published = 'published_example' # str | Specify a published date (optional)
+    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
+    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
+    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
+    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
+    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
+    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
+    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
+
+    try:
+        # Return vulnerability data stored in index \"ibexa\"
+        api_response = api_instance.index_ibexa_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+        print("The response of IndicesApi->index_ibexa_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IndicesApi->index_ibexa_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| set the page number of the response | [optional] 
+ **limit** | **int**| limit the number of findings in the response | [optional] 
+ **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
+ **start_cursor** | **str**| request server-side paging | [optional] 
+ **order** | **str**| direction of the sort | [optional] 
+ **sort** | **str**| field by which to sort the results | [optional] 
+ **cve** | **str**| Specify a CVE ID to search with. | [optional] 
+ **alias** | **str**| Specify a vulnerability alias to search with. | [optional] 
+ **iava** | **str**| Specify an IAVA ID to search with. | [optional] 
+ **jvndb** | **str**| Specify a JVNDB ID to search with. | [optional] 
+ **ilvn** | **str**| Specify an ILVN ID to search with. | [optional] 
+ **threat_actor** | **str**| Specify a threat actor name to search with. | [optional] 
+ **mitre_id** | **str**| Specify a MITRE ID to search with. | [optional] 
+ **misp_id** | **str**| Specify a MISP ID to search with. | [optional] 
+ **ransomware** | **str**| Specify a ransomeware family name to search with. | [optional] 
+ **botnet** | **str**| Specify a botnet name to search with. | [optional] 
+ **published** | **str**| Specify a published date | [optional] 
+ **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
+ **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
+ **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
+ **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
+ **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
+ **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
+ **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
+
+### Return type
+
+[**RenderResponseWithMetadataArrayAdvisoryIbexaPaginatePagination**](RenderResponseWithMetadataArrayAdvisoryIbexaPaginatePagination.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **index_ibm_get**
 > RenderResponseWithMetadataArrayAdvisoryIBMPaginatePagination index_ibm_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
 
@@ -32969,7 +33387,7 @@ Return vulnerability data stored in index \"ibm\"
 This endpoint allows you to retrieve a paginated list of all documents from the ibm index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** IBM Security Bulletins
+**Index Description:** Each record is one IBM security bulletin, with the Title naming the affected IBM product and the issues addressed, the Url of the bulletin on IBM's support site and the CVEs in cve. Bulletins are published by IBM. AIX advisories, with CVSS fields, are in the aix index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -33107,7 +33525,7 @@ Return vulnerability data stored in index \"idemia\"
 This endpoint allows you to retrieve a paginated list of all documents from the idemia index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Idemia Product Security Vulnerabilities
+**Index Description:** Each record is one IDEMIA security bulletin, identified by its IDEMIA-SA number in sbid, with a title naming the flaw, a summary, the url of the bulletin document and the CVEs in cve. Bulletins are published by IDEMIA.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -33245,7 +33663,7 @@ Return vulnerability data stored in index \"igel\"
 This endpoint allows you to retrieve a paginated list of all documents from the igel index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** IGEL Security Notices
+**Index Description:** Each record is one IGEL Security Notice, identified by its ISN number in id (such as ISN 2026-41), with a title, a summary, a CVSS score and vector, the url and the CVEs in cve. Notices are published by IGEL for IGEL OS and can track flaws in components it ships, such as Chromium.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -33383,7 +33801,7 @@ Return vulnerability data stored in index \"il-alerts\"
 This endpoint allows you to retrieve a paginated list of all documents from the il-alerts index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Gov.il Security Alerts
+**Index Description:** Each record is one security alert from Israel's national CERT (CERT-IL) published on gov.il in Hebrew, with title_he, summary_he, details_he and the recommended handling in handling_he. Records give the Link to the alert, References (often a PDF version), the CVEs in cve and date_added. Per-vulnerability advisories with ILVN IDs are in il-vulnerabilities.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -33521,7 +33939,7 @@ Return vulnerability data stored in index \"il-vulnerabilities\"
 This endpoint allows you to retrieve a paginated list of all documents from the il-vulnerabilities index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Gov.il CVE Advisories
+**Index Description:** Each record is one CVE advisory published by the Israeli government on gov.il, identified by ILVNId (ILVN-YYYY-NNNN), for a vulnerability in a specific product. Records give the title (usually the product and CWE), the affected product and versions, the recommended solution, the CVEs in cve, the advisory url and date_added. General security alerts in Hebrew are in il-alerts.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -33659,7 +34077,7 @@ Return vulnerability data stored in index \"incibe\"
 This endpoint allows you to retrieve a paginated list of all documents from the incibe index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Incibe CERT Early Warnings
+**Index Description:** Each record is one early warning notice from INCIBE-CERT, at Spain's National Cybersecurity Institute, often for vulnerabilities whose publication INCIBE coordinated. Records give the title, description, technical detail, the affected products and versions, the solution (sometimes in Spanish), references, the CVEs in cve, a link to the notice and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -33797,7 +34215,7 @@ Return vulnerability data stored in index \"initial-access-community\"
 This endpoint allows you to retrieve a paginated list of all documents from the initial-access-community index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Initial Access Intelligence Community Edition
+**Index Description:** Each record is one initial access vulnerability, keyed by cve and id, from VulnCheck's open-source initial-access-community repository on GitHub. artifacts lists what is available for it: Go exploits, version scanners, PCAPs, Snort, Suricata, Sigma and YARA rules, vulnerable target Docker environments, Shodan, Censys, FOFA, ZoomEye, GreyNoise, Google and Baidu queries, and associated MITRE ATT&CK techniques. Unlike the paid initial-access index, it holds only what the repository publishes: no vulnerable CPEs and no CISA KEV or VulnCheck KEV enrichment.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -33935,7 +34353,7 @@ Return vulnerability data stored in index \"initial-access\"
 This endpoint allows you to retrieve a paginated list of all documents from the initial-access index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Initial Access Intelligence
+**Index Description:** Each record is one initial access vulnerability, keyed by cve and id, for which VulnCheck has built detection and exploitation artifacts: remotely exploitable flaws that typically need no credentials. artifacts lists each artifact set with vendor, product, MITRE ATT&CK techniques, zeroday, targetEncryptedComms, and its exploit, version scanner, PCAP, Snort, Suricata and Sigma rules, YARA rule, Nmap script, target Docker environment and Shodan, Censys, FOFA and other search queries. Records also carry vulnerable_cpes, inKEV and inVCKEV, which initial-access-community, the open-source subset, does not.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -34073,7 +34491,7 @@ Return vulnerability data stored in index \"initial-access-git\"
 This endpoint allows you to retrieve a paginated list of all documents from the initial-access-git index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Initial Access Intelligence Git Backup for Subscribers
+**Index Description:** Available only as a backup, not as queryable records: the Initial Access detection artifacts hosted on git.vulncheck.com, offered only to licensed subscribers of VulnCheck Initial Access Intelligence. The initial-access index holds the per-CVE records that list these artifacts.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -34211,7 +34629,7 @@ Return vulnerability data stored in index \"intel\"
 This endpoint allows you to retrieve a paginated list of all documents from the intel index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Intel® Product Security Center Advisories
+**Index Description:** Each record is one Intel product security advisory, identified by its INTEL-SA number in Id, with the Title naming the affected product family (such as 3rd Generation Intel Xeon Scalable Processors), a Summary, the Link to the advisory and the CVEs in cve. Advisories are published by the Intel Product Security Center.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -34349,7 +34767,7 @@ Return vulnerability data stored in index \"ioc-botnets\"
 This endpoint allows you to retrieve a paginated list of all documents from the ioc-botnets index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck IOC Botnets
+**Index Description:** Each record is one report of indicators of compromise for a botnet family, named in botnet_name and title, with the malicious_ip addresses, malicious_domains and malicious_files (by sha256) it lists, the url of the source report, references, any CVEs, date_added and updated_at. VulnCheck curates it from published research. Unlike botnets, which maps botnets to the CVEs they exploit, it holds network and file indicators.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -34487,7 +34905,7 @@ Return vulnerability data stored in index \"ioc-ransomware\"
 This endpoint allows you to retrieve a paginated list of all documents from the ioc-ransomware index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Vulncheck IOC Ransomware
+**Index Description:** Each record is one report of indicators of compromise for a ransomware group or campaign, named in ransomware_name and title, with the malicious_ip addresses, malicious_domains and malicious_files (by hash and file name) it lists, the url of the source report, references, any CVEs, date_added and updated_at. VulnCheck curates it from published research. Unlike ransomware, which maps ransomware families to the CVEs they exploit, it holds network and file indicators.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -34625,7 +35043,7 @@ Return vulnerability data stored in index \"ioc-threat-actors\"
 This endpoint allows you to retrieve a paginated list of all documents from the ioc-threat-actors index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Vulncheck IOC Threat Actors
+**Index Description:** Each record is one report of indicators of compromise for a threat actor or APT group, or for unattributed activity, named in threat_actor_name and title, with the malicious_ip addresses, malicious_domains and malicious_files (by hash) it lists, the url of the source report, references, any CVEs, date_added and updated_at. VulnCheck curates it from published research. Unlike threat-actors, which maps actors to the CVEs they exploit, it holds network and file indicators.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -34763,7 +35181,7 @@ Return vulnerability data stored in index \"ipintel-10d\"
 This endpoint allows you to retrieve a paginated list of all documents from the ipintel-10d index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** 10-Day IP Intelligence Index of Initial Access Targets and Command and Control Infrastructure
+**Index Description:** Each record is one IP address and port seen in the last 10 days by VulnCheck IP intelligence, either as a potentially vulnerable system targeted by initial access exploits or as command-and-control attacker infrastructure. It gives ip, port, ssl, lastSeen, asn, country, country_code, city, hostnames, the cve and the matches that fired (such as a VulnCheck exploit signature), and type, whose id names the source (for example vulncheck-canaries) and finding the kind of activity. ipintel-3d, ipintel-30d and ipintel-90d hold the same records over other rolling windows.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -34911,7 +35329,7 @@ Return vulnerability data stored in index \"ipintel-30d\"
 This endpoint allows you to retrieve a paginated list of all documents from the ipintel-30d index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** 30-Day IP Intelligence Index of Initial Access Targets and Command and Control Infrastructure
+**Index Description:** Each record is one IP address and port seen in the last 30 days by VulnCheck IP intelligence, either as a potentially vulnerable system targeted by initial access exploits or as command-and-control attacker infrastructure. It gives ip, port, ssl, lastSeen, asn, country, country_code, city, hostnames, the cve and the matches that fired (such as a VulnCheck exploit signature), and type, whose id names the source (for example vulncheck-canaries) and finding the kind of activity. ipintel-3d, ipintel-10d and ipintel-90d hold the same records over other rolling windows.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -35059,7 +35477,7 @@ Return vulnerability data stored in index \"ipintel-3d\"
 This endpoint allows you to retrieve a paginated list of all documents from the ipintel-3d index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** 3-Day IP Intelligence Index of Initial Access Targets and Command and Control Infrastructure
+**Index Description:** Each record is one IP address and port seen in the last 3 days by VulnCheck IP intelligence, either as a potentially vulnerable system targeted by initial access exploits or as command-and-control attacker infrastructure. It gives ip, port, ssl, lastSeen, asn, country, country_code, city, hostnames, the cve and the matches that fired (such as a VulnCheck exploit signature), and type, whose id names the source (for example vulncheck-canaries) and finding the kind of activity. ipintel-10d, ipintel-30d and ipintel-90d hold the same records over other rolling windows.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -35207,7 +35625,7 @@ Return vulnerability data stored in index \"ipintel-90d\"
 This endpoint allows you to retrieve a paginated list of all documents from the ipintel-90d index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** 90-Day IP Intelligence Index of Initial Access Targets and Command and Control Infrastructure
+**Index Description:** Each record is one IP address and port seen in the last 90 days by VulnCheck IP intelligence, either as a potentially vulnerable system targeted by initial access exploits or as command-and-control attacker infrastructure. It gives ip, port, ssl, lastSeen, asn, country, country_code, city, hostnames, the cve and the matches that fired (such as a VulnCheck exploit signature), and type, whose id names the source (for example vulncheck-canaries) and finding the kind of activity. ipintel-3d, ipintel-10d and ipintel-30d hold the same records over other rolling windows.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -35355,7 +35773,7 @@ Return vulnerability data stored in index \"istio\"
 This endpoint allows you to retrieve a paginated list of all documents from the istio index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Istio Security Bulletins
+**Index Description:** Each record is one Istio security bulletin, identified by its ISTIO-SECURITY number in title, with a short summary of the impact, the affected_version range, the bulletin url and the CVEs in cve. Bulletins are published by the Istio project.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -35493,7 +35911,7 @@ Return vulnerability data stored in index \"ivanti\"
 This endpoint allows you to retrieve a paginated list of all documents from the ivanti index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Ivanti Security Updates
+**Index Description:** Each record is one Ivanti security advisory from the Ivanti community forums, titled with its advisory number and the affected product (including older Pulse Secure advisories), with the forum article url, the CVEs in cve, and its added and updated dates. Advisories are published by Ivanti. Posts from Ivanti's security blog feed are in ivanti-rss.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -35631,7 +36049,7 @@ Return vulnerability data stored in index \"ivanti-rss\"
 This endpoint allows you to retrieve a paginated list of all documents from the ivanti-rss index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Ivanti Security Advisories
+**Index Description:** Each record is one post from Ivanti's security blog feed, such as a security update for a product, with its title, a summary of the post, the blog url and any CVEs in cve. Some posts do not list CVEs. Posts are published by Ivanti. Ivanti's formal security advisories from its community forums are in the ivanti index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -35769,7 +36187,7 @@ Return vulnerability data stored in index \"jenkins\"
 This endpoint allows you to retrieve a paginated list of all documents from the jenkins index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Jenkins Security Advisories
+**Index Description:** Each record is one Jenkins security advisory, identified by its date in Title (for example Jenkins Security Advisory 2019-07-11), as published by the Jenkins project. One advisory usually covers Jenkins core and several plugins at once: Affected lists each component and the versions up to which it is vulnerable, Fix lists the version each component should be updated to, and cve lists every CVE in the advisory. Link points to the advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -35907,7 +36325,7 @@ Return vulnerability data stored in index \"jetbrains\"
 This endpoint allows you to retrieve a paginated list of all documents from the jetbrains index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** JetBrains Security Issues
+**Index Description:** Each record is one fixed security issue from JetBrains' list of issues fixed, with the product (such as TeamCity), a description of the issue, its severity, the releases it was resolved_in, a CWE link and the CVEs in cve. Data is published by JetBrains.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -36045,7 +36463,7 @@ Return vulnerability data stored in index \"jfrog\"
 This endpoint allows you to retrieve a paginated list of all documents from the jfrog index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** JFrog Security Advisories
+**Index Description:** Each record is one JFrog security advisory for a CVE, with the product (such as Artifactory), the severity, a summary, the affected and fixed versions in versions, the url of the advisory section, the CVEs in cve, and CPE match criteria in cpes. Advisories are published by JFrog for its own products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -36183,7 +36601,7 @@ Return vulnerability data stored in index \"jnj\"
 This endpoint allows you to retrieve a paginated list of all documents from the jnj index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Johnson & Johnson Advisories
+**Index Description:** Each record is one Johnson & Johnson product security notification, with its title, the CVEs it addresses and date_added. Notifications cover J&J products such as Biosense Webster CARTO 3 and iDESIGN, and widely publicised third-party issues such as Microsoft CryptoAPI, WannaCry and Meltdown and Spectre; many carry no CVE. url points at the advisories listing page rather than a per-notice document, records carry no advisory ID, and the same notification often appears more than once.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -36321,7 +36739,7 @@ Return vulnerability data stored in index \"johnson-controls\"
 This endpoint allows you to retrieve a paginated list of all documents from the johnson-controls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Security Advisories - Johnson Controls
+**Index Description:** Each record is one Johnson Controls product security advisory, identified by its JCI-PSA number in id, with a title naming the product, a summary, a description, the affected product versions, mitigation steps, references, the url of the advisory document and the CVEs in cve. Advisories are published by Johnson Controls.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -36459,7 +36877,7 @@ Return vulnerability data stored in index \"juniper\"
 This endpoint allows you to retrieve a paginated list of all documents from the juniper index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Juniper Security Bulletins
+**Index Description:** Each record is one Juniper Networks security bulletin, identified by its JSA number in id, with a title, summary, the affected and fixed releases as Juniper states them, CVSS v3 and v4 vectors and scores, references, the bulletin url and the CVEs in cve. Bulletins are published by the Juniper SIRT.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -36597,7 +37015,7 @@ Return vulnerability data stored in index \"jvn\"
 This endpoint allows you to retrieve a paginated list of all documents from the jvn index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Japan Vulnerability Notes
+**Index Description:** Each record is one language version of a Japan Vulnerability Notes advisory from JPCERT/CC and IPA, identified by id (for example JVN#46241173 or JVNVU#96079387). English records fill title_en, summary_en, affected_en and description_en, and Japanese records the matching title_ja, summary_ja, affected_ja and description_ja, so an advisory published in both languages appears as two records with the same id. Each gives the CVEs, references, the url of that page on jvn.jp, date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -36735,7 +37153,7 @@ Return vulnerability data stored in index \"jvndb\"
 This endpoint allows you to retrieve a paginated list of all documents from the jvndb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Japan Vulnerability Notes
+**Index Description:** Each record is one entry in JVN iPedia, Japan's vulnerability database, identified by identifier (JVNDB-YYYY-NNNNNN) and written in Japanese. Records give the title and description, affected products as cpe entries with vendor, product and version, cvss scores and vectors, the CVEs in cve, references, the url on jvndb.jvn.jp, and issued and modified dates. JVN vulnerability notes in English are a separate index, jvn.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -36873,7 +37291,7 @@ Return vulnerability data stored in index \"kaspersky-ics-cert\"
 This endpoint allows you to retrieve a paginated list of all documents from the kaspersky-ics-cert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Kaspersky ICS CERT
+**Index Description:** Each record is one Kaspersky ICS CERT advisory, identified by klcert_id (KLCERT-YY-NNN), describing a vulnerability Kaspersky's researchers found in third-party software, including industrial products. Records give the title, the advisory url on ics-cert.kaspersky.com, the CVEs in cve, the CWEs in cwe and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -37011,7 +37429,7 @@ Return vulnerability data stored in index \"korelogic\"
 This endpoint allows you to retrieve a paginated list of all documents from the korelogic index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** KoreLogic Vulnerability Research and Advisories
+**Index Description:** Each record is one KoreLogic advisory, identified by id (kl-001-YYYY-NNN), describing a vulnerability its researchers found in a third-party product. Records name the affected_vendor, affected_product and affected_version, with a lowercased title and summary, the advisory url, any CVEs in cve (which can be empty) and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -37149,7 +37567,7 @@ Return vulnerability data stored in index \"krcert-security-notices\"
 This endpoint allows you to retrieve a paginated list of all documents from the krcert-security-notices index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** KR-CERT Notices
+**Index Description:** Each record is one security notice from KR-CERT, the CERT of the Korea Internet & Security Agency, written in Korean with title_ko, overview_ko and description_ko. Notices include vendor security update recommendations as well as phishing and threat warnings, so some have no CVE. Records give the Link, References, any CVEs in cve and date_added. Per-vulnerability entries are in krcert-vulnerabilities.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -37287,7 +37705,7 @@ Return vulnerability data stored in index \"krcert-vulnerabilities\"
 This endpoint allows you to retrieve a paginated list of all documents from the krcert-vulnerabilities index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** KR-CERT Vulnerabilities
+**Index Description:** Each record is one vulnerability entry from KR-CERT, the CERT of the Korea Internet & Security Agency, typically for a single CVE in software used in South Korea, written in Korean with title_ko (which leads with the CVE ID), overview_ko and description_ko. Records give the Link to the entry, References, the CVE in cve and date_added. General security notices such as phishing warnings are in krcert-security-notices.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -37425,7 +37843,7 @@ Return vulnerability data stored in index \"kubernetes\"
 This endpoint allows you to retrieve a paginated list of all documents from the kubernetes index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Kubernetes Security Issues
+**Index Description:** Each record is one Kubernetes security issue filed in the kubernetes/kubernetes GitHub repository, identified by issue_id, with the CVE it was assigned in cve. A record carries summary as the issue title, content holding the full issue text in Markdown, the date it was opened, and url to the GitHub issue.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -37563,7 +37981,7 @@ Return vulnerability data stored in index \"kunbus\"
 This endpoint allows you to retrieve a paginated list of all documents from the kunbus index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** KunBus Security Advisories
+**Index Description:** Each record is one KUNBUS security advisory, identified by id (Kunbus-2025-0000003 style), with its title, a summary, the CVEs it addresses and url, which points at the advisory's CSAF JSON. Covers Revolution Pi (RevPi) devices and their software such as RevPi Webstatus.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -37701,7 +38119,7 @@ Return vulnerability data stored in index \"lantronix\"
 This endpoint allows you to retrieve a paginated list of all documents from the lantronix index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Lantronix Security Advisories
+**Index Description:** Each record is one Lantronix security update notice, such as its statements on the Spectre and Meltdown or WPA2 KRACK vulnerabilities, with a title, url, cve and references. The cve list is empty in the records seen, date_added is not set to a publication date, and some records have no title or url, so the linked page carries the detail. Published by Lantronix.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -37839,7 +38257,7 @@ Return vulnerability data stored in index \"lenovo\"
 This endpoint allows you to retrieve a paginated list of all documents from the lenovo index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Lenovo Product Security Advisories
+**Index Description:** Each record is one Lenovo product security advisory, identified by lenovo_id (for example LEN-102360), with its title, url, the CVEs it addresses in cve, and industry_identifiers holding any supplier advisory IDs for the same issue (for example BSA-2022-2121 for a Brocade flaw). Published by the Lenovo PSIRT, with date_added and last_updated; affected models and fixed versions are on the linked advisory rather than in fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -37977,7 +38395,7 @@ Return vulnerability data stored in index \"lexmark\"
 This endpoint allows you to retrieve a paginated list of all documents from the lexmark index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Lexmark Security Advisories
+**Index Description:** Each record is one Lexmark security alert, usually for one or two CVEs, with Summary, Details, Impact (including the CVSS v3 scoring), Workarounds, and AffectedProducts, which lists for each group of LexmarkModels the AffectedReleases and FixedReleases firmware levels. Link points at the alert PDF, alongside Revision, PublicReleaseDate and LastUpdate. Published by Lexmark for its devices and their firmware.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -38115,7 +38533,7 @@ Return vulnerability data stored in index \"lg\"
 This endpoint allows you to retrieve a paginated list of all documents from the lg index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** LG Security Bulletins
+**Index Description:** Each record is one LG Electronics security maintenance release, titled by release (for example SMR-AUG-2018), with the CVEs patched in that release in cve, a summary that usually relates it to the corresponding monthly Android Security Bulletin, and a url to LG's bulletin page. Published by LG; there are no per-CVE severity or affected-model fields. Google's own Android patches are in the android index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -38244,6 +38662,144 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **index_liberica_get**
+> RenderResponseWithMetadataArrayAdvisoryLibericaPaginatePagination index_liberica_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+
+Return vulnerability data stored in index \"liberica\"
+
+### Overview
+This endpoint allows you to retrieve a paginated list of all documents from the liberica index. \
+By default, a maximum of 100 documents are shown per page.
+
+**Index Description:** Each record is one BellSoft security advisory for Liberica JDK, identified by its BELL-SA id (for example BELL-SA-2026:12), listing the CVEs fixed in a Liberica release in cve. A record carries a title, a short summary, the advisory dates and url to the advisory on docs.bell-sw.com. Upstream OpenJDK advisories are in openjdk, and Amazon Corretto releases are in corretto.
+
+### Paging Over Large Data (cursor)
+In order to allow users to iterate over large index datasets, this endpoint provides a server-side
+"cursor" mechanism. To use the cursor, first call `GET /index/liberica?start_cursor`, the response will
+have a `next_cursor` id that clients will need to pass as a query parameter to the next request like
+`GET /index/liberica?cursor=<next_cursor_id>`
+
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_with_metadata_array_advisory_liberica_paginate_pagination import RenderResponseWithMetadataArrayAdvisoryLibericaPaginatePagination
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.IndicesApi(api_client)
+    page = 56 # int | set the page number of the response (optional)
+    limit = 56 # int | limit the number of findings in the response (optional)
+    cursor = 'cursor_example' # str | continue server-side paging using a cursor id (optional)
+    start_cursor = 'start_cursor_example' # str | request server-side paging (optional)
+    order = 'order_example' # str | direction of the sort (optional)
+    sort = 'sort_example' # str | field by which to sort the results (optional)
+    cve = 'cve_example' # str | Specify a CVE ID to search with. (optional)
+    alias = 'alias_example' # str | Specify a vulnerability alias to search with. (optional)
+    iava = 'iava_example' # str | Specify an IAVA ID to search with. (optional)
+    jvndb = 'jvndb_example' # str | Specify a JVNDB ID to search with. (optional)
+    ilvn = 'ilvn_example' # str | Specify an ILVN ID to search with. (optional)
+    threat_actor = 'threat_actor_example' # str | Specify a threat actor name to search with. (optional)
+    mitre_id = 'mitre_id_example' # str | Specify a MITRE ID to search with. (optional)
+    misp_id = 'misp_id_example' # str | Specify a MISP ID to search with. (optional)
+    ransomware = 'ransomware_example' # str | Specify a ransomeware family name to search with. (optional)
+    botnet = 'botnet_example' # str | Specify a botnet name to search with. (optional)
+    published = 'published_example' # str | Specify a published date (optional)
+    var_date = 'var_date_example' # str | Specify an exact published date to filter with. (optional)
+    updated_at_start_date = 'updated_at_start_date_example' # str | Specify a starting 'updated-at' date to filter with. (optional)
+    updated_at_end_date = 'updated_at_end_date_example' # str | Specify an ending 'updated-at' date to filter with. (optional)
+    last_mod_start_date = 'last_mod_start_date_example' # str | Specify a starting last modified date to filter with. (optional)
+    last_mod_end_date = 'last_mod_end_date_example' # str | Specify an ending last modified date to filter with. (optional)
+    pub_start_date = 'pub_start_date_example' # str | Specify a starting published date to filter with. (optional)
+    pub_end_date = 'pub_end_date_example' # str | Specify an ending published date to filter with. (optional)
+
+    try:
+        # Return vulnerability data stored in index \"liberica\"
+        api_response = api_instance.index_liberica_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
+        print("The response of IndicesApi->index_liberica_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IndicesApi->index_liberica_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| set the page number of the response | [optional] 
+ **limit** | **int**| limit the number of findings in the response | [optional] 
+ **cursor** | **str**| continue server-side paging using a cursor id | [optional] 
+ **start_cursor** | **str**| request server-side paging | [optional] 
+ **order** | **str**| direction of the sort | [optional] 
+ **sort** | **str**| field by which to sort the results | [optional] 
+ **cve** | **str**| Specify a CVE ID to search with. | [optional] 
+ **alias** | **str**| Specify a vulnerability alias to search with. | [optional] 
+ **iava** | **str**| Specify an IAVA ID to search with. | [optional] 
+ **jvndb** | **str**| Specify a JVNDB ID to search with. | [optional] 
+ **ilvn** | **str**| Specify an ILVN ID to search with. | [optional] 
+ **threat_actor** | **str**| Specify a threat actor name to search with. | [optional] 
+ **mitre_id** | **str**| Specify a MITRE ID to search with. | [optional] 
+ **misp_id** | **str**| Specify a MISP ID to search with. | [optional] 
+ **ransomware** | **str**| Specify a ransomeware family name to search with. | [optional] 
+ **botnet** | **str**| Specify a botnet name to search with. | [optional] 
+ **published** | **str**| Specify a published date | [optional] 
+ **var_date** | **str**| Specify an exact published date to filter with. | [optional] 
+ **updated_at_start_date** | **str**| Specify a starting &#39;updated-at&#39; date to filter with. | [optional] 
+ **updated_at_end_date** | **str**| Specify an ending &#39;updated-at&#39; date to filter with. | [optional] 
+ **last_mod_start_date** | **str**| Specify a starting last modified date to filter with. | [optional] 
+ **last_mod_end_date** | **str**| Specify an ending last modified date to filter with. | [optional] 
+ **pub_start_date** | **str**| Specify a starting published date to filter with. | [optional] 
+ **pub_end_date** | **str**| Specify an ending published date to filter with. | [optional] 
+
+### Return type
+
+[**RenderResponseWithMetadataArrayAdvisoryLibericaPaginatePagination**](RenderResponseWithMetadataArrayAdvisoryLibericaPaginatePagination.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **index_libre_office_get**
 > RenderResponseWithMetadataArrayAdvisoryLibreOfficePaginatePagination index_libre_office_get(page=page, limit=limit, cursor=cursor, start_cursor=start_cursor, order=order, sort=sort, cve=cve, alias=alias, iava=iava, jvndb=jvndb, ilvn=ilvn, threat_actor=threat_actor, mitre_id=mitre_id, misp_id=misp_id, ransomware=ransomware, botnet=botnet, published=published, var_date=var_date, updated_at_start_date=updated_at_start_date, updated_at_end_date=updated_at_end_date, last_mod_start_date=last_mod_start_date, last_mod_end_date=last_mod_end_date, pub_start_date=pub_start_date, pub_end_date=pub_end_date)
 
@@ -38253,7 +38809,7 @@ Return vulnerability data stored in index \"libre-office\"
 This endpoint allows you to retrieve a paginated list of all documents from the libre-office index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Libre Office Security Advisories
+**Index Description:** Each record is one LibreOffice security advisory, keyed by the CVE in cve, as published on the LibreOffice security page. A record carries a title, a summary describing the flaw, fixed naming the LibreOffice release that resolves it, references to the CVE record, the advisory date, and url linking to that CVE's entry on libreoffice.org.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -38391,7 +38947,7 @@ Return vulnerability data stored in index \"linux\"
 This endpoint allows you to retrieve a paginated list of all documents from the linux index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Linux Kernel Security Advisories
+**Index Description:** Each record is one Linux kernel CVE as published by the kernel CVE team in the linux/security/vulns git repository on git.kernel.org, keyed by the CVE in cve. A record carries a title (for example media: s5p-mfc: Clear workbit to handle error condition), a summary beginning In the Linux kernel, the following vulnerability has been resolved, the publication date, and url to the CVE file in that repository.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -38529,7 +39085,7 @@ Return vulnerability data stored in index \"lol-advs\"
 This endpoint allows you to retrieve a paginated list of all documents from the lol-advs index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Living Off the Land Advisories
+**Index Description:** Each record is one Living Off the Land entry, identified by id (for example firejail_advisory): a legitimate binary, library or driver that attackers can abuse. Entries include those from the GTFOBins, LOLBAS and LOLDrivers projects, with url pointing at the source, a short description of the abuse, and lol_json holding the source's full entry, such as its abusable functions and example commands. Most entries have no CVE, since they describe abusable functionality rather than vulnerabilities to patch.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -38667,7 +39223,7 @@ Return vulnerability data stored in index \"m-files\"
 This endpoint allows you to retrieve a paginated list of all documents from the m-files index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** M-Files Security Advisories
+**Index Description:** Each record is one M-Files security advisory, usually for a single CVE, with a title that usually leads with the CVE ID, a summary naming the affected product and the version that fixes it (for example M-Files Hubshare before 5.0.6.0), url and cve. Published by M-Files; affected and fixed versions are only in the summary text, not separate fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -38805,7 +39361,7 @@ Return vulnerability data stored in index \"macert\"
 This endpoint allows you to retrieve a paginated list of all documents from the macert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Moroccan CERT Security Bulletins
+**Index Description:** Each record is one security bulletin from Morocco's national CERT (maCERT, published on dgssi.gov.ma), written in French and identified by Reference. Records give title_fr, the risk_fr and impact_fr ratings, affected_systems_fr with versions, assessment_fr, risks_fr, solution_fr, References, the CVEs in cve, the bulletin url, date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -38943,7 +39499,7 @@ Return vulnerability data stored in index \"malicious-packages\"
 This endpoint allows you to retrieve a paginated list of all documents from the malicious-packages index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Malicious Packages
+**Index Description:** Each record is one report of a malicious package in an open source registry such as PyPI or npm, identified by id in the form MAL-2023-6864, taken from the OpenSSF malicious-packages repository. The full OSV report is in malware, with the affected package and versions, per-source details and references, and title, summary and url link to it. Records normally have no CVE. malicious-vscode-exts covers malicious Visual Studio Code extensions instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -39083,7 +39639,7 @@ Return vulnerability data stored in index \"malicious-vscode-exts\"
 This endpoint allows you to retrieve a paginated list of all documents from the malicious-vscode-exts index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Malicious Visual Studio Code Extensions
+**Index Description:** Each record is one malicious Visual Studio Code extension, identified by its publisher and name, with the marketplace it was found on (for example openvsx), the malicious versions, the types of malicious behaviour such as infostealer, first_seen, last_updated and references. discoveries lists each report of it with its date, type, versions, marketplace and reference. VulnCheck compiles it; records are keyed by extension, not by CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -39221,7 +39777,7 @@ Return vulnerability data stored in index \"manageengine\"
 This endpoint allows you to retrieve a paginated list of all documents from the manageengine index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ManageEngine Security Updates
+**Index Description:** Each record is one ManageEngine security advisory for a CVE, with its title, url, cve and a manage_engine object copied from ManageEngine's advisory listing: the ADVISORY name, Product and Product_list, Version (build numbers), Fixed (a date), CVSS_Severity_Rating, Summary, CVE_Details_Link and Added_Time. Published by ManageEngine across its IT management products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -39359,7 +39915,7 @@ Return vulnerability data stored in index \"maven\"
 This endpoint allows you to retrieve a paginated list of all documents from the maven index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Maven (Java) packages with package versions
+**Index Description:** Each record is one Maven (Java) package version, identified by name and version, with its Package URLs in purl (pkg:maven/groupId/artifactId@version, with name written groupId:artifactId). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.binary links to Maven Central plus published_date. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -39497,7 +40053,7 @@ Return vulnerability data stored in index \"mbed-tls\"
 This endpoint allows you to retrieve a paginated list of all documents from the mbed-tls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Mbed TLS Security Advisories
+**Index Description:** Each record is one Mbed TLS security advisory, keyed by the CVE in cve, as published in the Mbed TLS project's documentation. A record carries a title, a summary of the flaw, affects naming the vulnerable Mbed TLS versions (for example all versions up to 3.6.6; Mbed TLS 4.0.0 to 4.1.0), the advisory date, and url linking to the advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -39635,7 +40191,7 @@ Return vulnerability data stored in index \"mcafee\"
 This endpoint allows you to retrieve a paginated list of all documents from the mcafee index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** McAfee Security Advisories
+**Index Description:** Each record is one McAfee security bulletin, with its title, summary, url to the McAfee support article and cve, plus mcafee_score, which gives for each CVE McAfee's CVSS base and temporal scores and vector. Published by McAfee for products such as McAfee Security Scan Plus; affected and fixed versions are in the summary or linked article.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -39773,7 +40329,7 @@ Return vulnerability data stored in index \"mediatek\"
 This endpoint allows you to retrieve a paginated list of all documents from the mediatek index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** MediaTek Security Bulletins
+**Index Description:** Each record is one vulnerability from a MediaTek product security bulletin, normally one CVE, with its title, description, severity, affected_chipsets (MediaTek model numbers such as MT2625) and affected_software versions, and a url to the bulletin month it appeared in. Published by MediaTek. Qualcomm and UNISOC chipset bulletins are in the qualcomm and unisoc indices.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -39911,7 +40467,7 @@ Return vulnerability data stored in index \"medtronic\"
 This endpoint allows you to retrieve a paginated list of all documents from the medtronic index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Medtronic Security Bulletins
+**Index Description:** Each record is one Medtronic security bulletin, with a title naming the product or issue (for example MyCareLink patient monitor, or WannaCry), a description, affected_products and mitigation where given, the CVEs it addresses, references (such as the matching ICS medical advisory) and a link to the bulletin. Most bulletins carry no CVE. Records carry no vendor advisory ID, so title and url identify them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -40049,7 +40605,7 @@ Return vulnerability data stored in index \"mendix\"
 This endpoint allows you to retrieve a paginated list of all documents from the mendix index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Mendix Security Advisories
+**Index Description:** Each record is one Mendix security advisory, identified by its Siemens SSA ID in id (for example SSA-295483), with mendix_id holding the CVE it concerns, a title and summary, affected listing the vulnerable Mendix modules or versions, and fixed giving the matching upgrade guidance. Published by Siemens ProductCERT and listed in the Mendix documentation. Siemens advisories for its other products are in the siemens index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -40187,7 +40743,7 @@ Return vulnerability data stored in index \"meta-advisories\"
 This endpoint allows you to retrieve a paginated list of all documents from the meta-advisories index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Meta Security Advisories
+**Index Description:** Each record is one Meta (Facebook) security advisory for a single CVE, with its summary, url, cve, references such as the fixing GitHub commit, and an affected list in CVE record style giving vendor, product and version ranges (for example Facebook Proxygen). Published by Meta, with date_added and updated_at. WhatsApp advisories are in the separate whatsapp index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -40325,7 +40881,7 @@ Return vulnerability data stored in index \"metasploit\"
 This endpoint allows you to retrieve a paginated list of all documents from the metasploit index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Metasploit Modules
+**Index Description:** Each record is one module in Rapid7's Metasploit Framework, with its title, author list, any CVEs it targets, the url of the module source in the metasploit-framework repository and date_added. It records that a Metasploit module exists for a CVE; cve is empty for modules not tied to one. The exploits index gathers Metasploit modules with exploits from other sources per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -40463,7 +41019,7 @@ Return vulnerability data stored in index \"microsoft-csaf\"
 This endpoint allows you to retrieve a paginated list of all documents from the microsoft-csaf index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Microsoft CSAF
+**Index Description:** Each record is one Microsoft Security Response Center (MSRC) CSAF advisory for a single CVE, with its title, url, cve, and the full CSAF document in csaf: document metadata and aggregate severity, the product_tree of affected Microsoft products, and the vulnerabilities section with scores, remediations and threat notes. It differs from microsoft-cvrf, where one record is a whole monthly CVRF release covering many CVEs, and from microsoft-kb, which lists the KB articles per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -40601,7 +41157,7 @@ Return vulnerability data stored in index \"microsoft-cvrf\"
 This endpoint allows you to retrieve a paginated list of all documents from the microsoft-cvrf index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Microsoft Security Updates
+**Index Description:** Each record is one monthly Microsoft security update release from the MSRC CVRF API, titled by month (for example July 2024 Security Updates), with the release's CVEs in cve, the full CVRF document in cvrf (product tree, per-vulnerability notes, threats, scores and remediations), and exploited_list, the CVEs Microsoft marked as exploited, each with its title and date_added. For one record per CVE, use microsoft-csaf or microsoft-kb.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -40739,7 +41295,7 @@ Return vulnerability data stored in index \"microsoft-driver-block-list\"
 This endpoint allows you to retrieve a paginated list of all documents from the microsoft-driver-block-list index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Microsoft's Vulnerable Drivers Blocklist
+**Index Description:** Each record is one entry on Microsoft's vulnerable driver blocklist, identified by its file_id rule name (for example ID_DENY_RTPORT_4), with file_metadata giving the driver file_name and its sha256_hash. Microsoft blocks these kernel-mode drivers because they are vulnerable or can be abused to undermine Windows security. Records carry no CVEs, so drivers are matched by hash. Community-sourced abusable drivers from LOLDrivers are in lol-advs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -40877,7 +41433,7 @@ Return vulnerability data stored in index \"microsoft-eol\"
 This endpoint allows you to retrieve a paginated list of all documents from the microsoft-eol index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Microsoft End of Life Notices
+**Index Description:** Each record is one Microsoft product or Azure service, such as Office Project Server 2003 or VPN Gateway, named in product.product_name with Microsoft as product.vendor_name. core gives end_of_sales, end_of_life and end_of_security_support dates (a 1970-01-01 value marks a date the source does not give), and vcInfo.references cites the Microsoft lifecycle product export it came from. Records carry no CVEs. This replaces the deprecated eol-microsoft index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -41015,7 +41571,7 @@ Return vulnerability data stored in index \"microsoft-kb\"
 This endpoint allows you to retrieve a paginated list of all documents from the microsoft-kb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Microsoft KB list by CVE
+**Index Description:** Each record is one CVE from Microsoft's security updates, identified by cve, with its title, a threat object (severity level, publicly_disclosed and exploited flags, and whether the latest or older software releases are affected) and kbs, the KB articles or release notes that address it, each with a status such as VendorFix and the date Microsoft added it. VulnCheck builds it by reshaping microsoft-cvrf into one record per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -41153,7 +41709,7 @@ Return vulnerability data stored in index \"mikrotik\"
 This endpoint allows you to retrieve a paginated list of all documents from the mikrotik index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** MikroTik Security Advisories
+**Index Description:** Each record is one MikroTik security post, usually about one CVE and often titled by the CVE ID (for example CVE-2023-30799), with its Url, cve, date_added and updated_at. Some posts cover several CVEs, and a few are general announcements or have an empty title and no CVE. Published by MikroTik; records carry no description, severity or fixed-version fields, so those details are on the linked page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -41291,7 +41847,7 @@ Return vulnerability data stored in index \"mindray\"
 This endpoint allows you to retrieve a paginated list of all documents from the mindray index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Mindray Cybersecurity Advisories
+**Index Description:** Each record is one Mindray cybersecurity advisory, with its title, a summary, the CVEs it covers and a link to the document. Many records are monthly reviews of Microsoft Windows security updates for Mindray products running on Windows, listing every Windows CVE assessed, so cve lists can be long. Records carry no vendor advisory ID.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -41429,7 +41985,7 @@ Return vulnerability data stored in index \"misp-threat-actors\"
 This endpoint allows you to retrieve a paginated list of all documents from the misp-threat-actors index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** MISP Threat Actors
+**Index Description:** Each record is one threat actor from the MISP threat-actor galaxy, the open-source cluster list used by the MISP threat intelligence sharing platform, identified by uuid and named in value. It gives a description, meta with source refs, and related links to other MISP clusters by dest-uuid. Records are keyed by actor, not by CVE; threat-actors is VulnCheck's own index linking actors to the CVEs they exploit.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -41567,7 +42123,7 @@ Return vulnerability data stored in index \"mitel\"
 This endpoint allows you to retrieve a paginated list of all documents from the mitel index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Mitel Security Advisories
+**Index Description:** Each record is one Mitel product security advisory, identified by id (for example 23-0008), with its title, a summary naming the flaw and the affected product (for example MiVoice Office 400), url and cve. Published by Mitel; affected and fixed versions are in the summary text and linked advisory rather than separate fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -41705,7 +42261,7 @@ Return vulnerability data stored in index \"mitre-attack-cve\"
 This endpoint allows you to retrieve a paginated list of all documents from the mitre-attack-cve index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** MITRE ATT&CK Technique ID to CVE List
+**Index Description:** Each record is one MITRE ATT&CK technique with the CVEs VulnCheck maps to it. technique_id holds the technique's id (for example T1659), url, name, domain, tactics, whether it is a subtechnique, its mitigations, detections and D3FEND mapping, and cve_list lists the CVEs. It is organised by technique; to go from a CVE to its techniques, use mitreAttackTechniques on vulncheck-nvd2.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -41843,7 +42399,7 @@ Return vulnerability data stored in index \"mitre-cvelist-v5\"
 This endpoint allows you to retrieve a paginated list of all documents from the mitre-cvelist-v5 index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** MITRE CVEList V5
+**Index Description:** Each record is one CVE record from the CVE Program's cvelistV5 data, identified by its CVE ID in cve, with the complete CVE JSON 5 record in mitre_ref: cveMetadata (ID, state, assigner, dates) and containers holding the CNA's description, affected products, metrics and references plus any ADP additions. summary, references and a cve.org url are lifted to the top level. vulncheck-cvelist-v5 is VulnCheck's enriched version, and nist-nvd2 holds NVD's analysis of the same CVEs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -41981,7 +42537,7 @@ Return vulnerability data stored in index \"mitsubishi-electric\"
 This endpoint allows you to retrieve a paginated list of all documents from the mitsubishi-electric index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Mitsubishi Electric Vulnerabilities
+**Index Description:** Each record is one Mitsubishi Electric PSIRT vulnerability advisory, identified by mitsubishi_electric_id (year and sequence, for example 2025-021), with its title, the CVEs and CWEs it covers, date_last_revised and a link to the advisory PDF. Covers factory automation products such as MELSEC PLCs, along with other Mitsubishi Electric products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -42119,7 +42675,7 @@ Return vulnerability data stored in index \"mogwai-labs\"
 This endpoint allows you to retrieve a paginated list of all documents from the mogwai-labs index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** MOGWAI LABS Security Advisories
+**Index Description:** Each record is one MOGWAI LABS advisory, identified by id (MLSA-YYYY-NNN) and a GCVE ID in gcve, describing a vulnerability in a third-party product. Records give the title, summary, description, severity, cvss_vector, affected_version and fixed_version, references, any CVEs in cve (which can be empty), the advisory url, date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -42257,7 +42813,7 @@ Return vulnerability data stored in index \"moksha\"
 This endpoint allows you to retrieve a paginated list of all documents from the moksha index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Moksha Security Advisories
+**Index Description:** Each record is one advisory from Moksha, identified by moksha_id (MOKSHA-YYYY-NNNN) and a GCVE ID in gcve rather than a CVE: cve is empty. Records give the title, CVSS 3 and 4 scores and severities (cvss3_score, cvss3_severity, cvss4_score, cvss4_severity), references, the advisory url, date_added and a CVE JSON 5.1 format record in cve_ref whose cveId is the MOKSHA ID.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -42395,7 +42951,7 @@ Return vulnerability data stored in index \"mongodb\"
 This endpoint allows you to retrieve a paginated list of all documents from the mongodb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** MongoDB Security Alerts
+**Index Description:** Each record is one MongoDB security alert for a CVE, with its Title, Description, a numeric Score, cve, and a Url that usually points at the MongoDB issue tracker ticket for the fix (for example CDRIVER-6511) and sometimes at release notes or a GitHub advisory. Some records carry only a Title. Published by MongoDB for its database, drivers and tools, such as the MongoDB C Driver; affected and fixed versions are in the Description and linked page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -42533,7 +43089,7 @@ Return vulnerability data stored in index \"moxa\"
 This endpoint allows you to retrieve a paginated list of all documents from the moxa index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Moxa Security Advisories
+**Index Description:** Each record is one Moxa security advisory, identified by advisory_id (MPSA-210901 style, or MCSA numbers for older advisories), with its title naming the affected product series, the CVEs it addresses and a link to the advisory. Covers Moxa industrial networking products such as wireless APs, switches and cellular gateways; cve lists can include old third-party CVEs found in bundled components.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -42671,7 +43227,7 @@ Return vulnerability data stored in index \"mozilla\"
 This endpoint allows you to retrieve a paginated list of all documents from the mozilla index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Mozilla Foundation Security Advisories
+**Index Description:** Each record is one Mozilla Foundation Security Advisory (MFSA), such as Security Vulnerabilities fixed in Thunderbird 140.9.1, with its impact rating, products, fixed_in releases, url, cve, and affected_components, where each fixed bug has its own title, reporter, impact, description, CVE and bugzilla links. Older records are a single bug with its own reporter and, in some, a description. Published by Mozilla for products such as Firefox, Firefox ESR, Firefox for Android, Thunderbird, SeaMonkey and NSS.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -42809,7 +43365,7 @@ Return vulnerability data stored in index \"naver\"
 This endpoint allows you to retrieve a paginated list of all documents from the naver index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Naver Security Advisories
+**Index Description:** Each record is one Naver security advisory for a single CVE, titled by the CVE ID, with a summary naming the affected product and the version that fixes it (for example the Whale browser mobile app before 1.10.6.2), url and cve. Published by Naver; there are no severity or structured version fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -42947,7 +43503,7 @@ Return vulnerability data stored in index \"ncsc-cves\"
 This endpoint allows you to retrieve a paginated list of all documents from the ncsc-cves index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NCSC CVEs
+**Index Description:** Each record is one CVE as published in CSAF format by the Dutch Nationaal Cyber Security Centrum (NCSC-NL), with the CVE ID as title_nl and its description in summary_nl, often in English. Records give the CVE in cve, the url of the CSAF JSON file, references (such as NVD and EPSS), date_added and the CSAF document in csaf. The centre's own advisories, one per vendor issue, are in ncsc.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -43085,7 +43641,7 @@ Return vulnerability data stored in index \"ncsc\"
 This endpoint allows you to retrieve a paginated list of all documents from the ncsc index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NCSC Advisories
+**Index Description:** Each record is one security advisory from the Dutch Nationaal Cyber Security Centrum (NCSC-NL), identified by id (ncsc-YYYY-NNNN), with title_nl and summary_nl in Dutch. Records give the advisory url, references to the vendor notice, the CVEs in cve, date_added and the full CSAF document in csaf. Per-CVE CSAF documents from the same centre are in ncsc-cves.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -43223,7 +43779,7 @@ Return vulnerability data stored in index \"nec\"
 This endpoint allows you to retrieve a paginated list of all documents from the nec index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NEC Security Information Notices
+**Index Description:** Each record is one NEC security information notice, identified by nvd_id (NEC's NV number, for example NV09-011; empty on some, where the url carries it), with its title in Japanese, the CVEs it addresses, references and a link to the notice. Notices largely cover third-party software such as Apache Tomcat, Struts and OpenSSL as used in NEC products. nvd_id is NEC's own numbering and is unrelated to NIST NVD.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -43361,7 +43917,7 @@ Return vulnerability data stored in index \"nessus\"
 This endpoint allows you to retrieve a paginated list of all documents from the nessus index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Nessus Plugins
+**Index Description:** Each record is one Tenable Nessus plugin, identified by script_id and filename, with its name, the CVEs and IAVA IDs it checks for, the CPEs it applies to, exploitability_ease, the url of the plugin page, date_added and updated. It shows which Nessus checks detect a CVE; tenable-research-advisories holds the vulnerabilities Tenable's researchers disclose instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -43499,7 +44055,7 @@ Return vulnerability data stored in index \"netapp\"
 This endpoint allows you to retrieve a paginated list of all documents from the netapp index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NetApp Security Advisories
+**Index Description:** Each record is one NetApp security advisory, identified by ntap (for example ntap-20261014-0015), with its title, summary, impact, url, cve, references, date_added and updated_at. An advisory can cover a CVE in a third-party component, such as GnuTLS, and its impact on NetApp products. Published by the NetApp PSIRT; the affected NetApp products and fixes are on the linked advisory rather than in fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -43637,7 +44193,7 @@ Return vulnerability data stored in index \"netatalk\"
 This endpoint allows you to retrieve a paginated list of all documents from the netatalk index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Netatalk Security Advisories
+**Index Description:** Each record is one Netatalk security advisory, keyed by the CVE in cve, as published on netatalk.io. A record carries a title, a summary of the flaw, affected listing the vulnerable Netatalk version ranges, fixed listing the releases that resolve it (sometimes empty), the advisory's cvss_vector and cvss_score, the advisory date, and url to the advisory page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -43775,7 +44331,7 @@ Return vulnerability data stored in index \"netgate\"
 This endpoint allows you to retrieve a paginated list of all documents from the netgate index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Netgate Security Advisories
+**Index Description:** Each record is one Netgate security advisory for pfSense software, with its title, a summary of the flaw, cve, and a url to the signed advisory text (for example pfSense-SA-26_33.webgui.asc). Published by Netgate; records carry date_added but no severity or structured affected-version fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -43913,7 +44469,7 @@ Return vulnerability data stored in index \"netgear\"
 This endpoint allows you to retrieve a paginated list of all documents from the netgear index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NETGEAR Security Advisories
+**Index Description:** Each record is one NETGEAR security advisory, titled by the flaw, the affected models and its PSV tracking number (for example PSV-2019-0144), with url, products (the affected model numbers, for example R7000), psvn_number and cve. Published by NETGEAR. The cve list and psvn_number are empty in the records seen, so the PSV number in the title and the products list are the identifiers to use.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -44051,7 +44607,7 @@ Return vulnerability data stored in index \"netskope\"
 This endpoint allows you to retrieve a paginated list of all documents from the netskope index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Netskope Security Advisories
+**Index Description:** Each record is one Netskope security advisory, identified by advisory_id (for example NSKPSA-2024-004), with its title, a summary naming the affected component and platform (for example the Netskope Client on macOS), url and cve. Published by Netskope; affected and fixed versions are not broken out as separate fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -44189,7 +44745,7 @@ Return vulnerability data stored in index \"nexpose\"
 This endpoint allows you to retrieve a paginated list of all documents from the nexpose index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Nexpose Vulnerabilities
+**Index Description:** Each record is one vulnerability check from Rapid7's Nexpose vulnerability database, identified by identifier such as ubuntu-cve-2019-18408, with a title naming the CVE it covers and usually the vendor or advisory, a summary, cvss_vector and cvss_score, the CVEs in cve, and a url to the Rapid7 vulnerability database page. Checks are often vendor-specific (identifier prefixes such as ubuntu-, msft- or suse-), so one CVE can appear in several records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -44327,7 +44883,7 @@ Return vulnerability data stored in index \"nginx\"
 This endpoint allows you to retrieve a paginated list of all documents from the nginx index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Nginx Security Advisories
+**Index Description:** Each record is one nginx security advisory for a CVE, with its description, severity, vuln_versions (the affected nginx version ranges, for example 0.6.18-1.9.9), not_vuln_versions (the fixed release lines, for example 1.9.10+ and 1.8.1+), cve, and a url to the nginx-announce mailing list post or the CVE record. Published by the nginx project, now part of F5. Unlike the f5 index of F5 knowledge base (K) articles, the version ranges here come from nginx's own advisory list.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -44465,7 +45021,7 @@ Return vulnerability data stored in index \"nhs\"
 This endpoint allows you to retrieve a paginated list of all documents from the nhs index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NHS Cyber Alerts
+**Index Description:** Each record is one cyber alert from NHS Digital, identified by threat_id (CC-NNNN), usually relaying a vendor's security update. Records give the title, summary, severity (for example Information only), references to the vendor advisory, the CVEs in cve, the alert url on digital.nhs.uk and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -44603,7 +45159,7 @@ Return vulnerability data stored in index \"ni\"
 This endpoint allows you to retrieve a paginated list of all documents from the ni index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** National Instruments Security Updates
+**Index Description:** Each record is one National Instruments (NI) security update, with its title, an overview of the issue (in the field ovewrview), the CVEs it addresses, references and a link to the update. Covers NI software such as NI Web Server and NI Linux Real-Time, and NI's assessments of third-party flaws such as Shellshock and microarchitectural data sampling. Records carry no vendor advisory ID.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -44741,7 +45297,7 @@ Return vulnerability data stored in index \"nist-nvd2-cpematch\"
 This endpoint allows you to retrieve a paginated list of all documents from the nist-nvd2-cpematch index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NIST NVD 2.0 CPE Match
+**Index Description:** Each record is one CPE match criterion from NIST NVD's CPE Match data, identified by matchCriteriaId, as used in NVD CVE configurations. criteria is the CPE 2.3 pattern, with version bounds such as versionStartIncluding and versionEndExcluding, and matches lists every CPE name and cpeNameId in NVD's dictionary that it covers. It also gives status, created, lastModified and cpeLastModified. Records are not keyed by CVE; use them to expand a nist-nvd2 configuration into product versions.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -44879,7 +45435,7 @@ Return vulnerability data stored in index \"nist-nvd2-cvehist\"
 This endpoint allows you to retrieve a paginated list of all documents from the nist-nvd2-cvehist index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Change History of NIST NVD 2.0 CVE Data
+**Index Description:** Each record is one change event from NIST NVD's CVE change history, identified by cveChangeId, for the CVE in cveId. It gives the eventName (for example CPE Deprecation Remap), the sourceIdentifier that made the change, created, and details listing each changed item with its type, action, oldValue and newValue. Use it to see how an NVD record changed over time; nist-nvd2 holds the current record.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -45017,7 +45573,7 @@ Return vulnerability data stored in index \"nist-nvd2\"
 This endpoint allows you to retrieve a paginated list of all documents from the nist-nvd2 index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NIST NVD 2.0
+**Index Description:** Each record is one CVE as published by NIST's National Vulnerability Database through its CVE API 2.0, identified by id, with sourceIdentifier, vulnStatus, published and lastModified dates, descriptions, references, metrics (CVSS and SSVC), weaknesses (CWEs), the CNA's affected data, and the CPE match configurations in vcConfigurations with the matching CPEs flattened into vcVulnerableCPEs. vulncheck-nvd2 is the same data supplemented by VulnCheck, and the deprecated nist-nvd index is an NVD 1.0-format copy built from the same 2.0 data.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -45155,7 +45711,7 @@ Return vulnerability data stored in index \"nist-nvd2-sources\"
 This endpoint allows you to retrieve a paginated list of all documents from the nist-nvd2-sources index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NIST NVD 2.0 Source Data
+**Index Description:** Each record is one data source known to NIST NVD, usually a CNA, with its name, contactEmail and sourceIdentifiers: the email addresses and UUIDs that appear as sourceIdentifier in NVD CVE records. It also gives created, lastModified and the acceptance levels NVD assigns to the source's CVSS v3 and CWE data. Use it to turn the source identifier on a nist-nvd2 record into an organisation name; cna-cve-count lists CNAs with their CVE counts and scope.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -45293,7 +45849,7 @@ Return vulnerability data stored in index \"node-security\"
 This endpoint allows you to retrieve a paginated list of all documents from the node-security index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Node.js Security Working Group Advisories
+**Index Description:** Each record is one npm module vulnerability report from the Node.js Security Working Group's advisory repository on GitHub, identified by a numeric id. A record carries module_name, vulnerable_versions and patched_versions as semver ranges, a title, overview, recommendation, cvss_vector and cvss_score, the coordinating_vendor, references, cve where assigned, and url to the JSON file. Unlike nodejs, which covers Node.js runtime releases, this covers npm packages.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -45431,7 +45987,7 @@ Return vulnerability data stored in index \"nodejs\"
 This endpoint allows you to retrieve a paginated list of all documents from the nodejs index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NodeJS Security Advisories
+**Index Description:** Each record is one Node.js security release announcement from the Node.js blog, titled by release (for example February 2019 Security Releases), with every CVE fixed in that round of releases in cve. A record carries the announcement date, References and url to the blog post. It covers the Node.js runtime itself; npm package advisories are in node-security.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -45569,7 +46125,7 @@ Return vulnerability data stored in index \"nokia\"
 This endpoint allows you to retrieve a paginated list of all documents from the nokia index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Nokia Product Security Advisories
+**Index Description:** Each record is one Nokia product security advisory for a single CVE, with its title, a summary naming the affected product and fixed release (for example Nokia Single RAN baseband software earlier than 23R2-SR 1.0 MP), url, cve, references, date_added and updated. Published by the Nokia PSIRT.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -45707,7 +46263,7 @@ Return vulnerability data stored in index \"notepadplusplus\"
 This endpoint allows you to retrieve a paginated list of all documents from the notepadplusplus index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Notepad++ Security Advisories
+**Index Description:** Each record is one Notepad++ release announcement that fixes a security issue, titled by release (for example Notepad++ v8.9.6 release), with a summary of the vulnerability it fixes, a url to the release news post and cve. Published by the Notepad++ project; the fixed version is the release named in the title.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -45845,7 +46401,7 @@ Return vulnerability data stored in index \"nozomi\"
 This endpoint allows you to retrieve a paginated list of all documents from the nozomi index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Nozomi Networks Security Advisories
+**Index Description:** Each record is one Nozomi Networks PSIRT advisory, identified by id (for example NN-2023:16-01), for a vulnerability in Nozomi's own products such as Arc and Guardian/CMC. Records give the title, summary, the affected versions, the fix or upgrade guidance in fixed, the CVEs in cve, the advisory url and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -45983,7 +46539,7 @@ Return vulnerability data stored in index \"npm\"
 This endpoint allows you to retrieve a paginated list of all documents from the npm index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NPM (JS/TS) packages with package versions
+**Index Description:** Each record is one npm (JavaScript, TypeScript) package version, identified by name and version, with its Package URLs in purl (pkg:npm/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.binary links to the registry tarball plus published_date. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -46121,7 +46677,7 @@ Return vulnerability data stored in index \"ntp\"
 This endpoint allows you to retrieve a paginated list of all documents from the ntp index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NTP Security Issues
+**Index Description:** Each record is one NTP security notice from the NTP project, typically one NTP bug (for example NTP BUG 3082), with its CVE in cve. A record carries a title, a summary of the flaw, affected listing the vulnerable ntp release ranges, fixed naming the release that resolves it (for example Resolved in 4.2.8p9), references to the NTP bug tracker and NVD, and url to the notice.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -46259,7 +46815,7 @@ Return vulnerability data stored in index \"nuclei\"
 This endpoint allows you to retrieve a paginated list of all documents from the nuclei index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Nuclei Templates
+**Index Description:** Each record is one template for the Nuclei vulnerability scanner, identified by id (for example apache-ofbiz-log4j-rce), with the CVEs it detects, the url of the template file in the runZeroInc/nuclei-templates repository, and template, the parsed template with its info block (name, severity, description, classification and references), its http or other requests and its matchers. title and summary are usually empty. date_added is when the template was first added to the nuclei-templates repository, which is often later than the vulnerability's disclosure. Many templates detect default logins or exposures and carry no CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -46397,7 +46953,7 @@ Return vulnerability data stored in index \"nuget\"
 This endpoint allows you to retrieve a paginated list of all documents from the nuget index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Nuget (C#/F#) packages with package versions
+**Index Description:** Each record is one NuGet (.NET) package version, identified by name and version, with its Package URLs in purl (pkg:nuget/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.binary links to the .nupkg on api.nuget.org plus published_date. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -46535,7 +47091,7 @@ Return vulnerability data stored in index \"nvidia\"
 This endpoint allows you to retrieve a paginated list of all documents from the nvidia index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** NVIDIA Security Bulletins
+**Index Description:** Each record is one NVIDIA security bulletin, identified by BulletinId (the support answer number, for example 5816), with a Title naming the product and month (for example NVIDIA Triton Inference Server - April 2026), Severity, Link, LastUpdated and the CVEs it addresses in cve. Published by NVIDIA for products such as GPU display drivers, Jetson devices and Triton Inference Server. CVEDetails, HardwareUpdates and SoftwareUpdates fields exist but are often empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -46673,7 +47229,7 @@ Return vulnerability data stored in index \"nz-advisories\"
 This endpoint allows you to retrieve a paginated list of all documents from the nz-advisories index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CERT NZ Security Advisories
+**Index Description:** Each record is one alert or advisory from New Zealand's NCSC (formerly CERT NZ), covering scam and threat warnings as well as vulnerability advisories. Records give the Title, Description, what is Happening, how to tell if you are at risk in LookFor, recommended steps in WhatToDo, References, any CVEs in cve (often empty), the Link on ncsc.govt.nz and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -46811,7 +47367,7 @@ Return vulnerability data stored in index \"octopus-deploy\"
 This endpoint allows you to retrieve a paginated list of all documents from the octopus-deploy index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Octopus Deploy Security Advisories
+**Index Description:** Each record is one Octopus Deploy security advisory, identified by advisory_number (for example 2024-06), with its title, a short summary naming the issue and its CVE (for example Sensitive Variables exposed in TaskLogs), url and cve. Published by Octopus Deploy; affected and fixed versions are on the linked advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -46949,7 +47505,7 @@ Return vulnerability data stored in index \"okta\"
 This endpoint allows you to retrieve a paginated list of all documents from the okta index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Okta Security Advisories
+**Index Description:** Each record is one Okta security advisory, typically for a single CVE, with its title, affected_products (text naming the affected product and versions), resolution (the fixed version), url, cve and references. The description field often holds only a section heading such as Affected product and versions, and the cwe and cvss fields are present but may be blank. Published by Okta for products such as Okta Access Gateway.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -47087,7 +47643,7 @@ Return vulnerability data stored in index \"omron-eol\"
 This endpoint allows you to retrieve a paginated list of all documents from the omron-eol index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Omron End of Life Notices
+**Index Description:** Each record is one discontinued Omron product, such as a relay or sensor model, named in product.product_name with Omron as product.vendor_name. core gives end_of_sales, end_of_life and end_of_security_support dates (a 1970-01-01 value marks a date the source does not give), vcInfo.replacement names the recommended replacement product, and vcInfo.references cites the Omron product discontinuation notice. Records carry no CVEs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -47225,7 +47781,7 @@ Return vulnerability data stored in index \"omron\"
 This endpoint allows you to retrieve a paginated list of all documents from the omron index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Omron Vulnerability Advisories
+**Index Description:** Each record is one OMRON vulnerability advisory, with its title, a summary of the issue, the CVEs it addresses and a link to the advisory PDF (OMSR numbering in the URL). Covers OMRON industrial automation products such as CS/CJ/CP-series PLCs and CX-Drive. OMRON product end-of-sale and end-of-life dates are a separate index, omron-eol.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -47363,7 +47919,7 @@ Return vulnerability data stored in index \"one-e\"
 This endpoint allows you to retrieve a paginated list of all documents from the one-e index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** 1E Published Product Vulnerabilities
+**Index Description:** Each record is one vulnerability published by 1E, titled by its CVE ID (for example CVE-2023-45163), with a summary naming the affected 1E product or instruction, cve, and a url to 1E's CVE information page. Records have no severity or version fields, and date_added is not set to a real publication date.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -47501,7 +48057,7 @@ Return vulnerability data stored in index \"opam\"
 This endpoint allows you to retrieve a paginated list of all documents from the opam index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** opam (OCaml) packages with package versions
+**Index Description:** Each record is one opam (OCaml) package version, identified by name and version, with its Package URLs in purl (pkg:opam/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.source archive URLs plus published_date. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -47639,7 +48195,7 @@ Return vulnerability data stored in index \"opc-foundation\"
 This endpoint allows you to retrieve a paginated list of all documents from the opc-foundation index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OPC Foundation Security Advisories
+**Index Description:** Each record is one OPC Foundation security advisory, with its title, the CVEs it addresses, gcve (its GCVE identifier, for example GCVE-105-2024-42513, which is set even when no CVE is), references, a link and csaf, the full CSAF document with product_tree and vulnerabilities. Covers the OPC UA specification and OPC Foundation implementations such as the .NET Standard stack, the Local Discovery Server and sample applications.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -47777,7 +48333,7 @@ Return vulnerability data stored in index \"open-cvdb\"
 This endpoint allows you to retrieve a paginated list of all documents from the open-cvdb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** The Open Cloud Vulnerability & Security Issue Database
+**Index Description:** Each record is one publicly known cloud provider vulnerability or security issue from the Open Cloud Vulnerability and Security Issue Database (cloudvulndb.org), identified by title and url. It gives a summary, affected_platforms (aws and so on), affected_services, known_itw_exploitation, manual_remediation steps, references, any cve, and disclosed_at and published_at dates. Most entries have no CVE. cloudvulndb carries the same issues in a layout without the platform, exploitation and remediation fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -47915,7 +48471,7 @@ Return vulnerability data stored in index \"openbsd\"
 This endpoint allows you to retrieve a paginated list of all documents from the openbsd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OpenBSD Security Fixes
+**Index Description:** Each record is one OpenBSD errata patch, identified by its patch number in id (for example 001) within a release, as listed on the OpenBSD errata pages. A record carries release, a description of the fix that begins with its number, date and kind (such as SECURITY FIX) and the architectures it applies to, patch linking the source patch on ftp.openbsd.org, url naming the errata page, and cve, which is often empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -48053,7 +48609,7 @@ Return vulnerability data stored in index \"opengear\"
 This endpoint allows you to retrieve a paginated list of all documents from the opengear index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Opengear Security Advisories
+**Index Description:** Each record is one Opengear support notice, most of them release notifications for firmware or software versions (for example Operations Manager 21.Q2.1), with title, summary, url, cve, date_added and updated_at. Most records carry no CVE; the security-relevant ones are the notices whose cve lists the CVEs a release fixes. Published by Opengear.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -48191,7 +48747,7 @@ Return vulnerability data stored in index \"openjdk\"
 This endpoint allows you to retrieve a paginated list of all documents from the openjdk index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OpenJDK Security Advisories
+**Index Description:** Each record is one OpenJDK Vulnerability Group advisory, published for a release date (for example OpenJDK Vulnerability Advisory: 2026/07/21), listing the CVEs fixed in OpenJDK source code in that release. openjdk_cves gives each CVE with its cvss_vector and cvss_score, and cve lists them all, with a summary and url to the advisory on openjdk.org. Vendor builds have their own indices, such as corretto and liberica.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -48329,7 +48885,7 @@ Return vulnerability data stored in index \"openssh\"
 This endpoint allows you to retrieve a paginated list of all documents from the openssh index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OpenSSH Security Advisories
+**Index Description:** Each record is one item from the OpenSSH project's security page, with a title describing the issue, an affected field, a summary, references and cve. Many entries are older notes, including statements that OpenSSH was not vulnerable to a reported issue, and carry no CVE, while newer ones name the CVE (for example CVE-2025-26465). url points to the OpenSSH security page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -48467,7 +49023,7 @@ Return vulnerability data stored in index \"openssl-secadv\"
 This endpoint allows you to retrieve a paginated list of all documents from the openssl-secadv index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OpenSSL Security Advisories
+**Index Description:** Each record is one OpenSSL vulnerability, keyed by the CVE in cve, taken from the per-CVE JSON files the OpenSSL project publishes in its release-metadata repository (filename names the file). A record carries a title, a description of the issue, vulnerabilities giving the CVE's OpenSSL severity and, per release line, affected_since and fixed_version, references to the advisory text and fixing commits, and date_added and date_updated.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -48605,7 +49161,7 @@ Return vulnerability data stored in index \"openstack\"
 This endpoint allows you to retrieve a paginated list of all documents from the openstack index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OpenStack Security Advisories
+**Index Description:** Each record is one OpenStack Security Advisory, identified by its OSSA id (for example OSSA-2020-002), as published by the OpenStack Vulnerability Management Team. A record carries a title, a summary naming the reporter and flaw, affects listing each affected OpenStack project with its vulnerable version ranges (for example Manila: <7.4.1), the CVEs in cve, references to the fixing reviews, and url to the advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -48743,7 +49299,7 @@ Return vulnerability data stored in index \"openwrt\"
 This endpoint allows you to retrieve a paginated list of all documents from the openwrt index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OpenWrt Security Advisories
+**Index Description:** Each record is one OpenWrt security advisory, identified by its date-based Advisory id (for example 2020-01-13-1), as published on openwrt.org. A record carries Title, Description, Requirements for exploitation, Mitigations with the package update steps, AffectedVersions in free text, Credits, References, the CVEs in cve, and url to the advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -48881,7 +49437,7 @@ Return vulnerability data stored in index \"oracle-cpu-csaf\"
 This endpoint allows you to retrieve a paginated list of all documents from the oracle-cpu-csaf index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Oracle Critical Patch Updates CSAF
+**Index Description:** Each record is one Oracle Critical Patch Update advisory or out-of-band Oracle Security Alert in CSAF format, with its url, the CVEs it covers in cve (usually one for a Security Alert, hundreds or more for a CPU), and the full CSAF document in csaf: document metadata, the product_tree of affected Oracle products and versions, and the vulnerabilities section with scores and remediations. Published by Oracle. oracle-cpu instead lists the CVEs per product family without CSAF detail.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -49019,7 +49575,7 @@ Return vulnerability data stored in index \"oracle-cpu\"
 This endpoint allows you to retrieve a paginated list of all documents from the oracle-cpu index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Oracle Critical Patch Update Advisories
+**Index Description:** Each record is one Oracle product family's entry in a Critical Patch Update, with product (for example Oracle E-Business Suite), the url of the CPU advisory it comes from (for example cpuapr2026) and the CVEs fixed for that product in cve, which can be empty. Published by Oracle. The full CPU documents with affected versions and scores are in oracle-cpu-csaf, and Oracle Linux errata are in oracle.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -49157,7 +49713,7 @@ Return vulnerability data stored in index \"oracle\"
 This endpoint allows you to retrieve a paginated list of all documents from the oracle index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Oracle Security Advisories
+**Index Description:** Each record is one Oracle Linux security erratum (ELSA), titled by its ELSA ID, package and severity (for example ELSA-2011-0428: dhcp security update), with the advisory object (severity, issued and updated dates, CVE and bugzilla references), the errata description, cve, and packages listing the fixed RPMs by name, version, distro (such as oracle-linux-9), arch, filename and purl. Published by Oracle for Oracle Linux. Patches for Oracle's other products are in oracle-cpu and oracle-cpu-csaf.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -49295,7 +49851,7 @@ Return vulnerability data stored in index \"oracle-purls\"
 This endpoint allows you to retrieve a paginated list of all documents from the oracle-purls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Oracle Purls
+**Index Description:** Each record is one Oracle Linux RPM package version, identified by name and version, with its Package URLs in purl (pkg:rpm/oracle/, including Unbreakable Enterprise Kernel builds such as el9uek). cves lists the CVEs affecting that version, and vulnerabilities pairs each CVE (detection) with the fixed_version that resolves it; licenses and published_date are filled where the source has them. VulnCheck compiles the mapping. The oracle index holds Oracle's security advisories rather than per-version package records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -49433,7 +49989,7 @@ Return vulnerability data stored in index \"osv\"
 This endpoint allows you to retrieve a paginated list of all documents from the osv index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Open Source Vulnerabilities Database
+**Index Description:** Each record is one vulnerability from the Open Source Vulnerabilities (OSV) database, with the OSV entry in osv: its id (CVE, GHSA, ALPINE-CVE, CGA and other source IDs), aliases, related, details, affected packages with version ranges and references. url names the source ecosystem, for example Alpine, Chainguard or GIT, cve lists the CVEs and date_updated tracks the last OSV change. Ecosystem-specific copies of some sources, such as ghsa, also exist as separate indices.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -49571,7 +50127,7 @@ Return vulnerability data stored in index \"otrs\"
 This endpoint allows you to retrieve a paginated list of all documents from the otrs index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OTRS Security Advisories
+**Index Description:** Each record is one OTRS security advisory, named in release (for example OTRS Security Advisory 2019-04) and, where set, id (for example OSA-2019-04), with a title naming the flaw, a risk rating, url and cve. Some records also give the affected product versions in product (for example OTRS 7.0.x) and the fixed releases in fixed (for example OTRS 7.0.7). Published by OTRS.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -49709,7 +50265,7 @@ Return vulnerability data stored in index \"owncloud\"
 This endpoint allows you to retrieve a paginated list of all documents from the owncloud index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** OwnCloud Security Advisories
+**Index Description:** Each record is one ownCloud security advisory, with its title, a summary of the flaw and the conditions for exploiting it, url and cve. Published by ownCloud; some advisories have no CVE assigned, and records carry no severity or version fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -49847,7 +50403,7 @@ Return vulnerability data stored in index \"packetstorm\"
 This endpoint allows you to retrieve a paginated list of all documents from the packetstorm index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PacketStorm
+**Index Description:** Each record is one exploit or other security file posted to Packet Storm, identified by its url, with title, author, tags such as exploit, remote or file inclusion, download_url for the file itself, a file hash in md5, any CVEs in cve and date_added. Many entries have no CVE. exploitdb and metasploit cover other public exploit collections.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -49985,7 +50541,7 @@ Return vulnerability data stored in index \"palantir\"
 This endpoint allows you to retrieve a paginated list of all documents from the palantir index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Palantir Security Bulletins
+**Index Description:** Each record is one Palantir security bulletin, identified by bulletin_id, which is a PLTRSEC ID (for example PLTRSEC-2023-36) for vulnerability bulletins or the notice title for general statements such as responses to third-party incidents. Records carry affected_products (the affected components and versions), summary, background, details, url and cve; general notices usually have no CVE or affected products. Published by Palantir.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -50123,7 +50679,7 @@ Return vulnerability data stored in index \"palo-alto\"
 This endpoint allows you to retrieve a paginated list of all documents from the palo-alto index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Palo Alto Networks Security Advisories
+**Index Description:** Each record is one Palo Alto Networks security advisory, identified by ID (a CVE ID such as CVE-2021-41617 or a PAN-SA ID such as PAN-SA-2021-0002), with Title, Severity, Product, ApplicableVersions, the Affected and Unaffected versions, CVSSBaseScore and each CVSS metric as its own field (AttackVector, PrivilegesRequired and so on), Problem, Solution and Workaround text, Url and cve. Published by the Palo Alto Networks PSIRT, including informational advisories on how third-party CVEs affect PAN-OS and its other products.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -50261,7 +50817,7 @@ Return vulnerability data stored in index \"panasonic\"
 This endpoint allows you to retrieve a paginated list of all documents from the panasonic index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Panasonic Vulnerability Advisory List
+**Index Description:** Each record is one Panasonic vulnerability advisory, normally for a single CVE, with a title naming the affected product, versions and flaw (for example Control FPWIN Pro or KW Watcher), the CVE and a link. Records carry no vendor advisory ID, so title identifies them; summary is empty on most and url on a few.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -50399,7 +50955,7 @@ Return vulnerability data stored in index \"papercut\"
 This endpoint allows you to retrieve a paginated list of all documents from the papercut index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PaperCut Security Vulnerabilities
+**Index Description:** Each record is one PaperCut security bulletin, such as a PaperCut NG/MF and PaperCut Hive security bulletin for a given month, with its title, url, the CVEs it addresses in cve and references. Published by PaperCut; summary may be empty, so affected and fixed versions are on the linked knowledge base page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -50537,7 +51093,7 @@ Return vulnerability data stored in index \"pega\"
 This endpoint allows you to retrieve a paginated list of all documents from the pega index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Pega Security Bulletins
+**Index Description:** Each record is one Pega security bulletin, usually titled with its bulletin code and flaw (for example (B22) Vulnerability: Remote Code Execution), with a summary of the flaw and the affected Pega products, a score holding the CVSS score as text (sometimes several scores or a range), url and cve. Published by Pega.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -50675,7 +51231,7 @@ Return vulnerability data stored in index \"philips\"
 This endpoint allows you to retrieve a paginated list of all documents from the philips index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Philips Security Advisories
+**Index Description:** Each record is one Philips product security advisory, with its title (usually carrying the advisory date), the CVEs it addresses, affected_products, date_last_updated and a link to the advisory. Includes Philips' own product advisories and its assessments of third-party vendor advisories, such as Cisco and VMware issues. Records carry no vendor advisory ID.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -50813,7 +51369,7 @@ Return vulnerability data stored in index \"phoenix-contact\"
 This endpoint allows you to retrieve a paginated list of all documents from the phoenix-contact index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Phoenix Contact Security Advisories
+**Index Description:** Each record is one Phoenix Contact security advisory, with its title, the CVEs and CWEs it covers, the matching CERT@VDE IDs in vde (for example VDE-2023-054) and a link to the advisory document. Covers Phoenix Contact controllers, firmware and software, including embedded CODESYS and ProConOS runtimes. The vde index carries CERT@VDE advisories across many vendors; this index holds only Phoenix Contact's own.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -50951,7 +51507,7 @@ Return vulnerability data stored in index \"php-my-admin\"
 This endpoint allows you to retrieve a paginated list of all documents from the php-my-admin index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** phpMyAdmin Security Advisories
+**Index Description:** Each record is one phpMyAdmin security announcement, identified by its PMASA id (for example PMASA-2017-7), as published by the phpMyAdmin project. A record carries a title, a summary of the flaw, the CVEs in cve, references, the announcement date and url to the announcement on phpmyadmin.net. No separate affected or fixed version fields are present.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -51089,7 +51645,7 @@ Return vulnerability data stored in index \"pkcert\"
 This endpoint allows you to retrieve a paginated list of all documents from the pkcert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PK CERT Security Advisories
+**Index Description:** Each record is one advisory from PKCERT, Pakistan's national CERT, usually a PDF linked from url, with the title extracted from that PDF (id repeats it, and extraction can leave stray spaces). Advisories cover specific vulnerabilities as well as general guidance and threat warnings; summary is often empty and cve frequently is. Records also give date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -51227,7 +51783,7 @@ Return vulnerability data stored in index \"postgressql\"
 This endpoint allows you to retrieve a paginated list of all documents from the postgressql index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PostgresSQL Security Vulnerabilities
+**Index Description:** Each record is one PostgreSQL vulnerability, keyed by the CVE in cve, as published on the PostgreSQL security page. A record carries a title, a summary of the flaw, the publication date, url to the CVE page on postgresql.org, and pg_fix, which lists each affected PostgreSQL major version with the minor release that fixes it (for example 17 fixed in 17.12).
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -51365,7 +51921,7 @@ Return vulnerability data stored in index \"powerdns\"
 This endpoint allows you to retrieve a paginated list of all documents from the powerdns index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PowerDNS Security Advisories
+**Index Description:** Each record is one PowerDNS security advisory, titled by its advisory number and flaw (for example PowerDNS Security Advisory 2019-01), with affected naming the product and version range (for example PowerDNS Recursor from 4.1.4 up to and including 4.1.8), url and cve. Published by the PowerDNS project; summary may be empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -51503,7 +52059,7 @@ Return vulnerability data stored in index \"progress\"
 This endpoint allows you to retrieve a paginated list of all documents from the progress index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Progress Product Alert Bulletins
+**Index Description:** Each record is one Progress knowledge base article about a security issue, such as whether a given CVE affects a Progress product (for example the impact of CVE-2022-2274 on iMail), with its title, url and cve; summary may be empty. Published by Progress Software.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -51641,7 +52197,7 @@ Return vulnerability data stored in index \"proofpoint\"
 This endpoint allows you to retrieve a paginated list of all documents from the proofpoint index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Proofpoint Security Advisories
+**Index Description:** Each record is one Proofpoint security advisory, identified by advisory_id (for example PFPT-SA-2024-0002), with its title, a summary naming the affected product and flaw, url and the CVEs it covers in cve. Published by Proofpoint.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -51779,7 +52335,7 @@ Return vulnerability data stored in index \"ptc\"
 This endpoint allows you to retrieve a paginated list of all documents from the ptc index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PTC Security Advisories
+**Index Description:** Each record is one PTC security advisory, with its title, a summary, the CVEs it addresses and a link to the PTC support article. Covers PTC products such as Kepware, ThingWorx, Axeda, Creo and Codebeamer, and PTC's assessments of third-party components such as Apache HTTP Server. Records carry no vendor advisory ID, so title and url identify them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -51917,7 +52473,7 @@ Return vulnerability data stored in index \"pub\"
 This endpoint allows you to retrieve a paginated list of all documents from the pub index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Pub (Dart/Flutter) packages with package versions
+**Index Description:** Each record is one Pub (Dart, Flutter) package version, identified by name and version, with its Package URLs in purl (pkg:pub/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.binary archive links on pub.dev plus published_date. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -52055,7 +52611,7 @@ Return vulnerability data stored in index \"pure-storage\"
 This endpoint allows you to retrieve a paginated list of all documents from the pure-storage index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Pure Storage Security Bulletins
+**Index Description:** Each record is one Pure Storage knowledge base entry for a CVE, with the affected product (for example FlashBlade), a short description of the issue, cvss_vector and cvss_score, url, cve, date_added and updated_at. Entries can cover CVEs in third-party software, such as a Microsoft Kerberos change, as they affect Pure Storage products. Published by Pure Storage.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -52193,7 +52749,7 @@ Return vulnerability data stored in index \"pypa-advisories\"
 This endpoint allows you to retrieve a paginated list of all documents from the pypa-advisories index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PyPA Security Advisories
+**Index Description:** Each record is one advisory from the Python Packaging Authority advisory database for PyPI packages, identified by its PYSEC id in advisory_id (for example PYSEC-2026-538). A record carries details, affected packages with name, ecosystem, purl, version ranges and listed versions, aliases with the CVE and GHSA identifiers, references, published and modified dates, and was_withdrawn. For PyPI package versions themselves, use pypi instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -52331,7 +52887,7 @@ Return vulnerability data stored in index \"pypi\"
 This endpoint allows you to retrieve a paginated list of all documents from the pypi index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** PyPi (Python) packages with package versions
+**Index Description:** Each record is one PyPI (Python) package version, identified by name and version, with its Package URLs in purl (pkg:pypi/...). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and artifacts.source and artifacts.binary links to files on files.pythonhosted.org plus published_date. VulnCheck compiles the CVE mapping.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -52469,7 +53025,7 @@ Return vulnerability data stored in index \"qnap\"
 This endpoint allows you to retrieve a paginated list of all documents from the qnap index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** QNAP Security Advisories
+**Index Description:** Each record is one QNAP security advisory, identified by bulletin_id (for example QSA-25-41), with its title, status, severity and severity_number, the affected product family in affected, summary, last_update_date, link and cve. Published by QNAP for its NAS software and apps.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -52607,7 +53163,7 @@ Return vulnerability data stored in index \"qqids\"
 This endpoint allows you to retrieve a paginated list of all documents from the qqids index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Qualys QIDs
+**Index Description:** Each record is one Qualys QID, the numeric ID in qid that Qualys assigns to a vulnerability detection, with its title (often naming the vendor bulletin it detects, such as an ELSA or GLSA), cvss_score and cvss3_score, the CVEs in cve, date_added and updated_at. It is a compact QID to CVE mapping; qualys-qids holds fuller QID records with description, consequence, solution, patches and vendor_refs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -52745,7 +53301,7 @@ Return vulnerability data stored in index \"qualcomm\"
 This endpoint allows you to retrieve a paginated list of all documents from the qualcomm index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Qualcomm Security Bulletins
+**Index Description:** Each record is one vulnerability from a Qualcomm security bulletin, normally a single CVE, with its title, description, score (the CVSS score, when given), chipsets listing the affected Qualcomm models (for example SD820, QCS605), a url to the bulletin it appeared in, and cve; cvss_vector is empty in the records seen. Published by Qualcomm Technologies. MediaTek and UNISOC chipset bulletins are in the mediatek and unisoc indices.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -52883,7 +53439,7 @@ Return vulnerability data stored in index \"qualys\"
 This endpoint allows you to retrieve a paginated list of all documents from the qualys index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Qualys Security Advisories
+**Index Description:** Each record is one Qualys security research advisory on a flaw found by Qualys researchers in third-party software (for example ModSecurity Core Rule Set bypasses or OpenSMTPD), with its title, url, cve and exploits, which links the proof-of-concept code Qualys published, when there is any. Some advisories have no CVE. These are Qualys research advisories; Qualys scanner detection IDs are in qualys-qids.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -53021,7 +53577,7 @@ Return vulnerability data stored in index \"qualys-qids\"
 This endpoint allows you to retrieve a paginated list of all documents from the qualys-qids index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Qualys QID
+**Index Description:** Each record is one Qualys scanner detection, identified by its qid (for example 6601271), with the title, severity (Qualys's 1 to 5 scale), description, consequence and solution text, cvss_v2 and cvss_v3 base and temporal scores, vendor_refs (the vendor advisory the check is based on, such as an ELSA), patches with links, and cve. Published by Qualys. Use it to map CVEs to Qualys QIDs; Qualys's research advisories are in qualys.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -53159,7 +53715,7 @@ Return vulnerability data stored in index \"qubes-qsb\"
 This endpoint allows you to retrieve a paginated list of all documents from the qubes-qsb index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Qubes Security Bulletin
+**Index Description:** Each record is one Qubes Security Bulletin from the Qubes OS project, identified by its bulletin number in id (for example 095), with the title, summary, any CVEs, references, the url of the bulletin text in the qubes-secpack repository and date_added. cve is empty for bulletins that name no CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -53297,7 +53853,7 @@ Return vulnerability data stored in index \"ransomware\"
 This endpoint allows you to retrieve a paginated list of all documents from the ransomware index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Ransomware
+**Index Description:** Each record is one ransomware family, in ransomware_family, with the CVEs it is reported to exploit and cve_references giving the source url and date for each. VulnCheck curates it and adds the tools the group is reported to use, with references, the associated MITRE ATT&CK techniques, CAPECs and CWEs, and a malpedia_url where there is one. ioc-ransomware holds the IP addresses, domains and file hashes associated with ransomware groups instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -53435,7 +53991,7 @@ Return vulnerability data stored in index \"red-lion\"
 This endpoint allows you to retrieve a paginated list of all documents from the red-lion index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Red-Lion Security Advisories
+**Index Description:** Each record is one Red Lion security bulletin on the HMS Networks support site, titled by what it covers, such as an ICS advisory (for example Security Bulletin ICSA-22-104-03), a Red Lion RLCSIM ID or a CVE range, with its url, the CVEs in cve, date_added and updated_at. A few records are other support articles. Records carry no summary, severity or affected-product fields; those details are in the linked bulletin. Advisories published under the HMS Networks name are in the hms index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -53573,7 +54129,7 @@ Return vulnerability data stored in index \"redhat-cves\"
 This endpoint allows you to retrieve a paginated list of all documents from the redhat-cves index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CSAF data for redhat
+**Index Description:** Each record is one Red Hat CSAF VEX document for a single CVE, with its url, cve, date_added, updated_at and the full CSAF document in csaf: document metadata and title, the product_tree of Red Hat products and package versions, and the vulnerabilities section with CVSS scores, CWE, product status (fixed, known affected, not affected) and remediations. Published by Red Hat. The redhat index holds a flattened per-CVE summary with RHSA lists and package states.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -53711,7 +54267,7 @@ Return vulnerability data stored in index \"redhat\"
 This endpoint allows you to retrieve a paginated list of all documents from the redhat index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Red Hat Security Advisories
+**Index Description:** Each record is one CVE as tracked by Red Hat, identified by cve, with Red Hat's severity, public_date, cwe, the CVSS vector in cvss3_scoring_vector (or cvss_scoring_vector for CVSS v2), the Bugzilla ID and description, advisories (the RHSAs that fix it), affected_release (per product the advisory, release date, CPE and fixed package), package_state (per product and package its fix_state, such as Affected), and packages with purls; cvss_score and cvss3_score are 0 or empty in the records seen. It links its CSAF VEX file in cve_csaf_vex_url; redhat-cves holds those VEX documents in full.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -53849,7 +54405,7 @@ Return vulnerability data stored in index \"redhat-purls\"
 This endpoint allows you to retrieve a paginated list of all documents from the redhat-purls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Red Hat Purls
+**Index Description:** Each record is one Red Hat Enterprise Linux RPM package version, identified by name and version, with its Package URLs in purl (pkg:rpm/redhat/, versions such as 4.18.0-553.173.1.el8_10). cves lists the CVEs affecting that version, and vulnerabilities pairs each CVE (detection) with the fixed_version that resolves it; licenses and published_date are filled where the source has them. VulnCheck compiles the mapping. The redhat index holds Red Hat's per-CVE security data with its RHSA advisory IDs, and redhat-cves its CSAF VEX documents, rather than per-version package records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -53987,7 +54543,7 @@ Return vulnerability data stored in index \"renesas\"
 This endpoint allows you to retrieve a paginated list of all documents from the renesas index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Renesas Security Advisories
+**Index Description:** Each record is one Renesas PSIRT security advisory, with a title that usually leads with its Renesas advisory number in brackets (for example ID: 202600003), a summary, the CVEs it addresses and a link to the document. Covers Renesas devices, tools and drivers such as the RA, RL78 and RX families and DA1469x devices; many advisories have no CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -54125,7 +54681,7 @@ Return vulnerability data stored in index \"revive\"
 This endpoint allows you to retrieve a paginated list of all documents from the revive index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Revive Security Advisories
+**Index Description:** Each record is one Revive Adserver security advisory, identified by id (for example REVIVE-SA-2025-004), with its title, a summary of the issues and who reported them, the affected and fixed version ranges (for example 6.0.2 and earlier, fixed in 6.0.3), url, references such as HackerOne reports, and cve. Published by the Revive Adserver project.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -54263,7 +54819,7 @@ Return vulnerability data stored in index \"roche\"
 This endpoint allows you to retrieve a paginated list of all documents from the roche index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Roche Security Advisories
+**Index Description:** Each record is one Roche Diagnostics product security advisory, such as its statement on the URGENT/11 VxWorks vulnerabilities, with its title, summary, url, cve and roche_cves, date_added and updated_at. Advisories can address third-party vulnerabilities in components of Roche products, and some carry no CVE. Published by Roche.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -54401,7 +54957,7 @@ Return vulnerability data stored in index \"rockwell\"
 This endpoint allows you to retrieve a paginated list of all documents from the rockwell index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Rockwell Automation Security Advisories
+**Index Description:** Each record is one Rockwell Automation security advisory, identified by id (a PN or SD number, for example PN851 or SD1664), with its title, a summary, the CVEs it addresses, references and a link to the advisory. On many advisories affected_products lists, per CVE, the affected product, catalog number, affected version and corrected version. Covers Rockwell products such as FactoryTalk, Logix controllers and PowerFlex drives.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -54539,7 +55095,7 @@ Return vulnerability data stored in index \"rocky-errata\"
 This endpoint allows you to retrieve a paginated list of all documents from the rocky-errata index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Rocky Errata
+**Index Description:** Each record is one advisory from the Rocky Linux errata API, identified by the name in its advisory object (for example RLSA-2023:0611). advisory holds the API's full record: type, synopsis, severity, topic, description, solution, affectedProducts, fixes, cves, references, publishedAt, rpms and rebootSuggested. packages lists each fixed package version with its Rocky Linux release, and cve collects the CVEs. rocky holds advisories per release and architecture in an updateinfo-style layout.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -54677,7 +55233,7 @@ Return vulnerability data stored in index \"rocky\"
 This endpoint allows you to retrieve a paginated list of all documents from the rocky index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Rocky Linux Advisories
+**Index Description:** Each record is one Rocky Linux update advisory for one release and architecture, identified by its advisory id (for example RLBA-2022:2078), with os_version and os_arch. A record carries type, severity, title, description, the CVEs addressed in cve (empty for bug fix updates), issued and updated dates, references to the matching Red Hat errata, and packages with the name, version, release and filename of each fixed package. rocky-errata holds advisories as returned by the Rocky errata API, one record per advisory.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -54815,7 +55371,7 @@ Return vulnerability data stored in index \"rocky-purls\"
 This endpoint allows you to retrieve a paginated list of all documents from the rocky-purls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Rocky Purls
+**Index Description:** Each record is one Rocky Linux RPM package version, identified by name and version, with its Package URLs in purl (pkg:rpm/rocky/). cves lists the CVEs affecting that version, and vulnerabilities pairs each CVE (detection) with the fixed_version that resolves it; licenses and published_date are filled where the source has them. VulnCheck compiles the mapping. The rocky and rocky-errata indices hold Rocky Linux advisories and errata rather than per-version package records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -54953,7 +55509,7 @@ Return vulnerability data stored in index \"rsync\"
 This endpoint allows you to retrieve a paginated list of all documents from the rsync index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Rsync Security Advisories
+**Index Description:** Each record is one release entry from the rsync NEWS file, titled by version and date (for example NEWS for rsync 3.0.8 (26 Mar 2011)), with any CVEs fixed in that release in cve. Many entries list no CVE. A record carries a summary taken from the release notes, the release date, and url to that release's section of the NEWS page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -55091,7 +55647,7 @@ Return vulnerability data stored in index \"ruckus\"
 This endpoint allows you to retrieve a paginated list of all documents from the ruckus index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Ruckus Security Bulletins
+**Index Description:** Each record is one Ruckus security bulletin, usually about one or a few CVEs, with the CVE IDs in cve, a url to the bulletin document (hosted on Ruckus, CommScope or Vistance Networks sites), date_added and updated_at. The id, title and summary fields are populated only for some records (for example id 20230808), so cve is the identifier to rely on. Published by Ruckus.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -55229,7 +55785,7 @@ Return vulnerability data stored in index \"rustsec-advisories\"
 This endpoint allows you to retrieve a paginated list of all documents from the rustsec-advisories index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** RustSec Advisories
+**Index Description:** Each record is one RustSec advisory for a crate published on crates.io, from the database maintained by the Rust Secure Code Working Group. The advisory field holds the rustsec_id (for example RUSTSEC-2026-0657), package, date, url, categories, cvss and keywords; affected lists the vulnerable functions with their version ranges, versions holds the patched ranges, description carries the advisory text in Markdown, and cve lists any assigned CVEs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -55367,7 +55923,7 @@ Return vulnerability data stored in index \"sacert\"
 This endpoint allows you to retrieve a paginated list of all documents from the sacert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Saudi CERT
+**Index Description:** Each record is one security warning from the Saudi CERT, identified by WarningNumber (for example 2020-994), usually relaying a vendor's update. Records give the Vendor, Severity, a Description of the affected products, the Threats it enables, References, the CVEs in cve (often empty), WarningDate, the Link on cert.gov.sa or nca.gov.sa and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -55505,7 +56061,7 @@ Return vulnerability data stored in index \"safran\"
 This endpoint allows you to retrieve a paginated list of all documents from the safran index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Safran Security Advisories
+**Index Description:** Each record is one entry from a Safran release notes document, titled by software version (for example Version 3.6.6), with a url to the release notes and cve listing any CVEs that version fixed, such as CVE-2014-0160. Most entries list no CVE. Published by Safran's navigation and timing business.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -55643,7 +56199,7 @@ Return vulnerability data stored in index \"saint\"
 This endpoint allows you to retrieve a paginated list of all documents from the saint index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SAINT Exploits
+**Index Description:** Each record is one exploit in the SAINT Corporation's exploit library, identified by id and saint_id, with a description, the CVEs, its type (for example remote), any Bugtraq (bid) and OSVDB IDs, the url of its entry and date_added. It records that a SAINT exploit exists for a CVE; it carries no exploit code.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -55781,7 +56337,7 @@ Return vulnerability data stored in index \"salesforce\"
 This endpoint allows you to retrieve a paginated list of all documents from the salesforce index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SalesForce Security Advisories
+**Index Description:** Each record is one Salesforce security advisory, titled by its ADV number (for example ADV-2020-057) or by its subject, with a numeric id, a short description of the issue (for example File Path Disclosure of Temporary Files), a link to the Salesforce help article and cve. Most records have no CVE. Published by Salesforce.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -55919,7 +56475,7 @@ Return vulnerability data stored in index \"samba\"
 This endpoint allows you to retrieve a paginated list of all documents from the samba index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Samba Security Releases
+**Index Description:** Each record is one Samba security announcement, keyed by the CVE named in its url (for example CVE-2022-45141.html) and cve, as published on samba.org. A record carries issues, which lists all the CVEs in the release, affected describing which Samba versions are vulnerable (for example All versions of Samba prior to 4.15.13, 4.16.8, 4.17.4), patches, references and the announcement date.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -56057,7 +56613,7 @@ Return vulnerability data stored in index \"sandisk\"
 This endpoint allows you to retrieve a paginated list of all documents from the sandisk index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Sandisk Security Advisories
+**Index Description:** Each record is one Sandisk product security advisory, with its title, summary, a url carrying the advisory's WDC number (for example wdc-22013), the CVEs it covers in cve, date_added and updated_at. Advisories can concern components such as the Sweet B cryptographic library. Published by Sandisk.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -56195,7 +56751,7 @@ Return vulnerability data stored in index \"sans-dshield\"
 This endpoint allows you to retrieve a paginated list of all documents from the sans-dshield index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SANS DShield Honeypot Data
+**Index Description:** Each record is one CVE seen in exploitation attempts reported to the SANS Internet Storm Center by its DShield sensors, the volunteer-run firewalls and honeypots that feed the DShield database. It gives the cve, firstSeen and lastSeen dates, count of observations, the url of the ISC feed it comes from, date_added and updated_at. It holds counts per CVE, not individual attacks; vulncheck-canaries holds events seen on VulnCheck's own sensors.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -56333,7 +56889,7 @@ Return vulnerability data stored in index \"sap\"
 This endpoint allows you to retrieve a paginated list of all documents from the sap index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SAP Security Patch Days
+**Index Description:** Each record is one SAP Security Patch Day or out-of-band release, usually titled by month (for example SAP Security Patch Day - November 2025), with the CVEs addressed in cve and links to the SAP Security Notes in references. Some records are SAP Community blog posts about a Patch Day, with no title or CVEs. Published by SAP; product, version and severity detail for each note is on the linked notes.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -56471,7 +57027,7 @@ Return vulnerability data stored in index \"schneider-electric\"
 This endpoint allows you to retrieve a paginated list of all documents from the schneider-electric index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Schneider Electric Security Notifications
+**Index Description:** Each record is one Schneider Electric security notification, identified by schneider_electric_id (SEVD-2016-362-02 style), with its title naming the affected product, the CVEs and CWEs it covers, links to the notification in url and pdf_url and, on newer notifications, csaf_url. Includes Schneider Electric's assessments of third-party issues such as Spectre and Meltdown. AVEVA bulletins are in aveva.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -56609,7 +57165,7 @@ Return vulnerability data stored in index \"schutzwerk\"
 This endpoint allows you to retrieve a paginated list of all documents from the schutzwerk index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Schutzwerk Security Advisories
+**Index Description:** Each record is one SCHUTZWERK security advisory, identified by id (SCHUTZWERK-SA-YYYY-NNN), describing a vulnerability its researchers found in a third-party product. Records give the title (prefixed Advisory: and often naming the CVE), a summary, the CVEs in cve, the advisory url on schutzwerk.com, date_added and updated_at.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -56747,7 +57303,7 @@ Return vulnerability data stored in index \"sec-consult\"
 This endpoint allows you to retrieve a paginated list of all documents from the sec-consult index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SEC Consult Security Advisories
+**Index Description:** Each record is one SEC Consult Vulnerability Lab advisory describing flaws its researchers found in a third-party product. Records give the title, summary, the affected and fixed versions, the CVEs in cve, the advisory url on sec-consult.com and date_added; there is no advisory ID field.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -56885,7 +57441,7 @@ Return vulnerability data stored in index \"securitylab\"
 This endpoint allows you to retrieve a paginated list of all documents from the securitylab index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Security Lab Advisories
+**Index Description:** Each record is one advisory from Positive Research's Security Lab, published on securitylab.ru and identified by its PT ID (for example PT-2018-30), with the Russian title in title_ru, the vendor of the affected product, the CVEs, the url and date_added. The record holds no English text, affected versions or fixes.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -57023,7 +57579,7 @@ Return vulnerability data stored in index \"seebug\"
 This endpoint allows you to retrieve a paginated list of all documents from the seebug index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Seebug Vulnerabilities
+**Index Description:** Each record is one entry in Knownsec's Seebug vulnerability and exploit database, identified by ssv_id (for example ssvid-60095), with its name, category, component, author and submitter, mostly in Chinese, find_time, the CVE, CNNVD and CNVD IDs, the url and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -57161,7 +57717,7 @@ Return vulnerability data stored in index \"sel\"
 This endpoint allows you to retrieve a paginated list of all documents from the sel index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Schweitzer Engineering Laboratories Security Notifications
+**Index Description:** Each record is one vulnerability that Schweitzer Engineering Laboratories (SEL) lists in its external reports, normally for a single CVE, with a description of the issue, acknowledgement (the researcher who reported it) and date_added. There is no title or vendor advisory ID; the cve identifies a record, and url points at the SEL external reports page rather than a per-CVE document.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -57299,7 +57855,7 @@ Return vulnerability data stored in index \"sentinelone\"
 This endpoint allows you to retrieve a paginated list of all documents from the sentinelone index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SentinelOne Vulnerabilities
+**Index Description:** Each record is one CVE entry from the SentinelOne vulnerability database, keyed by the CVE in cve, with a SentinelOne-written summary of the flaw and its impact. Records give the url of the entry on sentinelone.com, references to upstream sources such as fixes and vendor advisories, and date_added. Entries cover CVEs across many vendors rather than vulnerabilities SentinelOne discovered.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -57437,7 +57993,7 @@ Return vulnerability data stored in index \"servicenow\"
 This endpoint allows you to retrieve a paginated list of all documents from the servicenow index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ServiceNow CVE Security Advisories
+**Index Description:** Each record is one ServiceNow security advisory, typically for one CVE, with a title giving the CVE ID and issue (for example CVE-2025-12420 - Privilege Escalation in ServiceNow AI Platform), a url to the ServiceNow knowledge base article, cve and references; summary may be empty. Published by ServiceNow.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -57575,7 +58131,7 @@ Return vulnerability data stored in index \"shadowserver-exploited\"
 This endpoint allows you to retrieve a paginated list of all documents from the shadowserver-exploited index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Shadowserver Foundation Vulnerabilities
+**Index Description:** Each record is one vulnerability, identified by vulnerability_id and cve, with the number of exploitation attempts against it detected by the Shadowserver Foundation's honeypots over the last 1, 7, 30 and 90 days (detections_last_1_day and so on). It also gives vendor, product, is_ransomware, a vulnerability_link, the url of the Shadowserver dashboard view and date_added. It holds counts, not individual attack events; vulncheck-canaries holds events seen on VulnCheck's own sensors.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -57713,7 +58269,7 @@ Return vulnerability data stored in index \"shielder\"
 This endpoint allows you to retrieve a paginated list of all documents from the shielder index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Shielder Advisories
+**Index Description:** Each record is one vulnerability advisory published by Shielder, with its title, a summary of the flaw (for example a blind SSRF in Bitwarden Server 1.35.1), the CVEs, the url on shielder.com and date_added. The affected product and version appear in the title and summary rather than in separate fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -57851,7 +58407,7 @@ Return vulnerability data stored in index \"sick\"
 This endpoint allows you to retrieve a paginated list of all documents from the sick index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SICK Security Advisories
+**Index Description:** Each record is one SICK PSIRT security advisory, identified by id (SCA-2024-0003 style), with its title, cvss (a CVSS vector), products (the affected products and firmware), the CVEs it addresses and csaf_url pointing at its CSAF document. Covers SICK devices, firmware and software such as the CLV6xx and MSC800.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -57989,7 +58545,7 @@ Return vulnerability data stored in index \"siemens\"
 This endpoint allows you to retrieve a paginated list of all documents from the siemens index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Siemens Security Advisories
+**Index Description:** Each record is one Siemens ProductCERT security advisory, identified by its SSA number in id (for example SSA-868571), with its title, products, the CVEs it addresses, last_update and links to the HTML, PDF, TXT, CVRF and CSAF versions where published. On advisories with a CSAF version, ssa holds the parsed CSAF document with its product_tree and per-vulnerability remediations. Covers Siemens products such as SIMATIC, Teamcenter and Solid Edge.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -58127,7 +58683,7 @@ Return vulnerability data stored in index \"sierra-wireless\"
 This endpoint allows you to retrieve a paginated list of all documents from the sierra-wireless index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Sierra Wireless Security Bulletins
+**Index Description:** Each record is one Sierra Wireless security bulletin, identified by swid (for example SWI-PSA-2021-004), with its title, summary, a url to the bulletin PDF and the CVEs it covers in cve, which can include third-party flaws such as the Bluetooth Core Specification vulnerabilities as they affect Sierra Wireless products. Published by Sierra Wireless.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -58265,7 +58821,7 @@ Return vulnerability data stored in index \"sigmahq-sigma-rules\"
 This endpoint allows you to retrieve a paginated list of all documents from the sigmahq-sigma-rules index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Sigma Rules
+**Index Description:** Each record is one detection rule from the SigmaHQ Sigma repository, written in Sigma's generic format for SIEM systems. It gives the title, summary, url of the rule file, the CVEs and mitre_attack_techniques it relates to, date_added, and sigma_rule, the parsed rule with its id, status, logsource, detection logic, false_positives and level. Rules that detect a technique rather than a specific vulnerability have an empty cve.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -58403,7 +58959,7 @@ Return vulnerability data stored in index \"singcert\"
 This endpoint allows you to retrieve a paginated list of all documents from the singcert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CSA Alerts and Advisories
+**Index Description:** Each record is one publication from the Cyber Security Agency of Singapore (CSA): an alert, an advisory, or a security bulletin that rolls up many vulnerabilities. Records give the Title, Summary, References, the CVEs in cve (a security bulletin can list more than a thousand, while alerts and advisories may list none), the Link, Updated and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -58541,7 +59097,7 @@ Return vulnerability data stored in index \"sitecore\"
 This endpoint allows you to retrieve a paginated list of all documents from the sitecore index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Sitecore Security Bulletins
+**Index Description:** Each record is one Sitecore security bulletin page in English or Japanese, named in title (for example Security Bulletin SC2020-002-293863 or Q4 2014 Security Update) or, for many Japanese pages, in title_ja, with summary, a url to the Sitecore knowledge base article, cve and refs (Sitecore reference numbers, issue keys or CVE IDs). The same bulletin can appear once per language. Published by Sitecore.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -58679,7 +59235,7 @@ Return vulnerability data stored in index \"slackware\"
 This endpoint allows you to retrieve a paginated list of all documents from the slackware index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Slackware Security Advisories
+**Index Description:** Each record is one Slackware security advisory, identified by its SSA id (for example SSA:2023-353-02), taken from the slackware-security mailing list archive. A record carries a title that usually names the updated package, a summary of the announcement, the CVEs fixed in cve (empty for some advisories), the advisory date, and url to the archived message.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -58817,7 +59373,7 @@ Return vulnerability data stored in index \"solarwinds\"
 This endpoint allows you to retrieve a paginated list of all documents from the solarwinds index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SolarWinds Security Vulnerabilities
+**Index Description:** Each record is one SolarWinds security advisory, usually for a single CVE, with its title, severity, fixed_version (for example SolarWinds Platform 2023.3), cvss_score, which usually holds the CVSS v3 vector string rather than a number, url, cve, date_added and updated_at; summary and affected_products may be empty. Published by SolarWinds.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -58955,7 +59511,7 @@ Return vulnerability data stored in index \"solr\"
 This endpoint allows you to retrieve a paginated list of all documents from the solr index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Solr CVE Reports
+**Index Description:** Each record is one Apache Solr vulnerability, keyed by the CVE in cve, as published on the Solr project's security news page. A record carries a title describing the flaw, a summary (sometimes empty), the publication date and url linking to the entry on solr.apache.org. No separate affected or fixed version fields are present.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -59093,7 +59649,7 @@ Return vulnerability data stored in index \"sonatype\"
 This endpoint allows you to retrieve a paginated list of all documents from the sonatype index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Sonatype Security Advisories
+**Index Description:** Each record is one Sonatype security advisory for a Sonatype product, such as Nexus Repository, usually titled by its CVE ID and issue, with a url to the Sonatype support article and cve; summary may be empty. Published by Sonatype. These cover flaws in Sonatype's own products, not open source package vulnerabilities.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -59231,7 +59787,7 @@ Return vulnerability data stored in index \"sonicwall\"
 This endpoint allows you to retrieve a paginated list of all documents from the sonicwall index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SonicWall Security Advisories
+**Index Description:** Each record is one SonicWall PSIRT advisory, identified by advisory_id (for example SNWLID-2025-0008), with its title, summary, impact, cvss with cvss_vector and cvss_version, cwe, affected_products, vuln_status, is_workaround_available, published_when and last_updated_when dates, url and cve. Published by the SonicWall PSIRT.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -59369,7 +59925,7 @@ Return vulnerability data stored in index \"spacelabs-healthcare\"
 This endpoint allows you to retrieve a paginated list of all documents from the spacelabs-healthcare index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Spacelabs Security Advisories
+**Index Description:** Each record is one Spacelabs Healthcare security advisory, with its title, the CVEs it addresses and a link to the advisory. Advisories largely assess widely publicised third-party flaws, such as BlueKeep, CryptoAPI and NGINX vulnerabilities, for Spacelabs patient monitoring products. Records carry no vendor advisory ID, so title and url identify them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -59507,7 +60063,7 @@ Return vulnerability data stored in index \"splunk\"
 This endpoint allows you to retrieve a paginated list of all documents from the splunk index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Splunk Security Advisories
+**Index Description:** Each record is one Splunk security advisory, with advisory_id (for example VULN-60037), its title, summary, a url to the SVD advisory (for example SVD-2026-0504), cve, and affected_products, which gives per product, version line and component the affected_version and fixed_version. Published by Splunk.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -59645,7 +60201,7 @@ Return vulnerability data stored in index \"spring\"
 This endpoint allows you to retrieve a paginated list of all documents from the spring index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Spring Security Advisories
+**Index Description:** Each record is one Spring security advisory for a single CVE, with its title, severity, a description of the flaw in the affected Spring project (for example Spring Boot), a url on spring.io and cve; a few records carry only a url. Published by the Spring team for the Spring open source projects.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -59783,7 +60339,7 @@ Return vulnerability data stored in index \"ssd\"
 This endpoint allows you to retrieve a paginated list of all documents from the ssd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SSD Secure Disclosure Advisories
+**Index Description:** Each record is one item published by SSD Secure Disclosure, mostly vulnerability advisories, some including proof-of-concept code in poc. Records give the title, link, published date, summary, credit, the vendor response in response_ref, the technical analysis, any CVEs in cve and date_added; these text fields are often empty. A few items are not advisories, such as event posts and researcher interviews.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -59921,7 +60477,7 @@ Return vulnerability data stored in index \"stormshield\"
 This endpoint allows you to retrieve a paginated list of all documents from the stormshield index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Stormshield Advisories
+**Index Description:** Each record is one Stormshield security advisory, identified by id (for example 2021-034), with a title naming the affected component, url and cve. Advisories can concern third-party components in Stormshield products, such as a DHCP server and client flaw. Published by Stormshield; records carry no severity or version fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -60059,7 +60615,7 @@ Return vulnerability data stored in index \"stryker\"
 This endpoint allows you to retrieve a paginated list of all documents from the stryker index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Stryker Security Advisories
+**Index Description:** Each record is one Stryker product security advisory, with its title, the CVEs it addresses, affected_components and a link to the advisory. affected_components, where filled, lists affected platforms or versions (for example 7700-600-000 ADAPT Platform or Vocera Report Server versions). Advisories largely assess third-party flaws, such as Urgent 11, PrintNightmare and Log4j, for Stryker products, and many carry no CVE. Records carry no vendor advisory ID, so title and url identify them.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -60197,7 +60753,7 @@ Return vulnerability data stored in index \"sudo\"
 This endpoint allows you to retrieve a paginated list of all documents from the sudo index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Sudo Security Advisories
+**Index Description:** Each record is one sudo security advisory from the sudo project, keyed by the CVE in cve (for example CVE-2019-14287). A record carries Title, Affected naming the vulnerable sudo versions, Details of the flaw, Impact, Workaround, Fix naming the release that resolves it (for example fixed in sudo 1.8.28), and Url to the advisory on sudo.ws.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -60335,7 +60891,7 @@ Return vulnerability data stored in index \"suse\"
 This endpoint allows you to retrieve a paginated list of all documents from the suse index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SUSE Security Advisories
+**Index Description:** Each record is one SUSE security update, identified by Tracking.ID (for example SUSE-SU-2022:3865-1). A record carries Title, Tracking with status and revision history, Notes, ProductTree relating fixed package versions to SUSE products, References, and Vulnerabilities giving each CVE with its description, threats, CVSS scores, product statuses and packages. cve lists the CVEs. suse-security holds only a title, summary, CVEs and link per advisory, and suse-purls is per package version.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -60473,7 +61029,7 @@ Return vulnerability data stored in index \"suse-security\"
 This endpoint allows you to retrieve a paginated list of all documents from the suse-security index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Suse Security Advisories
+**Index Description:** Each record is one post from the SUSE security team's blog on security.opensuse.org, mostly code review and audit write-ups of vulnerabilities the team found in open source software, plus spotlight summaries. Records give the title, summary, the post url, the CVEs in cve and date_added. SUSE's product security advisories are in the suse index.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -60611,7 +61167,7 @@ Return vulnerability data stored in index \"swift\"
 This endpoint allows you to retrieve a paginated list of all documents from the swift index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Swift packages with package versions
+**Index Description:** Each record is one Swift Package Manager package version, identified by name and version, with its Package URLs in purl (pkg:swift/github.com/owner/repo@version, with name written owner/repo). It carries the declared licenses, the CVEs affecting that version in cves, a vulnerabilities list pairing each CVE (detection) with a fixed_version where one is known, and published_date. VulnCheck compiles the CVE mapping. cocoapods covers CocoaPods pods instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -60749,7 +61305,7 @@ Return vulnerability data stored in index \"swisslog-healthcare\"
 This endpoint allows you to retrieve a paginated list of all documents from the swisslog-healthcare index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Swisslog Healthcare CVE Disclosures
+**Index Description:** Each record is one Swisslog Healthcare CVE disclosure for a single CVE, with a title naming the flaw, affected_components (for example the HMI3 Control Panel in Nexus Panel, or Delivery Manager), the CVE and CWEs and a link to the disclosure document. Records carry no vendor advisory ID; the cve identifies them, though several CVEs appear in more than one record.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -60887,7 +61443,7 @@ Return vulnerability data stored in index \"symfony\"
 This endpoint allows you to retrieve a paginated list of all documents from the symfony index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Symfony Security Advisories
+**Index Description:** Each record is one Symfony security advisory, keyed by the CVE in cve, as published on the Symfony blog. A record carries a title naming the CVE and affected component, a summary of the flaw, affected listing the vulnerable Symfony version ranges for the component (for example >=7, <7.4.12), the publication date, and url to the blog post.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -61025,7 +61581,7 @@ Return vulnerability data stored in index \"synacktiv\"
 This endpoint allows you to retrieve a paginated list of all documents from the synacktiv index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Synacktiv Security Advisories
+**Index Description:** Each record is one Synacktiv advisory for a vulnerability its researchers found in a third-party product. Records give the title, summary, affected and fixed versions, the CVEs in cve, the url (which can point to the vendor's advisory rather than Synacktiv's) and date_added; summary, affected and fixed are empty on some records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -61163,7 +61719,7 @@ Return vulnerability data stored in index \"syncrosoft\"
 This endpoint allows you to retrieve a paginated list of all documents from the syncrosoft index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** SyncroSoft Security Advisories
+**Index Description:** Each record is one SyncroSoft security advisory for Oxygen XML products, titled by CVE ID and issue (for example CVE-2018-18928 - Denial of Service), with a summary, affected (the affected Oxygen XML Editor and Developer versions), fixed (the fixed builds), url and cve. Advisories can concern third-party libraries bundled with Oxygen XML, such as ICU. Published by SyncroSoft.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -61301,7 +61857,7 @@ Return vulnerability data stored in index \"synology\"
 This endpoint allows you to retrieve a paginated list of all documents from the synology index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Synology Product Security Advisories
+**Index Description:** Each record is one Synology security advisory, identified by id (for example Synology-SA-22:06), with its title, severity (including Not affected where Synology products are not vulnerable), status, affected_products by product and version (for example DSM 7.1, SRM 1.3), summary, url, cve, references and last_updated. Some older records are hotfix or notice pages with an empty id and no CVE. Published by Synology.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -61439,7 +61995,7 @@ Return vulnerability data stored in index \"syss\"
 This endpoint allows you to retrieve a paginated list of all documents from the syss index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Syss Security Advisories
+**Index Description:** Each record is one SySS security advisory, identified by id (SYSS-YYYY-NNN), describing a vulnerability found in a third-party product. Records give a summary that opens with a description of the product, the affected versions, references, the CVEs in cve, the url of the plain-text advisory on syss.de, date_added and updated_at. There is no title field.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -61577,7 +62133,7 @@ Return vulnerability data stored in index \"tailscale\"
 This endpoint allows you to retrieve a paginated list of all documents from the tailscale index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Tailscale Security Bulletins
+**Index Description:** Each record is one Tailscale security bulletin, titled by its bulletin ID (for example TS-2024-002), with a short summary of the issue and fix, a url to the bulletin and cve. Most bulletins have no CVE assigned, so the TS ID is the identifier to use. Published by Tailscale.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -61715,7 +62271,7 @@ Return vulnerability data stored in index \"target-intel\"
 This endpoint allows you to retrieve a paginated list of all documents from the target-intel index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Target Intelligence
+**Index Description:** Each record is one internet-facing service, identified by ip and port, that VulnCheck has scanned and fingerprinted. It gives the protocol, transport and hostname; the cpe, vendor, product and version of the software found, with fingerprints; the CVEs those versions are vulnerable to, with cve_confirmed saying which are confirmed; asn, as_name, country; response metadata such as headers, body and favicon hashes and TLS certificate fields; and a summary of counts. target-intel-cve-summary aggregates these hosts per CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -61869,7 +62425,7 @@ Return vulnerability data stored in index \"teamviewer\"
 This endpoint allows you to retrieve a paginated list of all documents from the teamviewer index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** TeamViewer Security Bulletins
+**Index Description:** Each record is one TeamViewer security bulletin, identified by bulletin_id (for example TV-2025-1001), with its title, cvss_vector and cvss_score, url, cve, date_added and updated_at. Published by TeamViewer; affected and fixed versions are on the linked bulletin.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -62007,7 +62563,7 @@ Return vulnerability data stored in index \"tenable-research-advisories\"
 This endpoint allows you to retrieve a paginated list of all documents from the tenable-research-advisories index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Tenable Research Advisories
+**Index Description:** Each record is one advisory from Tenable Research, identified by its TRA ID (for example TRA-2016-26), with the title, summary, affected products and versions as free text, the CVEs, references, the url on tenable.com, date_added and updated_at. It holds vulnerabilities Tenable's researchers disclosed; nessus lists Tenable's scanner plugins instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -62145,7 +62701,7 @@ Return vulnerability data stored in index \"tencent\"
 This endpoint allows you to retrieve a paginated list of all documents from the tencent index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Tencent Vulnerability Risk Notices
+**Index Description:** Each record is one Tencent Cloud vulnerability risk notice, written in Chinese in title_cn and summary_cn, warning about a vulnerability in widely used third-party software (for example the Laravel remote code execution flaw CVE-2021-3129, Redis or Microsoft Patch Tuesday issues), with a url to the Tencent Cloud announcement and cve. These notices are not advisories for Tencent's own products. Published by Tencent Cloud's security operations center.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -62283,7 +62839,7 @@ Return vulnerability data stored in index \"thales\"
 This endpoint allows you to retrieve a paginated list of all documents from the thales index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Thales Security Updates
+**Index Description:** Each record is one Thales security update notice for its cybersecurity products, with its title, description (the dated statement text), url, cve and references. Notices include statements on third-party incidents, such as the Salesloft Drift breach, as well as product vulnerabilities, and some carry no CVE. Published by Thales.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -62421,7 +62977,7 @@ Return vulnerability data stored in index \"themissinglink\"
 This endpoint allows you to retrieve a paginated list of all documents from the themissinglink index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** the missing link Security Advisories
+**Index Description:** Each record is one advisory from the missing link for a CVE its researchers reported in a third-party product. Records give the title, summary, affected_versions and fixed_versions, the CVE in cve and the advisory url on themissinglink.com.au (keyed by CVE). date_added is not populated.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -62559,7 +63115,7 @@ Return vulnerability data stored in index \"thermo-fisher\"
 This endpoint allows you to retrieve a paginated list of all documents from the thermo-fisher index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Thermo Fisher Security Bulletins
+**Index Description:** Each record is one Thermo Fisher Scientific security bulletin, with its title naming the affected instrument or software (for example the Ion OneTouch 2 system), summary, a url to the bulletin document, the CVEs it covers in cve, date_added and updated_at. Published by Thermo Fisher Scientific.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -62697,7 +63253,7 @@ Return vulnerability data stored in index \"threat-actors\"
 This endpoint allows you to retrieve a paginated list of all documents from the threat-actors index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Threat Actors Data
+**Index Description:** Each record is one threat actor, in threat_actor_name, with the CVEs it is reported to exploit, cve_references giving the source url and date for each, and vendors_and_products_targeted. VulnCheck curates it and adds country, the names other security vendors use for the same actor, the matching MISP entry and misp_id, a malpedia_url, and the associated MITRE ATT&CK techniques, CAPECs and CWEs. ioc-threat-actors holds IP, domain and file indicators for actors instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -62835,7 +63391,7 @@ Return vulnerability data stored in index \"ti\"
 This endpoint allows you to retrieve a paginated list of all documents from the ti index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Texas Instruments Security Bulletins
+**Index Description:** Each record is one Texas Instruments PSIRT security bulletin, identified by incident_id (TI-PSIRT-2025-120280 style, empty on some), with its title, the CVEs it addresses and url, either a path on the TI site to the bulletin PDF or its CSAF JSON or a ti.com literature link. summary is empty and most bulletins have no CVE. Covers TI chips and their software, such as MSP430 microcontrollers and Bluetooth Low Energy stacks, and TI's assessments of third-party flaws such as AMNESIA:33.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -62973,7 +63529,7 @@ Return vulnerability data stored in index \"tibco\"
 This endpoint allows you to retrieve a paginated list of all documents from the tibco index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** TIBCO Security Advisories
+**Index Description:** Each record is one TIBCO security advisory, titled with its date and affected product (for example the March 30, 2022 advisory for TIBCO Managed File Transfer Platform Server), with url and cve; overview, description and impact fields exist but may be empty. Published by TIBCO.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -63111,7 +63667,7 @@ Return vulnerability data stored in index \"tp-link\"
 This endpoint allows you to retrieve a paginated list of all documents from the tp-link index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** TP-Link Security Advisories
+**Index Description:** Each record is one TP-Link security advisory, identified by bulletin_id (the support FAQ number, for example 5102), with its title, a Description covering the CVEs, affected models and impact, url and cve. Published by TP-Link.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -63249,7 +63805,7 @@ Return vulnerability data stored in index \"trane-technology\"
 This endpoint allows you to retrieve a paginated list of all documents from the trane-technology index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Trane Technology Product Security Advisories
+**Index Description:** Each record is one Trane Technologies product security advisory, identified by id (ID-2021-02 style), with product (the affected products), brand, a summary naming the CWE, the CVEs it addresses and a link to the advisory. Covers building controls such as Tracer SC and Symbio controllers.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -63387,7 +63943,7 @@ Return vulnerability data stored in index \"trendmicro\"
 This endpoint allows you to retrieve a paginated list of all documents from the trendmicro index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Trend Micro Security Bulletins
+**Index Description:** Each record is one Trend Micro security bulletin, with its Title, Severity, a Url to the Trend Micro support article, and cve; the CVSS, Scores, Summary, Affected and Solution fields exist but may be empty, so the linked article carries the detail. Published by Trend Micro.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -63525,7 +64081,7 @@ Return vulnerability data stored in index \"trustwave\"
 This endpoint allows you to retrieve a paginated list of all documents from the trustwave index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Trustwave Security Advisories
+**Index Description:** Each record is one Trustwave SpiderLabs security advisory, identified by its TWSL id (for example TWSL2014-013), on a vulnerability in another vendor's product (for example SAP Adaptive Server Enterprise), with title, summary, a url to the advisory text, cve and references to the vendor's fix. Published by Trustwave SpiderLabs as a researcher, not as the product vendor.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -63663,7 +64219,7 @@ Return vulnerability data stored in index \"twcert\"
 This endpoint allows you to retrieve a paginated list of all documents from the twcert index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Taiwan CERT Vulnerability Notes
+**Index Description:** Each record is one TWCERT/CC vulnerability note, identified by TVNId (TVN-...), given in both English and Chinese: title_en and title_cn, affected_en and affected_cn, description_en and description_cn, solution_en and solution_cn, credit_en and credit_cn. Records also give the CVEs in cve, the Link to the note on twcert.org.tw and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -63801,7 +64357,7 @@ Return vulnerability data stored in index \"ubiquiti\"
 This endpoint allows you to retrieve a paginated list of all documents from the ubiquiti index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Ubiquiti Security Advisory Bulletins
+**Index Description:** Each record is one Ubiquiti security advisory bulletin or firmware release post from the Ubiquiti community site, with id (a UUID), title (for example Security Advisory Bulletin 057, or a product name such as UniFi Cloud Key Firmware for release posts), summary, url, links, products and cve. The numbered bulletins carry CVEs; release posts usually do not. Published by Ubiquiti.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -63939,7 +64495,7 @@ Return vulnerability data stored in index \"ubuntu\"
 This endpoint allows you to retrieve a paginated list of all documents from the ubuntu index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Ubuntu Security Notices
+**Index Description:** Each record is one CVE as tracked by the Ubuntu CVE Tracker, keyed by cve, with status (for example active or retired). affected_packages lists each source package tracked for the CVE with its status per Ubuntu release and upstream (such as needs-triage, needed, released or not-affected), usn lists the Ubuntu Security Notices that addressed it, and reference_urls, ubuntu_url and source_url link to the CVE page and tracker file. ubuntu-purls is per package version.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -64077,7 +64633,7 @@ Return vulnerability data stored in index \"ubuntu-purls\"
 This endpoint allows you to retrieve a paginated list of all documents from the ubuntu-purls index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Ubuntu Purls
+**Index Description:** Each record is one Ubuntu package version, identified by name and version, with its Package URLs in purl (pkg:deb/ubuntu/, qualified by Ubuntu release in distro). cves lists the CVEs affecting that version, and vulnerabilities pairs each CVE (detection) with the fixed_version that resolves it; licenses and published_date are filled where the source has them. VulnCheck compiles the mapping. The ubuntu index holds Ubuntu CVE tracker entries, one per CVE, rather than per-version package records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -64215,7 +64771,7 @@ Return vulnerability data stored in index \"unify\"
 This endpoint allows you to retrieve a paginated list of all documents from the unify index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Unify Product Security Advisories and Security Notes
+**Index Description:** Each record is one Unify (Atos) product security advisory or security note, identified by advisory_id (for example OBSO-2203-03), with its title naming the affected OpenScape product, summary, a url to the advisory PDF, cve, date_added and updated_at. Many records carry no CVE, so the OBSO ID is the identifier to use. Published by Unify.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -64353,7 +64909,7 @@ Return vulnerability data stored in index \"unisoc\"
 This endpoint allows you to retrieve a paginated list of all documents from the unisoc index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** UNISOC Security Bulletins
+**Index Description:** Each record is one vulnerability from a UNISOC security bulletin, normally a single CVE, with its title, description, technology (for example Android), vulnerability (the CWE), access_vector, rating and score, and affected_chipsets (UNISOC model numbers such as SC9863A and T610). Published by UNISOC. MediaTek and Qualcomm chipset bulletins are in the mediatek and qualcomm indices.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -64491,7 +65047,7 @@ Return vulnerability data stored in index \"usd\"
 This endpoint allows you to retrieve a paginated list of all documents from the usd index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** usd Security Advisories
+**Index Description:** Each record is one advisory from usd HeroLab describing a vulnerability found in a third-party product. Records give the title (prefixed with the usd advisory ID, such as usd-2023-0040), summary, the affected version, the CVEs in cve, the advisory url on herolab.usd.de (which also carries the ID) and date_added; id and title are empty on some records.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -64629,7 +65185,7 @@ Return vulnerability data stored in index \"usom\"
 This endpoint allows you to retrieve a paginated list of all documents from the usom index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** USOM Security Notices
+**Index Description:** Each record is one security notice from USOM, Turkey's national cyber incident response centre, identified by TRId (tr-YY-NNNN) and written in Turkish. Records give title_tr, general_information_tr, effect_tr, solution_tr, References to the vendor advisory, the CVEs in cve, the notice url on siberguvenlik.gov.tr and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -64767,7 +65323,7 @@ Return vulnerability data stored in index \"vandyke\"
 This endpoint allows you to retrieve a paginated list of all documents from the vandyke index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VanDyke Security Advisories
+**Index Description:** Each record is one VanDyke Software security advisory, with title, summary, url, cve and references to related third-party advisories (for example Debian DSAs). Advisories often concern third-party components such as OpenSSL as they affect VanDyke products like VShell, and many older records have an empty title or no CVE. Published by VanDyke Software.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -64905,7 +65461,7 @@ Return vulnerability data stored in index \"vapidlabs\"
 This endpoint allows you to retrieve a paginated list of all documents from the vapidlabs index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VapidLabs Vulnerabilities
+**Index Description:** Each record is one advisory by Larry Cashdollar published on vapidlabs.com, identified by VapidId, with the Title, Author, Vendor, a Description of the product, the Vulnerability details, the Exploit text, any CVEs, the Link and date_added. Field names are capitalised as in the source.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -65043,7 +65599,7 @@ Return vulnerability data stored in index \"vc-cpe-dictionary\"
 This endpoint allows you to retrieve a paginated list of all documents from the vc-cpe-dictionary index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck CPE Dictionary
+**Index Description:** Each record is one base CPE in VulnCheck's CPE dictionary, in baseCPE (a vendor and product without a version, such as cpe:2.3:h:hp:color_laserjet_pro_mfp_m285_7kw75a), with its known versions in versions. VulnCheck uses it to build the vcConfigurations on its NVD records. Records are keyed by product, not by CVE; nvd-cpe-dictionary is NIST's own dictionary.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -65181,7 +65737,7 @@ Return vulnerability data stored in index \"vde\"
 This endpoint allows you to retrieve a paginated list of all documents from the vde index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VDE CERT Advisories
+**Index Description:** Each record is one CERT@VDE advisory, identified by vde (VDE-YYYY-NNN), for vulnerabilities in industrial automation products from vendors such as Phoenix Contact, WAGO and CODESYS. Records give the title (prefixed with the vendor name), the CVEs in cve, the CWEs in cwe, date_added, date_last_revised, the advisory url, and the vendor's CSAF document in csaf_json with its csaf_url.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -65319,7 +65875,7 @@ Return vulnerability data stored in index \"veeam\"
 This endpoint allows you to retrieve a paginated list of all documents from the veeam index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Veeam Security Advisories
+**Index Description:** Each record is one Veeam security knowledge base article, with its title (for example List of Security Fixes and Improvements in Veeam Backup for Microsoft 365), a url to the KB article, the CVEs it lists in cve and references to related KB articles; details and solution may be empty. Published by Veeam.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -65457,7 +66013,7 @@ Return vulnerability data stored in index \"veritas\"
 This endpoint allows you to retrieve a paginated list of all documents from the veritas index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Veritas Security Alerts
+**Index Description:** Each record is one Veritas security alert, identified by bulletin_id (for example VTS22-019), with a url to the alert and the CVEs it addresses in cve. The title is empty in some records and a page heading such as References in others, so the VTS ID is the identifier to use. Published by Veritas.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -65595,7 +66151,7 @@ Return vulnerability data stored in index \"virtuozzo\"
 This endpoint allows you to retrieve a paginated list of all documents from the virtuozzo index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Virtuozzo Security Advisories
+**Index Description:** Each record is one Virtuozzo security advisory, identified by id (for example VZA-2019-011), often a kernel or package update, with its title, affected (the affected Virtuozzo products and versions), fixed (the fixed package files, such as vzkernel RPMs), references to related upstream errata (for example Red Hat RHSA and RHBA advisories) and cve. Published by Virtuozzo.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -65733,7 +66289,7 @@ Return vulnerability data stored in index \"vlc\"
 This endpoint allows you to retrieve a paginated list of all documents from the vlc index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VLC Security Advisories
+**Index Description:** Each record is one VideoLAN security advisory for VLC media player, identified by id (for example VideoLAN-SA-0811), with its title, a summary of the flaw, url and cve. Published by the VideoLAN project; fixed versions are on the linked advisory rather than in fields.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -65871,7 +66427,7 @@ Return vulnerability data stored in index \"vmware\"
 This endpoint allows you to retrieve a paginated list of all documents from the vmware index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VMWare Security Advisories
+**Index Description:** Each record is one VMware security advisory, identified by AdvisoryID (a VMSA ID such as VMSA-2024-0002, or a numeric ID for advisories hosted on Broadcom's support site), with Synopsis, Severity, CVSSv3Range, IssueDate, UpdatedOn, AdvisoryURL and the CVEs it covers in cve. Published by VMware, now part of Broadcom.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -66009,7 +66565,7 @@ Return vulnerability data stored in index \"voidsec\"
 This endpoint allows you to retrieve a paginated list of all documents from the voidsec index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VoidSec Advisories
+**Index Description:** Each record is one post from VoidSec's research blog disclosing a vulnerability, from older web application findings to CVE-assigned privilege escalation flaws in desktop software. Records give the title (prefixed with the year or the CVE), the post url, summary, references, any CVEs in cve and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -66147,7 +66703,7 @@ Return vulnerability data stored in index \"vulncheck-attacker-infrastructure\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-attacker-infrastructure index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Attacker Infrastructure Intelligence
+**Index Description:** Each record is one IP address and port VulnCheck has flagged as attacker infrastructure, with its classifications (such as attacker-infrastructure, or a command-and-control family such as c2:sliver), the source of the observation (canary-intel or target-intel), first_seen, last_seen and updated_at. vulncheck-c2 replaces it, with the same records and record shape.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -66279,7 +66835,7 @@ Return vulnerability data stored in index \"vulncheck-c2\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-c2 index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck C2 Intelligence
+**Index Description:** Each record is one IP address and port VulnCheck identifies as attacker infrastructure: command-and-control servers fingerprinted by VulnCheck Target Intelligence and attacking hosts observed by VulnCheck Canary Intelligence. It gives classifications, the source of the observation (for example canary-intel), first_seen, last_seen and updated_at. It replaces vulncheck-attacker-infrastructure; the individual attack events are in vulncheck-canaries.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -66411,7 +66967,7 @@ Return vulnerability data stored in index \"vulncheck-canaries-10d\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-canaries-10d index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Canary Intel (10 day)
+**Index Description:** Each record is one exploitation attempt against a VulnCheck canary, a host VulnCheck runs to attract attacks, identified by event_id, over the last 10 days. It gives the canary_id, canary_vendor, canary_product and canary_cves; the attacker's src_ip, src_port, src_country and ASN; the cve and signature that matched, its category and severity; the payload (base64) with its TLSH hash, HTTP request details, timestamp and how often the source IP was seen in the last 3 days. vulncheck-canaries and the 3, 30 and 90 day indices hold the same events over other periods.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -66541,7 +67097,7 @@ Return vulnerability data stored in index \"vulncheck-canaries-30d\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-canaries-30d index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Canary Intel (30 day)
+**Index Description:** Each record is one exploitation attempt against a VulnCheck canary, a host VulnCheck runs to attract attacks, identified by event_id, over the last 30 days. It gives the canary_id, canary_vendor, canary_product and canary_cves; the attacker's src_ip, src_port, src_country and ASN; the cve and signature that matched, its category and severity; the payload (base64) with its TLSH hash, HTTP request details, timestamp and how often the source IP was seen in the last 3 days. vulncheck-canaries and the 3, 10 and 90 day indices hold the same events over other periods.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -66671,7 +67227,7 @@ Return vulnerability data stored in index \"vulncheck-canaries-3d\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-canaries-3d index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Canary Intel (3 day)
+**Index Description:** Each record is one exploitation attempt against a VulnCheck canary, a host VulnCheck runs to attract attacks, identified by event_id, over the last 3 days. It gives the canary_id, canary_vendor, canary_product and canary_cves; the attacker's src_ip, src_port, src_country and ASN; the cve and signature that matched, its category and severity; the payload (base64) with its TLSH hash, HTTP request details, timestamp and how often the source IP was seen in the last 3 days. vulncheck-canaries and the 10, 30 and 90 day indices hold the same events over other periods.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -66801,7 +67357,7 @@ Return vulnerability data stored in index \"vulncheck-canaries-90d\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-canaries-90d index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Canary Intel (90 day)
+**Index Description:** Each record is one exploitation attempt against a VulnCheck canary, a host VulnCheck runs to attract attacks, identified by event_id, over the last 90 days. It gives the canary_id, canary_vendor, canary_product and canary_cves; the attacker's src_ip, src_port, src_country and ASN; the cve and signature that matched, its category and severity; the payload (base64) with its TLSH hash, HTTP request details, timestamp and how often the source IP was seen in the last 3 days. vulncheck-canaries and the 3, 10 and 30 day indices hold the same events over other periods.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -66931,7 +67487,7 @@ Return vulnerability data stored in index \"vulncheck-canaries\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-canaries index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Canary Intel
+**Index Description:** Each record is one exploitation attempt against a VulnCheck canary, a host VulnCheck runs to attract attacks, identified by event_id. It gives the canary_id, canary_vendor, canary_product and canary_cves; the attacker's src_ip, src_port, src_country and ASN; the cve and signature that matched, its category and severity; the payload (base64) with its TLSH hash, HTTP request details, timestamp and how often the source IP was seen in the last 3 days. vulncheck-canaries-3d, -10d, -30d and -90d hold the same events limited to those rolling windows.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -67061,7 +67617,7 @@ Return vulnerability data stored in index \"vulncheck-config\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-config index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Configurations
+**Index Description:** Each record holds the CPE configurations VulnCheck has curated or generated for one CVE, in cve, from several sources such as MITRE CVE records and Microsoft CVRF data. config lists them as nodes of cpeMatch entries, each with vulnerable, a CPE criteria and version bounds, in the NVD style. cpe-vulnerable lists the individual vulnerable CPE names for a CVE instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -67199,7 +67755,7 @@ Return vulnerability data stored in index \"vulncheck-cvelist-v5\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-cvelist-v5 index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck CVEList V5
+**Index Description:** Each record is one CVE record in the CVE JSON 5 format, keyed by cve, with VulnCheck's curation and enhancements applied. mitre_ref holds the full record (cveMetadata and the CNA and ADP containers), alongside a title, summary, references, the url on cve.org, date_added and updated_at. mitre-cvelist-v5 holds the CVE Program's records as published.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -67337,7 +67893,7 @@ Return vulnerability data stored in index \"vulncheck\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck Security Advisories
+**Index Description:** Each record is one security advisory published by VulnCheck, with its title, severity, cvss score and cvss_v4_vector, type, the affecting products and version ranges (for example Capgo versions below 12.128.2), the CVEs, references, credit to the reporters, the url of the advisory on vulncheck.com and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -67475,7 +68031,7 @@ Return vulnerability data stored in index \"vulncheck-kev\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-kev index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck KEV
+**Index Description:** Each record is one vulnerability in VulnCheck's Known Exploited Vulnerabilities catalog, keyed by cve, with fields in the style of CISA's catalog (vendorProject, product, vulnerabilityName, shortDescription, required_action, knownRansomwareCampaignUse, cwes) plus VulnCheck's evidence: vulncheck_xdb links each exploit in VulnCheck's exploit database, vulncheck_reported_exploitation the reports of exploitation with their dates, and reported_exploited_by_vulncheck_canaries. It is maintained by VulnCheck separately from CISA's catalog, which is in cisa-kev.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -67613,7 +68169,7 @@ Return vulnerability data stored in index \"vulncheck-nvd2\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulncheck-nvd2 index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** VulnCheck NVD V2
+**Index Description:** Each record is one CVE in the NVD CVE API 2.0 format, identified by id, with descriptions, references, metrics, weaknesses, configurations, vulnStatus, published and lastModified, plus VulnCheck's vcConfigurations and vcVulnerableCPEs. nist-nvd2 holds the same base record; vulncheck-nvd2 adds relatedAttackPatterns (CAPEC), mitreAttackTechniques, EPSS and temporal CVSS scores in metrics, vulncheckKEVExploitAdd and categorization. Records whose sourceIdentifier is vulncheck-cvelist-v5 are built by VulnCheck from the CVE record.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -67751,7 +68307,7 @@ Return vulnerability data stored in index \"vulnerability-aliases\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulnerability-aliases index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Vulnerability Aliases
+**Index Description:** Each record pairs one CVE, in cve, with a common name it is known by in alias (for example PwnedPiper or Log4Shell) and a reference_url to the source of the name. VulnCheck compiles it. Use it to find the CVE behind a named vulnerability; cves_identity_mappings maps CVEs to IDs in other vulnerability databases instead.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -67889,7 +68445,7 @@ Return vulnerability data stored in index \"vulnrichment\"
 This endpoint allows you to retrieve a paginated list of all documents from the vulnrichment index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** CISA Vulnrichment
+**Index Description:** Each record is one CVE record from CISA's Vulnrichment repository, keyed by cve, holding in mitre_ref the CVE JSON 5 record with the ADP container in which CISA adds SSVC decision points and, for some CVEs, CWE, CVSS and CPE data. url links to the file in the cisagov/vulnrichment repository. It holds CISA's enrichment as published; vulncheck-cvelist-v5 holds CVE records with VulnCheck's changes.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -68027,7 +68583,7 @@ Return vulnerability data stored in index \"vyaire\"
 This endpoint allows you to retrieve a paginated list of all documents from the vyaire index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Vyaire Security Bulletins
+**Index Description:** Each record is one Vyaire Medical security bulletin, with a title that leads with its publication date and names the affected product or issue, the CVEs it addresses and a link to the bulletin. Includes bulletins on third-party issues such as NUCLEUS:13. Records carry no vendor advisory ID; many bulletins have no CVE.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -68165,7 +68721,7 @@ Return vulnerability data stored in index \"watchguard\"
 This endpoint allows you to retrieve a paginated list of all documents from the watchguard index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Watchguard Security Advisories
+**Index Description:** Each record is one WatchGuard PSIRT advisory, identified by advisory_id (a CVE ID such as CVE-2025-1547 or a WGSA ID such as WGSA-2023-00010), with its title, score, summary, affected (product and version ranges, for example Fireware OS 12.0 through 12.11.3), resolution (the fixed versions), url and cve. Some records have no advisory_id and only a generic title, with the WGSA ID in the url. Published by WatchGuard.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -68303,7 +68859,7 @@ Return vulnerability data stored in index \"whatsapp\"
 This endpoint allows you to retrieve a paginated list of all documents from the whatsapp index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** WhatsApp Security Advisories
+**Index Description:** Each record is one CVE from WhatsApp's security advisories page, with a summary naming the affected WhatsApp apps and the version that fixes it (for example WhatsApp for Android before v2.21.22.7), a url to that year's advisories page and cve. Published by WhatsApp; date_added is empty. Other Meta advisories are in meta-advisories.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -68441,7 +68997,7 @@ Return vulnerability data stored in index \"wibu\"
 This endpoint allows you to retrieve a paginated list of all documents from the wibu index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Wibu Systems Security Advisories
+**Index Description:** Each record is one Wibu-Systems security advisory, identified by id (for example WIBU-230704-01), with its title, a summary naming the affected CodeMeter components and versions (for example CodeMeter Runtime up to 7.60b), a url to the advisory PDF and cve. Published by Wibu-Systems.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -68579,7 +69135,7 @@ Return vulnerability data stored in index \"wireshark\"
 This endpoint allows you to retrieve a paginated list of all documents from the wireshark index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Wireshark Security Advisories
+**Index Description:** Each record is one Wireshark security advisory, identified by its wnpa-sec id (for example wnpa-sec-2023-14), as published by the Wireshark project. A record carries a title, a summary of the flaw and its impact, affected and fixed naming the Wireshark release ranges, the CVEs in cve, references to the issue tracker, and url to the advisory. Advisories cover flaws in its protocol dissectors and file parsers.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -68717,7 +69273,7 @@ Return vulnerability data stored in index \"with-secure\"
 This endpoint allows you to retrieve a paginated list of all documents from the with-secure index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** With Secure Security Advisories
+**Index Description:** Each record is one WithSecure (formerly F-Secure) security advisory, typically for one CVE, titled by the CVE ID and issue (for example CVE-2021-33572: Denial-of-Service (DoS) Vulnerability), with a summary naming the affected F-Secure or WithSecure product, url, cve, date_added and updated_at. Published by WithSecure.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -68855,7 +69411,7 @@ Return vulnerability data stored in index \"wolfi\"
 This endpoint allows you to retrieve a paginated list of all documents from the wolfi index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Wolfi Security Advisories
+**Index Description:** Each record is the Wolfi security database (secdb) for one package repository, in the same layout as the Alpine secdb: reponame, urlprefix, apkurl and archs describe the repository, and packages lists packages by name with their secfixes, each pairing a fixed package version with the CVEs it resolves. For lookups of one package version by purl, use wolfi-purls; Chainguard's own repository is in chainguard.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -68993,7 +69549,7 @@ Return vulnerability data stored in index \"wolfssl\"
 This endpoint allows you to retrieve a paginated list of all documents from the wolfssl index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** WolfSSL Vulnerabilities
+**Index Description:** Each record is one wolfSSL vulnerability for a CVE, with severity, a description naming the affected wolfSSL versions and the flaw, fixed_version (for example 4.2.0) and cve. Published by wolfSSL; records have no url or title, and date_added is empty.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -69131,7 +69687,7 @@ Return vulnerability data stored in index \"wordfence\"
 This endpoint allows you to retrieve a paginated list of all documents from the wordfence index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Wordfence Vulnerabilities
+**Index Description:** Each record is one WordPress plugin, theme or core vulnerability from the Wordfence Intelligence database, identified by a UUID in id. A record carries a title, a summary, software listing each affected component with type, name, slug, affected_versions and patched_versions, affected and fixed ranges, cvss_score, cvss_vector, cvss_rating, cwe, the CVE in cve, credit, references and url to the Wordfence vulnerability page.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -69269,7 +69825,7 @@ Return vulnerability data stored in index \"xen\"
 This endpoint allows you to retrieve a paginated list of all documents from the xen index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Xen Advisories
+**Index Description:** Each record is one Xen Security Advisory, identified by its XSA number in id (for example XSA-201), as published by the Xen Project. A record carries a title, a summary of the issue and its impact, the CVEs in cve (one advisory may cover several), the publication date and updatedAt, and url to the advisory on xenbits.xen.org. No separate affected or fixed version fields are present.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -69407,7 +69963,7 @@ Return vulnerability data stored in index \"xerox\"
 This endpoint allows you to retrieve a paginated list of all documents from the xerox index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Xerox Security Bulletins
+**Index Description:** Each record is one Xerox security bulletin, titled by bulletin name (for example Mini Bulletin XRX21D), with a url to the bulletin PDF and the CVEs it covers in cve; summary may be empty, so affected devices and fixed firmware are in the linked PDF. Published by Xerox.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -69545,7 +70101,7 @@ Return vulnerability data stored in index \"xiaomi\"
 This endpoint allows you to retrieve a paginated list of all documents from the xiaomi index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Xiaomi Security Bulletins
+**Index Description:** Each record is one Xiaomi security advisory, identified by internal_id (for example MiSVD-2025-558), with an English title and summary, the Chinese title_cn and summary_cn, url and cve. Advisories cover vulnerabilities in Xiaomi apps and devices, such as the Mi Connect Service app. Published by the Xiaomi Security Response Center (MiSRC).
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -69683,7 +70239,7 @@ Return vulnerability data stored in index \"xylem\"
 This endpoint allows you to retrieve a paginated list of all documents from the xylem index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Xylem Security Advisories
+**Index Description:** Each record is one Xylem security advisory document, with xsa (XSA-2021-004 or XPSA-2022-008 style, where set), the CVEs it addresses, references and a link to the document. Includes Xylem's assessments of third-party flaws such as Spring4Shell and Log4j. title holds text extracted from the document and is sometimes a fragment or not in English; many records are translations of one Sensus advisory with xsa and cve empty, so url is the only identifier set on every record.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -69821,7 +70377,7 @@ Return vulnerability data stored in index \"yamaha\"
 This endpoint allows you to retrieve a paginated list of all documents from the yamaha index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Yamaha Security Advisories
+**Index Description:** Each record is one Yamaha security advisory, written in Japanese in title_ja and summary_ja, on how a vulnerability affects Yamaha network products such as its RT-series routers, with affected and fixed fields (which may be empty), url, cve, date_added and updated_at. Entries can cover third-party flaws, such as the GNU Bash Shellshock CVEs. Published by Yamaha.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -69959,7 +70515,7 @@ Return vulnerability data stored in index \"yokogawa\"
 This endpoint allows you to retrieve a paginated list of all documents from the yokogawa index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Yokogawa Security Advisories
+**Index Description:** Each record is one Yokogawa security advisory report, identified by ysar_id (YSAR-21-0002 style), with the advisory title in name, the CVEs and CWEs it covers, date_last_revised and a link to the report PDF. Covers Yokogawa control systems such as CENTUM, STARDOM and Exaopc, and its assessments of third-party issues such as Meltdown and Spectre.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -70097,7 +70653,7 @@ Return vulnerability data stored in index \"yubico\"
 This endpoint allows you to retrieve a paginated list of all documents from the yubico index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Yubico Security Advisories
+**Index Description:** Each record is one Yubico security advisory, identified by id (for example YSA-2023-01), with a summary naming the affected component and versions (for example the YubiHSM 2 SDK PKCS11 module), url, cve, date_added and updated_at; title may be empty. Published by Yubico.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -70235,7 +70791,7 @@ Return vulnerability data stored in index \"zdi\"
 This endpoint allows you to retrieve a paginated list of all documents from the zdi index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Zero Day Initiative Advisories
+**Index Description:** Each record is one published Zero Day Initiative advisory for a vulnerability reported through Trend Micro's ZDI program, including Pwn2Own entries, identified by its ZDI ID (for example ZDI-25-354) in zdi.zdi_public and its case number in zdi.zdi_can. The zdi object carries the affected products, vendor responses, discoverers, CVSS version, score and vector, CVEs, filter IDs, and published and updated dates; records also give the title, url and cve.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -70373,7 +70929,7 @@ Return vulnerability data stored in index \"zebra-eol\"
 This endpoint allows you to retrieve a paginated list of all documents from the zebra-eol index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Zebra End of Life Notices
+**Index Description:** Each record is one discontinued Zebra Technologies product, such as a mobile computer, scanner or printer model, named in product.product_name. core gives end_of_sales, end_of_life and end_of_security_support dates (a 1970-01-01 value marks a date the source does not give), and vcInfo.references cites the Zebra product discontinuation notice, in English or Chinese, it came from. Records carry no CVEs.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -70511,7 +71067,7 @@ Return vulnerability data stored in index \"zebra\"
 This endpoint allows you to retrieve a paginated list of all documents from the zebra index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Zebra Security Alerts
+**Index Description:** Each record is one Zebra Technologies security alert, with its title (often the name of a vulnerability or attack, such as BlueBorne), summary, a url to Zebra's LifeGuard security page, cve, date_added and updated_at. Alerts can discuss industry-wide vulnerabilities as they affect Zebra devices, and some carry no CVE. Published by Zebra.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -70649,7 +71205,7 @@ Return vulnerability data stored in index \"zeroscience\"
 This endpoint allows you to retrieve a paginated list of all documents from the zeroscience index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ZeroScience Vulnerabilities
+**Index Description:** Each record is one ZeroScience Lab advisory, identified by AdvisoryId (for example ZSL-2016-5390), on a vulnerability the lab found in another vendor's product, with Title, Vendor, AffectedVersions, Risk, Description, References, cve, a Link to the advisory, and PoC, a link to the lab's proof-of-concept code when one was published. Published by ZeroScience Lab as a researcher, not as the product vendor.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -70787,7 +71343,7 @@ Return vulnerability data stored in index \"zimbra\"
 This endpoint allows you to retrieve a paginated list of all documents from the zimbra index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Zimbra Security Advisories
+**Index Description:** Each record is one entry from Zimbra's security vulnerability list, usually for a CVE, with the Zimbra Bugs IDs, Summary (the flaw and its CWE), CVSS score, Rating, Fix (the patch releases that fix it, for example 8.8.0 Beta2), Reporter and cve. Published by Zimbra; records have no url, and date_added does not reflect the disclosure date.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -70925,7 +71481,7 @@ Return vulnerability data stored in index \"zoom\"
 This endpoint allows you to retrieve a paginated list of all documents from the zoom index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Zoom Security Bulletins
+**Index Description:** Each record is one Zoom security bulletin, identified by zsb (for example ZSB-23008), with its title, cvss_score and cvss_vector, affected (the affected Zoom clients and the version that fixes them), url, cve, date_added and updated_at. Published by Zoom.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -71063,7 +71619,7 @@ Return vulnerability data stored in index \"zscaler\"
 This endpoint allows you to retrieve a paginated list of all documents from the zscaler index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Zscaler Security Advisories
+**Index Description:** Each record is one Zscaler security advisory announcing that Zscaler protects against newly disclosed vulnerabilities in other vendors' software, mostly Microsoft products such as Internet Explorer and Windows, with title, summary, url and cve. These describe Zscaler's coverage of third-party flaws, not vulnerabilities in Zscaler products. Published by Zscaler.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -71201,7 +71757,7 @@ Return vulnerability data stored in index \"zuso\"
 This endpoint allows you to retrieve a paginated list of all documents from the zuso index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** ZUSO Vulnerability Notifications
+**Index Description:** Each record is one advisory from ZUSO Generation, identified by zaid (ZA-YYYY-NN) where present, otherwise by the CVE in its url, for a vulnerability its researchers found in a third-party product. Records give the title (the product and weakness type, such as SQL Injection), a cvss score, the CVEs in cve, the advisory url on zuso.ai and date_added.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side
@@ -71339,7 +71895,7 @@ Return vulnerability data stored in index \"zyxel\"
 This endpoint allows you to retrieve a paginated list of all documents from the zyxel index. \
 By default, a maximum of 100 documents are shown per page.
 
-**Index Description:** Zyxel Security Advisories
+**Index Description:** Each record is one Zyxel security advisory, titled by the flaw and product (for example Zyxel security advisory for GS1900 switch vulnerabilities), with summary, url and the CVEs it covers in cve. A few records are general notices with no CVE. Published by Zyxel.
 
 ### Paging Over Large Data (cursor)
 In order to allow users to iterate over large index datasets, this endpoint provides a server-side

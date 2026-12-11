@@ -22,12 +22,16 @@ from typing_extensions import Annotated
 from vulncheck_sdk.models.models_entitlements import ModelsEntitlements
 from vulncheck_sdk.models.render_response_array_params_index_backup_list import RenderResponseArrayParamsIndexBackupList
 from vulncheck_sdk.models.render_response_array_params_index_list import RenderResponseArrayParamsIndexList
+from vulncheck_sdk.models.render_response_v3controllers_target_intel_rescan_response import RenderResponseV3controllersTargetIntelRescanResponse
+from vulncheck_sdk.models.render_response_v3controllers_target_intel_rescan_status_response import RenderResponseV3controllersTargetIntelRescanStatusResponse
 from vulncheck_sdk.models.render_response_with_metadata_array_index_cve_search_hit_index_cve_search_meta import RenderResponseWithMetadataArrayIndexCveSearchHitIndexCveSearchMeta
 from vulncheck_sdk.models.render_response_with_metadata_array_string_v3controllers_response_metadata import RenderResponseWithMetadataArrayStringV3controllersResponseMetadata
+from vulncheck_sdk.models.render_response_with_metadata_array_v3controllers_target_intel_rescan_status_response_paginate_pagination import RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination
 from vulncheck_sdk.models.render_response_with_metadata_search_responses_paginate_pagination import RenderResponseWithMetadataSearchResponsesPaginatePagination
 from vulncheck_sdk.models.render_response_with_metadata_v3controllers_backup_response_data_v3controllers_backup_response_metadata import RenderResponseWithMetadataV3controllersBackupResponseDataV3controllersBackupResponseMetadata
 from vulncheck_sdk.models.render_response_with_metadata_v3controllers_purl_response_data_v3controllers_purl_response_metadata import RenderResponseWithMetadataV3controllersPurlResponseDataV3controllersPurlResponseMetadata
 from vulncheck_sdk.models.render_response_with_metadata_v3controllers_purls_response_data_v3controllers_purls_response_metadata import RenderResponseWithMetadataV3controllersPurlsResponseDataV3controllersPurlsResponseMetadata
+from vulncheck_sdk.models.target_intel_rescan_post_request import TargetIntelRescanPostRequest
 
 from vulncheck_sdk.api_client import ApiClient, RequestSerialized
 from vulncheck_sdk.api_response import ApiResponse
@@ -50,6 +54,7 @@ class EndpointsApi:
     @validate_call
     def backup_get(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each index's name, title and href; full adds description, the index's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -65,8 +70,10 @@ class EndpointsApi:
     ) -> RenderResponseArrayParamsIndexBackupList:
         """Return a list of indexes with backup and endpoint links
 
-        Return a list of indexes with backup and endpoint links that the user has access to
+        Return a list of indexes with backup and endpoint links that the user has access to. Each index has a name, a short title and an href. With view=full, description is the index's prose description: what one record is, where the data comes from and what is in it. With view=basic, description repeats the title for existing callers; it is deprecated there, so read title instead. Any other query parameter, or any other view, is rejected with 400.
 
+        :param view: basic (default) lists each index's name, title and href; full adds description, the index's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -90,6 +97,7 @@ class EndpointsApi:
         """ # noqa: E501
 
         _param = self._backup_get_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -98,6 +106,7 @@ class EndpointsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RenderResponseArrayParamsIndexBackupList",
+            '400': "str",
             '404': "str",
             '500': "str",
         }
@@ -115,6 +124,7 @@ class EndpointsApi:
     @validate_call
     def backup_get_with_http_info(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each index's name, title and href; full adds description, the index's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -130,8 +140,10 @@ class EndpointsApi:
     ) -> ApiResponse[RenderResponseArrayParamsIndexBackupList]:
         """Return a list of indexes with backup and endpoint links
 
-        Return a list of indexes with backup and endpoint links that the user has access to
+        Return a list of indexes with backup and endpoint links that the user has access to. Each index has a name, a short title and an href. With view=full, description is the index's prose description: what one record is, where the data comes from and what is in it. With view=basic, description repeats the title for existing callers; it is deprecated there, so read title instead. Any other query parameter, or any other view, is rejected with 400.
 
+        :param view: basic (default) lists each index's name, title and href; full adds description, the index's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -155,6 +167,7 @@ class EndpointsApi:
         """ # noqa: E501
 
         _param = self._backup_get_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -163,6 +176,7 @@ class EndpointsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RenderResponseArrayParamsIndexBackupList",
+            '400': "str",
             '404': "str",
             '500': "str",
         }
@@ -180,6 +194,7 @@ class EndpointsApi:
     @validate_call
     def backup_get_without_preload_content(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each index's name, title and href; full adds description, the index's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -195,8 +210,10 @@ class EndpointsApi:
     ) -> RESTResponseType:
         """Return a list of indexes with backup and endpoint links
 
-        Return a list of indexes with backup and endpoint links that the user has access to
+        Return a list of indexes with backup and endpoint links that the user has access to. Each index has a name, a short title and an href. With view=full, description is the index's prose description: what one record is, where the data comes from and what is in it. With view=basic, description repeats the title for existing callers; it is deprecated there, so read title instead. Any other query parameter, or any other view, is rejected with 400.
 
+        :param view: basic (default) lists each index's name, title and href; full adds description, the index's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -220,6 +237,7 @@ class EndpointsApi:
         """ # noqa: E501
 
         _param = self._backup_get_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -228,6 +246,7 @@ class EndpointsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RenderResponseArrayParamsIndexBackupList",
+            '400': "str",
             '404': "str",
             '500': "str",
         }
@@ -240,6 +259,7 @@ class EndpointsApi:
 
     def _backup_get_serialize(
         self,
+        view,
         _request_auth,
         _content_type,
         _headers,
@@ -265,6 +285,10 @@ class EndpointsApi:
 
         # process the path parameters
         # process the query parameters
+        if view is not None:
+            
+            _query_params.append(('view', view))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -1119,6 +1143,7 @@ class EndpointsApi:
     @validate_call
     def index_get(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each index's name, title and href; full adds description, the index's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1134,8 +1159,10 @@ class EndpointsApi:
     ) -> RenderResponseArrayParamsIndexList:
         """Return a list of available indexes with endpoint links
 
-        Return a list of available indexes with endpoint links that the user has access to
+        Return a list of available indexes with endpoint links that the user has access to. Each index has a name, a short title and an href. With view=full, description is the index's prose description: what one record is, where the data comes from and what is in it. With view=basic, description repeats the title for existing callers; it is deprecated there, so read title instead. Any other query parameter, or any other view, is rejected with 400.
 
+        :param view: basic (default) lists each index's name, title and href; full adds description, the index's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1159,6 +1186,7 @@ class EndpointsApi:
         """ # noqa: E501
 
         _param = self._index_get_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1167,6 +1195,7 @@ class EndpointsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RenderResponseArrayParamsIndexList",
+            '400': "str",
             '404': "str",
             '500': "str",
         }
@@ -1184,6 +1213,7 @@ class EndpointsApi:
     @validate_call
     def index_get_with_http_info(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each index's name, title and href; full adds description, the index's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1199,8 +1229,10 @@ class EndpointsApi:
     ) -> ApiResponse[RenderResponseArrayParamsIndexList]:
         """Return a list of available indexes with endpoint links
 
-        Return a list of available indexes with endpoint links that the user has access to
+        Return a list of available indexes with endpoint links that the user has access to. Each index has a name, a short title and an href. With view=full, description is the index's prose description: what one record is, where the data comes from and what is in it. With view=basic, description repeats the title for existing callers; it is deprecated there, so read title instead. Any other query parameter, or any other view, is rejected with 400.
 
+        :param view: basic (default) lists each index's name, title and href; full adds description, the index's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1224,6 +1256,7 @@ class EndpointsApi:
         """ # noqa: E501
 
         _param = self._index_get_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1232,6 +1265,7 @@ class EndpointsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RenderResponseArrayParamsIndexList",
+            '400': "str",
             '404': "str",
             '500': "str",
         }
@@ -1249,6 +1283,7 @@ class EndpointsApi:
     @validate_call
     def index_get_without_preload_content(
         self,
+        view: Annotated[Optional[StrictStr], Field(description="basic (default) lists each index's name, title and href; full adds description, the index's prose description")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1264,8 +1299,10 @@ class EndpointsApi:
     ) -> RESTResponseType:
         """Return a list of available indexes with endpoint links
 
-        Return a list of available indexes with endpoint links that the user has access to
+        Return a list of available indexes with endpoint links that the user has access to. Each index has a name, a short title and an href. With view=full, description is the index's prose description: what one record is, where the data comes from and what is in it. With view=basic, description repeats the title for existing callers; it is deprecated there, so read title instead. Any other query parameter, or any other view, is rejected with 400.
 
+        :param view: basic (default) lists each index's name, title and href; full adds description, the index's prose description
+        :type view: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1289,6 +1326,7 @@ class EndpointsApi:
         """ # noqa: E501
 
         _param = self._index_get_serialize(
+            view=view,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1297,6 +1335,7 @@ class EndpointsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "RenderResponseArrayParamsIndexList",
+            '400': "str",
             '404': "str",
             '500': "str",
         }
@@ -1309,6 +1348,7 @@ class EndpointsApi:
 
     def _index_get_serialize(
         self,
+        view,
         _request_auth,
         _content_type,
         _headers,
@@ -1334,6 +1374,10 @@ class EndpointsApi:
 
         # process the path parameters
         # process the query parameters
+        if view is not None:
+            
+            _query_params.append(('view', view))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -3664,6 +3708,869 @@ class EndpointsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v3/tags/vulncheck-c2',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def target_intel_rescan_get(
+        self,
+        page: Annotated[Optional[StrictInt], Field(description="page number, from 1")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="requests per page, 1 to 500")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination:
+        """List your organization's Target Intelligence rescan requests
+
+        Lists the rescan requests made by your organization, newest first, each with the status that GET /target-intel/rescan/{id} reports for it. Requires the Target Intel subscription; trials are not eligible.
+
+        :param page: page number, from 1
+        :type page: int
+        :param limit: requests per page, 1 to 500
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_get_serialize(
+            page=page,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def target_intel_rescan_get_with_http_info(
+        self,
+        page: Annotated[Optional[StrictInt], Field(description="page number, from 1")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="requests per page, 1 to 500")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> ApiResponse[RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination]:
+        """List your organization's Target Intelligence rescan requests
+
+        Lists the rescan requests made by your organization, newest first, each with the status that GET /target-intel/rescan/{id} reports for it. Requires the Target Intel subscription; trials are not eligible.
+
+        :param page: page number, from 1
+        :type page: int
+        :param limit: requests per page, 1 to 500
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_get_serialize(
+            page=page,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def target_intel_rescan_get_without_preload_content(
+        self,
+        page: Annotated[Optional[StrictInt], Field(description="page number, from 1")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="requests per page, 1 to 500")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RESTResponseType:
+        """List your organization's Target Intelligence rescan requests
+
+        Lists the rescan requests made by your organization, newest first, each with the status that GET /target-intel/rescan/{id} reports for it. Requires the Target Intel subscription; trials are not eligible.
+
+        :param page: page number, from 1
+        :type page: int
+        :param limit: requests per page, 1 to 500
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_get_serialize(
+            page=page,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseWithMetadataArrayV3controllersTargetIntelRescanStatusResponsePaginatePagination",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _target_intel_rescan_get_serialize(
+        self,
+        page,
+        limit,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _hosts = [
+            'https://api.vulncheck.com'
+        ]
+        _host = _hosts[_host_index]
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if page is not None:
+            
+            _query_params.append(('page', page))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/target-intel/rescan',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def target_intel_rescan_id_get(
+        self,
+        id: Annotated[StrictStr, Field(description="Rescan request id")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RenderResponseV3controllersTargetIntelRescanStatusResponse:
+        """Report the status of a Target Intelligence rescan request
+
+        Reports how far a rescan request made by your organization has got, worked out from the target-intel index: a target is completed once the index holds records carrying the request's id within it; it stays queued until then, becomes no_response once the wait window has passed with nothing in it answering, and stale once your organization has requested the same target again. The records themselves (the open ip:ports found) are paged from GET /index/target-intel?scan_id=<id>. Results reach the index with the daily export, so a completed scan can take more than a day to show. Requires the Target Intel subscription; trials are not eligible.
+
+        :param id: Rescan request id (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_id_get_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseV3controllersTargetIntelRescanStatusResponse",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def target_intel_rescan_id_get_with_http_info(
+        self,
+        id: Annotated[StrictStr, Field(description="Rescan request id")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> ApiResponse[RenderResponseV3controllersTargetIntelRescanStatusResponse]:
+        """Report the status of a Target Intelligence rescan request
+
+        Reports how far a rescan request made by your organization has got, worked out from the target-intel index: a target is completed once the index holds records carrying the request's id within it; it stays queued until then, becomes no_response once the wait window has passed with nothing in it answering, and stale once your organization has requested the same target again. The records themselves (the open ip:ports found) are paged from GET /index/target-intel?scan_id=<id>. Results reach the index with the daily export, so a completed scan can take more than a day to show. Requires the Target Intel subscription; trials are not eligible.
+
+        :param id: Rescan request id (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_id_get_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseV3controllersTargetIntelRescanStatusResponse",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def target_intel_rescan_id_get_without_preload_content(
+        self,
+        id: Annotated[StrictStr, Field(description="Rescan request id")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RESTResponseType:
+        """Report the status of a Target Intelligence rescan request
+
+        Reports how far a rescan request made by your organization has got, worked out from the target-intel index: a target is completed once the index holds records carrying the request's id within it; it stays queued until then, becomes no_response once the wait window has passed with nothing in it answering, and stale once your organization has requested the same target again. The records themselves (the open ip:ports found) are paged from GET /index/target-intel?scan_id=<id>. Results reach the index with the daily export, so a completed scan can take more than a day to show. Requires the Target Intel subscription; trials are not eligible.
+
+        :param id: Rescan request id (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_id_get_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseV3controllersTargetIntelRescanStatusResponse",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _target_intel_rescan_id_get_serialize(
+        self,
+        id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _hosts = [
+            'https://api.vulncheck.com'
+        ]
+        _host = _hosts[_host_index]
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/target-intel/rescan/{id}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def target_intel_rescan_post(
+        self,
+        target_intel_rescan_post_request: Annotated[TargetIntelRescanPostRequest, Field(description="Targets to rescan")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RenderResponseV3controllersTargetIntelRescanResponse:
+        """Request a rescan of Target Intelligence targets
+
+        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
+
+        :param target_intel_rescan_post_request: Targets to rescan (required)
+        :type target_intel_rescan_post_request: TargetIntelRescanPostRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_post_serialize(
+            target_intel_rescan_post_request=target_intel_rescan_post_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '202': "RenderResponseV3controllersTargetIntelRescanResponse",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '429': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def target_intel_rescan_post_with_http_info(
+        self,
+        target_intel_rescan_post_request: Annotated[TargetIntelRescanPostRequest, Field(description="Targets to rescan")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> ApiResponse[RenderResponseV3controllersTargetIntelRescanResponse]:
+        """Request a rescan of Target Intelligence targets
+
+        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
+
+        :param target_intel_rescan_post_request: Targets to rescan (required)
+        :type target_intel_rescan_post_request: TargetIntelRescanPostRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_post_serialize(
+            target_intel_rescan_post_request=target_intel_rescan_post_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '202': "RenderResponseV3controllersTargetIntelRescanResponse",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '429': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def target_intel_rescan_post_without_preload_content(
+        self,
+        target_intel_rescan_post_request: Annotated[TargetIntelRescanPostRequest, Field(description="Targets to rescan")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RESTResponseType:
+        """Request a rescan of Target Intelligence targets
+
+        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
+
+        :param target_intel_rescan_post_request: Targets to rescan (required)
+        :type target_intel_rescan_post_request: TargetIntelRescanPostRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._target_intel_rescan_post_serialize(
+            target_intel_rescan_post_request=target_intel_rescan_post_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '202': "RenderResponseV3controllersTargetIntelRescanResponse",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '429': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _target_intel_rescan_post_serialize(
+        self,
+        target_intel_rescan_post_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _hosts = [
+            'https://api.vulncheck.com'
+        ]
+        _host = _hosts[_host_index]
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if target_intel_rescan_post_request is not None:
+            _body_params = target_intel_rescan_post_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v3/target-intel/rescan',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

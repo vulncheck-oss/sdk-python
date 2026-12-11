@@ -6,9 +6,10 @@ search.V4FeedItem
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**description** | **str** |  | [optional] 
+**description** | **str** | With view&#x3D;full, the feed&#39;s prose description: where the data comes from and what is in it. Left out with view&#x3D;basic, and for a feed without one | [optional] 
 **href** | **str** |  | [optional] 
-**name** | **str** |  | [optional] 
+**name** | **str** | Feed name, as used in ?name&#x3D; on /v4/advisory | [optional] 
+**title** | **str** | Short human-readable title of the feed; left out for a feed without one | [optional] 
 
 ## Example
 

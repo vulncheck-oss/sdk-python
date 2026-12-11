@@ -80,6 +80,7 @@ class TestRenderResponseWithMetadataArrayAdvisoryQualcommPaginatePagination(unit
                         cve = [
                             ''
                             ], 
+                        cvss_vector = '', 
                         date_added = '', 
                         description = '', 
                         score = '', 

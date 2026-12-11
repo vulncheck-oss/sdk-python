@@ -28,10 +28,11 @@ class ParamsIndexBackupList(BaseModel):
     """
     params.IndexBackupList
     """ # noqa: E501
-    description: Optional[StrictStr] = None
+    description: Optional[StrictStr] = Field(default=None, description="With view=full, the index's full prose description: what one record is, where the data comes from and what is in it. With view=basic, the index's title, the same as title: deprecated, use title; it will be left out of view=basic.")
     href: Optional[StrictStr] = Field(default=None, description="Href API endpoint URI to detailed backup information")
-    name: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["description", "href", "name"]
+    name: Optional[StrictStr] = Field(default=None, description="Index name, as used in /v3/backup/{index}")
+    title: Optional[StrictStr] = Field(default=None, description="Short human-readable title of the index")
+    __properties: ClassVar[List[str]] = ["description", "href", "name", "title"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,7 +87,8 @@ class ParamsIndexBackupList(BaseModel):
         _obj = cls.model_validate({
             "description": obj.get("description"),
             "href": obj.get("href"),
-            "name": obj.get("name")
+            "name": obj.get("name"),
+            "title": obj.get("title")
         })
         return _obj
 

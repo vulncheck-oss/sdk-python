@@ -38,7 +38,8 @@ class TestParamsIndexBackupList(unittest.TestCase):
             return ParamsIndexBackupList(
                 description = '',
                 href = '',
-                name = ''
+                name = '',
+                title = ''
             )
         else:
             return ParamsIndexBackupList(

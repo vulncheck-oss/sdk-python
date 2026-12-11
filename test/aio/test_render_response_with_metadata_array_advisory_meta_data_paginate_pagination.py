@@ -79,10 +79,12 @@ class TestRenderResponseWithMetadataArrayAdvisoryMetaDataPaginatePagination(unit
                                 href = '', 
                                 id = '', 
                                 title = '', ), 
-                            cve = vulncheck_sdk.aio.models.advisory/oval_cve.advisory.OvalCVE(
-                                href = '', 
-                                id = '', 
-                                title = '', ), 
+                            cve = [
+                                vulncheck_sdk.aio.models.advisory/oval_cve.advisory.OvalCVE(
+                                    href = '', 
+                                    id = '', 
+                                    title = '', )
+                                ], 
                             issued = vulncheck_sdk.aio.models.issued.issued(), 
                             severity = '', 
                             updated = vulncheck_sdk.aio.models.updated.updated(), ), 

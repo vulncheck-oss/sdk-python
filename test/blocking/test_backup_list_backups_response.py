@@ -40,8 +40,10 @@ class TestBackupListBackupsResponse(unittest.TestCase):
                     vulncheck_sdk.models.backup/feed_item.backup.FeedItem(
                         available = True, 
                         backup_written_at = '', 
+                        description = '', 
                         href = '', 
-                        name = '', )
+                        name = '', 
+                        title = '', )
                     ]
             )
         else:

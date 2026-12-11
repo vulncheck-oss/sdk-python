@@ -41,7 +41,8 @@ class TestRenderResponseArrayParamsIndexBackupList(unittest.TestCase):
                     vulncheck_sdk.models.params/index_backup_list.params.IndexBackupList(
                         description = '', 
                         href = '', 
-                        name = '', )
+                        name = '', 
+                        title = '', )
                     ]
             )
         else:

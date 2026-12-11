@@ -38,8 +38,10 @@ class TestBackupFeedItem(unittest.TestCase):
             return BackupFeedItem(
                 available = True,
                 backup_written_at = '',
+                description = '',
                 href = '',
-                name = ''
+                name = '',
+                title = ''
             )
         else:
             return BackupFeedItem(

@@ -118,6 +118,27 @@ class TestEndpointsApi(unittest.TestCase):
         """
         pass
 
+    def test_target_intel_rescan_get(self) -> None:
+        """Test case for target_intel_rescan_get
+
+        List your organization's Target Intelligence rescan requests
+        """
+        pass
+
+    def test_target_intel_rescan_id_get(self) -> None:
+        """Test case for target_intel_rescan_id_get
+
+        Report the status of a Target Intelligence rescan request
+        """
+        pass
+
+    def test_target_intel_rescan_post(self) -> None:
+        """Test case for target_intel_rescan_post
+
+        Request a rescan of Target Intelligence targets
+        """
+        pass
+
 
 if __name__ == '__main__':
     unittest.main()
