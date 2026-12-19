@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **references** | [**List[AdvisoryOSVReference]**](AdvisoryOSVReference.md) |  | [optional] 
 **related** | **List[str]** |  | [optional] 
 **summary** | **str** |  | [optional] 
+**upstream** | **List[str]** |  | [optional] 
 **withdrawn** | **str** |  | [optional] 
 
 ## Example

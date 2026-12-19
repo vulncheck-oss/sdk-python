@@ -64,6 +64,7 @@ class ApiNVD20CVEExtended(BaseModel):
     references: Optional[List[ApiNVD20ReferenceExtended]] = None
     related_attack_patterns: Optional[List[ApiRelatedAttackPattern]] = Field(default=None, alias="relatedAttackPatterns")
     source_identifier: Optional[StrictStr] = Field(default=None, alias="sourceIdentifier")
+    updated_at: Optional[StrictStr] = None
     vc_configurations: Optional[List[AdvisoryNVD20Configuration]] = Field(default=None, alias="vcConfigurations")
     vc_configurations_with_platforms: Optional[List[AdvisoryNVD20Configuration]] = Field(default=None, description="VCConfigurationsWithPlatforms is VCConfigurations with NVD-style platform (\"running on\") nodes: a configuration whose product needs a platform is AND{the vulnerable node, a node of vulnerable:false platform CPEs}. Only set when at least one configuration has a platform.", alias="vcConfigurationsWithPlatforms")
     vc_vulnerable_cpes: Optional[List[StrictStr]] = Field(default=None, alias="vcVulnerableCPEs")
@@ -72,7 +73,7 @@ class ApiNVD20CVEExtended(BaseModel):
     vulncheck_kev_exploit_add: Optional[StrictStr] = Field(default=None, alias="vulncheckKEVExploitAdd")
     vulnerable_cpes: Optional[List[StrictStr]] = Field(default=None, alias="vulnerableCPEs")
     weaknesses: Optional[List[ApiNVD20WeaknessExtended]] = None
-    __properties: ClassVar[List[str]] = ["ALIAS", "STATUS", "_timestamp", "affected", "categorization", "cisaActionDue", "cisaExploitAdd", "cisaRequiredAction", "cisaVulnerabilityName", "configurations", "cveTags", "date_added", "descriptions", "documentGenerationDate", "evaluatorComment", "evaluatorImpact", "evaluatorSolution", "id", "lastModified", "metrics", "mitreAttackTechniques", "published", "references", "relatedAttackPatterns", "sourceIdentifier", "vcConfigurations", "vcConfigurationsWithPlatforms", "vcVulnerableCPEs", "vendorComments", "vulnStatus", "vulncheckKEVExploitAdd", "vulnerableCPEs", "weaknesses"]
+    __properties: ClassVar[List[str]] = ["ALIAS", "STATUS", "_timestamp", "affected", "categorization", "cisaActionDue", "cisaExploitAdd", "cisaRequiredAction", "cisaVulnerabilityName", "configurations", "cveTags", "date_added", "descriptions", "documentGenerationDate", "evaluatorComment", "evaluatorImpact", "evaluatorSolution", "id", "lastModified", "metrics", "mitreAttackTechniques", "published", "references", "relatedAttackPatterns", "sourceIdentifier", "updated_at", "vcConfigurations", "vcConfigurationsWithPlatforms", "vcVulnerableCPEs", "vendorComments", "vulnStatus", "vulncheckKEVExploitAdd", "vulnerableCPEs", "weaknesses"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -222,6 +223,7 @@ class ApiNVD20CVEExtended(BaseModel):
             "references": [ApiNVD20ReferenceExtended.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None,
             "relatedAttackPatterns": [ApiRelatedAttackPattern.from_dict(_item) for _item in obj["relatedAttackPatterns"]] if obj.get("relatedAttackPatterns") is not None else None,
             "sourceIdentifier": obj.get("sourceIdentifier"),
+            "updated_at": obj.get("updated_at"),
             "vcConfigurations": [AdvisoryNVD20Configuration.from_dict(_item) for _item in obj["vcConfigurations"]] if obj.get("vcConfigurations") is not None else None,
             "vcConfigurationsWithPlatforms": [AdvisoryNVD20Configuration.from_dict(_item) for _item in obj["vcConfigurationsWithPlatforms"]] if obj.get("vcConfigurationsWithPlatforms") is not None else None,
             "vcVulnerableCPEs": obj.get("vcVulnerableCPEs"),

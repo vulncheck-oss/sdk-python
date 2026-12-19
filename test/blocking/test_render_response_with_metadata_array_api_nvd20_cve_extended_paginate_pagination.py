@@ -340,6 +340,7 @@ class TestRenderResponseWithMetadataArrayApiNVD20CVEExtendedPaginatePagination(u
                                 lang = '', )
                             ], 
                         source_identifier = '', 
+                        updated_at = '', 
                         vc_configurations = [
                             vulncheck_sdk.models.advisory/nvd20_configuration.advisory.NVD20Configuration(
                                 negate = True, 
