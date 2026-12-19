@@ -1749,13 +1749,6 @@ class TestIndicesApi(unittest.IsolatedAsyncioTestCase):
         """
         pass
 
-    async def test_index_initial_access_git_get(self) -> None:
-        """Test case for index_initial_access_git_get
-
-        Return vulnerability data stored in index \"initial-access-git\"
-        """
-        pass
-
     async def test_index_intel_get(self) -> None:
         """Test case for index_intel_get
 

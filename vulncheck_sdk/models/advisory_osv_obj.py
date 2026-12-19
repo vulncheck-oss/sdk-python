@@ -39,8 +39,9 @@ class AdvisoryOSVObj(BaseModel):
     references: Optional[List[AdvisoryOSVReference]] = None
     related: Optional[List[StrictStr]] = None
     summary: Optional[StrictStr] = None
+    upstream: Optional[List[StrictStr]] = None
     withdrawn: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["affected", "aliases", "details", "id", "modified", "published", "references", "related", "summary", "withdrawn"]
+    __properties: ClassVar[List[str]] = ["affected", "aliases", "details", "id", "modified", "published", "references", "related", "summary", "upstream", "withdrawn"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -114,6 +115,7 @@ class AdvisoryOSVObj(BaseModel):
             "references": [AdvisoryOSVReference.from_dict(_item) for _item in obj["references"]] if obj.get("references") is not None else None,
             "related": obj.get("related"),
             "summary": obj.get("summary"),
+            "upstream": obj.get("upstream"),
             "withdrawn": obj.get("withdrawn")
         })
         return _obj

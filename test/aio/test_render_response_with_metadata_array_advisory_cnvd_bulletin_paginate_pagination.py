@@ -89,6 +89,7 @@ class TestRenderResponseWithMetadataArrayAdvisoryCNVDBulletinPaginatePagination(
                             ''
                             ], 
                         title = '', 
+                        updated_at = '', 
                         url = '', )
                     ]
             )
