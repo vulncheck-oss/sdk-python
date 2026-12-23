@@ -15,15 +15,20 @@
 """  # noqa: E501
 
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"
 
 # Define package exports
 __all__ = [
     "AdvisoryApi",
     "BackupApi",
+    "EcosystemsApi",
     "EndpointsApi",
+    "FilesApi",
     "IndicesApi",
     "NvdApi",
+    "PackagesApi",
+    "ServiceApi",
+    "VulnerabilitiesApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -821,6 +826,8 @@ __all__ = [
     "AdvisoryZuluVersion",
     "AdvisoryZuso",
     "AdvisoryZyxel",
+    "AffectedRange",
+    "ApiAssociatedMalwareV3Entry",
     "ApiAttackerInfrastructure",
     "ApiC2Frequency",
     "ApiCPE",
@@ -906,12 +913,45 @@ __all__ = [
     "ApiUpdate",
     "ApiVulnCheckCanary",
     "ApiVulnerabilityAlias",
+    "Artifact",
+    "Backup",
     "BackupBackupResponse",
     "BackupFeedItem",
     "BackupListBackupsResponse",
+    "BackupPart",
+    "BackupResponse",
+    "BatchMeta",
+    "BrowseMeta",
+    "BrowsePageResponse",
+    "Coverage",
+    "DatasetHealth",
+    "DatasetStatus",
+    "Ecosystem",
+    "EcosystemDetail",
+    "EcosystemId",
+    "EcosystemKind",
+    "Envelope",
+    "ErrorResponse",
+    "Evidence",
+    "Features",
+    "FileBatchMeta",
+    "FileBatchRequest",
+    "FileBatchResponse",
+    "FileDataset",
+    "FileLookupMeta",
+    "FileLookupResponse",
+    "FileMatch",
+    "FileRecord",
+    "FileVulnerability",
+    "GetEcosystem200Response",
+    "GetStatus200Response",
+    "HashAlgorithm",
     "IndexCveSearchHit",
     "IndexCveSearchMeta",
     "IndexIndexCountEntry",
+    "ListEcosystems200Response",
+    "LookupMeta",
+    "Meta",
     "ModelsEntitlements",
     "NvdcpematchNvdCpeName",
     "NvdcpematchNvdMatchString",
@@ -925,18 +965,28 @@ __all__ = [
     "NvdcvesNvdCveExtended",
     "NvdsourceNvdAcceptanceLevel",
     "NvdsourceNvdSource",
+    "PackageBatchRequest",
+    "PackageBatchResponse",
+    "PackageLookupResponse",
+    "PackageVersion",
+    "PageMeta",
     "PaginateMatch",
     "PaginatePagination",
     "PaginateParam",
     "ParamsIndexBackup",
     "ParamsIndexBackupList",
     "ParamsIndexList",
+    "ParentFix",
+    "ProductHealth",
     "PurlBatchVulnFinding",
     "PurlPackageURLJSON",
     "PurlQualifierJSON",
     "PurlUnprocessedPurl",
     "PurlsPurlResponse",
     "PurlsVulnerability",
+    "Query",
+    "Release",
+    "Remediation",
     "RenderNvdErrorBody",
     "RenderResponseArrayParamsIndexBackupList",
     "RenderResponseArrayParamsIndexList",
@@ -1429,6 +1479,8 @@ __all__ = [
     "RenderResponseWithMetadataV3controllersBackupResponseDataV3controllersBackupResponseMetadata",
     "RenderResponseWithMetadataV3controllersPurlResponseDataV3controllersPurlResponseMetadata",
     "RenderResponseWithMetadataV3controllersPurlsResponseDataV3controllersPurlsResponseMetadata",
+    "Reputation",
+    "ReputationFlag",
     "RestNvdChange",
     "RestNvdChangeDetail",
     "RestNvdChangeEnvelopeEntry",
@@ -1437,13 +1489,24 @@ __all__ = [
     "RestNvdCveHistoryResponse",
     "RestNvdCvesResponse",
     "RestNvdSourceResponse",
+    "ReverseCoverage",
+    "ReverseEntry",
+    "ReverseLookupResponse",
+    "ReverseMeta",
+    "ReverseQuery",
     "SearchErrorResponse",
     "SearchResponseDataOut",
     "SearchV4AdvisoryMeta",
     "SearchV4AdvisoryReturnValue",
     "SearchV4FeedItem",
     "SearchV4ListFeedReturnValue",
+    "Status",
+    "StatusFilter",
+    "StoredPackage",
+    "StoredPackageVulnerabilitiesInner",
     "TargetIntelRescanPostRequest",
+    "TierFilter",
+    "Upgrade",
     "V3controllersBackupResponseMetadata",
     "V3controllersPurlResponseData",
     "V3controllersPurlResponseMetadata",
@@ -1455,14 +1518,21 @@ __all__ = [
     "V3controllersTargetIntelRescanStatusResponse",
     "V3controllersTargetIntelRescanTarget",
     "V3controllersTargetIntelRescanTargetStatus",
+    "Vulnerability",
+    "VulnerabilityStatus",
 ]
 
 # import apis into sdk package
 from vulncheck_sdk.api.advisory_api import AdvisoryApi as AdvisoryApi
 from vulncheck_sdk.api.backup_api import BackupApi as BackupApi
+from vulncheck_sdk.api.ecosystems_api import EcosystemsApi as EcosystemsApi
 from vulncheck_sdk.api.endpoints_api import EndpointsApi as EndpointsApi
+from vulncheck_sdk.api.files_api import FilesApi as FilesApi
 from vulncheck_sdk.api.indices_api import IndicesApi as IndicesApi
 from vulncheck_sdk.api.nvd_api import NvdApi as NvdApi
+from vulncheck_sdk.api.packages_api import PackagesApi as PackagesApi
+from vulncheck_sdk.api.service_api import ServiceApi as ServiceApi
+from vulncheck_sdk.api.vulnerabilities_api import VulnerabilitiesApi as VulnerabilitiesApi
 
 # import ApiClient
 from vulncheck_sdk.api_response import ApiResponse as ApiResponse
@@ -2264,6 +2334,8 @@ from vulncheck_sdk.models.advisory_zscaler import AdvisoryZscaler as AdvisoryZsc
 from vulncheck_sdk.models.advisory_zulu_version import AdvisoryZuluVersion as AdvisoryZuluVersion
 from vulncheck_sdk.models.advisory_zuso import AdvisoryZuso as AdvisoryZuso
 from vulncheck_sdk.models.advisory_zyxel import AdvisoryZyxel as AdvisoryZyxel
+from vulncheck_sdk.models.affected_range import AffectedRange as AffectedRange
+from vulncheck_sdk.models.api_associated_malware_v3_entry import ApiAssociatedMalwareV3Entry as ApiAssociatedMalwareV3Entry
 from vulncheck_sdk.models.api_attacker_infrastructure import ApiAttackerInfrastructure as ApiAttackerInfrastructure
 from vulncheck_sdk.models.api_c2_frequency import ApiC2Frequency as ApiC2Frequency
 from vulncheck_sdk.models.api_cpe import ApiCPE as ApiCPE
@@ -2349,12 +2421,45 @@ from vulncheck_sdk.models.api_target_intel_summary import ApiTargetIntelSummary 
 from vulncheck_sdk.models.api_update import ApiUpdate as ApiUpdate
 from vulncheck_sdk.models.api_vuln_check_canary import ApiVulnCheckCanary as ApiVulnCheckCanary
 from vulncheck_sdk.models.api_vulnerability_alias import ApiVulnerabilityAlias as ApiVulnerabilityAlias
+from vulncheck_sdk.models.artifact import Artifact as Artifact
+from vulncheck_sdk.models.backup import Backup as Backup
 from vulncheck_sdk.models.backup_backup_response import BackupBackupResponse as BackupBackupResponse
 from vulncheck_sdk.models.backup_feed_item import BackupFeedItem as BackupFeedItem
 from vulncheck_sdk.models.backup_list_backups_response import BackupListBackupsResponse as BackupListBackupsResponse
+from vulncheck_sdk.models.backup_part import BackupPart as BackupPart
+from vulncheck_sdk.models.backup_response import BackupResponse as BackupResponse
+from vulncheck_sdk.models.batch_meta import BatchMeta as BatchMeta
+from vulncheck_sdk.models.browse_meta import BrowseMeta as BrowseMeta
+from vulncheck_sdk.models.browse_page_response import BrowsePageResponse as BrowsePageResponse
+from vulncheck_sdk.models.coverage import Coverage as Coverage
+from vulncheck_sdk.models.dataset_health import DatasetHealth as DatasetHealth
+from vulncheck_sdk.models.dataset_status import DatasetStatus as DatasetStatus
+from vulncheck_sdk.models.ecosystem import Ecosystem as Ecosystem
+from vulncheck_sdk.models.ecosystem_detail import EcosystemDetail as EcosystemDetail
+from vulncheck_sdk.models.ecosystem_id import EcosystemId as EcosystemId
+from vulncheck_sdk.models.ecosystem_kind import EcosystemKind as EcosystemKind
+from vulncheck_sdk.models.envelope import Envelope as Envelope
+from vulncheck_sdk.models.error_response import ErrorResponse as ErrorResponse
+from vulncheck_sdk.models.evidence import Evidence as Evidence
+from vulncheck_sdk.models.features import Features as Features
+from vulncheck_sdk.models.file_batch_meta import FileBatchMeta as FileBatchMeta
+from vulncheck_sdk.models.file_batch_request import FileBatchRequest as FileBatchRequest
+from vulncheck_sdk.models.file_batch_response import FileBatchResponse as FileBatchResponse
+from vulncheck_sdk.models.file_dataset import FileDataset as FileDataset
+from vulncheck_sdk.models.file_lookup_meta import FileLookupMeta as FileLookupMeta
+from vulncheck_sdk.models.file_lookup_response import FileLookupResponse as FileLookupResponse
+from vulncheck_sdk.models.file_match import FileMatch as FileMatch
+from vulncheck_sdk.models.file_record import FileRecord as FileRecord
+from vulncheck_sdk.models.file_vulnerability import FileVulnerability as FileVulnerability
+from vulncheck_sdk.models.get_ecosystem200_response import GetEcosystem200Response as GetEcosystem200Response
+from vulncheck_sdk.models.get_status200_response import GetStatus200Response as GetStatus200Response
+from vulncheck_sdk.models.hash_algorithm import HashAlgorithm as HashAlgorithm
 from vulncheck_sdk.models.index_cve_search_hit import IndexCveSearchHit as IndexCveSearchHit
 from vulncheck_sdk.models.index_cve_search_meta import IndexCveSearchMeta as IndexCveSearchMeta
 from vulncheck_sdk.models.index_index_count_entry import IndexIndexCountEntry as IndexIndexCountEntry
+from vulncheck_sdk.models.list_ecosystems200_response import ListEcosystems200Response as ListEcosystems200Response
+from vulncheck_sdk.models.lookup_meta import LookupMeta as LookupMeta
+from vulncheck_sdk.models.meta import Meta as Meta
 from vulncheck_sdk.models.models_entitlements import ModelsEntitlements as ModelsEntitlements
 from vulncheck_sdk.models.nvdcpematch_nvd_cpe_name import NvdcpematchNvdCpeName as NvdcpematchNvdCpeName
 from vulncheck_sdk.models.nvdcpematch_nvd_match_string import NvdcpematchNvdMatchString as NvdcpematchNvdMatchString
@@ -2368,18 +2473,28 @@ from vulncheck_sdk.models.nvdcves_nvd_cve_envelope_entry import NvdcvesNvdCveEnv
 from vulncheck_sdk.models.nvdcves_nvd_cve_extended import NvdcvesNvdCveExtended as NvdcvesNvdCveExtended
 from vulncheck_sdk.models.nvdsource_nvd_acceptance_level import NvdsourceNvdAcceptanceLevel as NvdsourceNvdAcceptanceLevel
 from vulncheck_sdk.models.nvdsource_nvd_source import NvdsourceNvdSource as NvdsourceNvdSource
+from vulncheck_sdk.models.package_batch_request import PackageBatchRequest as PackageBatchRequest
+from vulncheck_sdk.models.package_batch_response import PackageBatchResponse as PackageBatchResponse
+from vulncheck_sdk.models.package_lookup_response import PackageLookupResponse as PackageLookupResponse
+from vulncheck_sdk.models.package_version import PackageVersion as PackageVersion
+from vulncheck_sdk.models.page_meta import PageMeta as PageMeta
 from vulncheck_sdk.models.paginate_match import PaginateMatch as PaginateMatch
 from vulncheck_sdk.models.paginate_pagination import PaginatePagination as PaginatePagination
 from vulncheck_sdk.models.paginate_param import PaginateParam as PaginateParam
 from vulncheck_sdk.models.params_index_backup import ParamsIndexBackup as ParamsIndexBackup
 from vulncheck_sdk.models.params_index_backup_list import ParamsIndexBackupList as ParamsIndexBackupList
 from vulncheck_sdk.models.params_index_list import ParamsIndexList as ParamsIndexList
+from vulncheck_sdk.models.parent_fix import ParentFix as ParentFix
+from vulncheck_sdk.models.product_health import ProductHealth as ProductHealth
 from vulncheck_sdk.models.purl_batch_vuln_finding import PurlBatchVulnFinding as PurlBatchVulnFinding
 from vulncheck_sdk.models.purl_package_urljson import PurlPackageURLJSON as PurlPackageURLJSON
 from vulncheck_sdk.models.purl_qualifier_json import PurlQualifierJSON as PurlQualifierJSON
 from vulncheck_sdk.models.purl_unprocessed_purl import PurlUnprocessedPurl as PurlUnprocessedPurl
 from vulncheck_sdk.models.purls_purl_response import PurlsPurlResponse as PurlsPurlResponse
 from vulncheck_sdk.models.purls_vulnerability import PurlsVulnerability as PurlsVulnerability
+from vulncheck_sdk.models.query import Query as Query
+from vulncheck_sdk.models.release import Release as Release
+from vulncheck_sdk.models.remediation import Remediation as Remediation
 from vulncheck_sdk.models.render_nvd_error_body import RenderNvdErrorBody as RenderNvdErrorBody
 from vulncheck_sdk.models.render_response_array_params_index_backup_list import RenderResponseArrayParamsIndexBackupList as RenderResponseArrayParamsIndexBackupList
 from vulncheck_sdk.models.render_response_array_params_index_list import RenderResponseArrayParamsIndexList as RenderResponseArrayParamsIndexList
@@ -2872,6 +2987,8 @@ from vulncheck_sdk.models.render_response_with_metadata_search_responses_paginat
 from vulncheck_sdk.models.render_response_with_metadata_v3controllers_backup_response_data_v3controllers_backup_response_metadata import RenderResponseWithMetadataV3controllersBackupResponseDataV3controllersBackupResponseMetadata as RenderResponseWithMetadataV3controllersBackupResponseDataV3controllersBackupResponseMetadata
 from vulncheck_sdk.models.render_response_with_metadata_v3controllers_purl_response_data_v3controllers_purl_response_metadata import RenderResponseWithMetadataV3controllersPurlResponseDataV3controllersPurlResponseMetadata as RenderResponseWithMetadataV3controllersPurlResponseDataV3controllersPurlResponseMetadata
 from vulncheck_sdk.models.render_response_with_metadata_v3controllers_purls_response_data_v3controllers_purls_response_metadata import RenderResponseWithMetadataV3controllersPurlsResponseDataV3controllersPurlsResponseMetadata as RenderResponseWithMetadataV3controllersPurlsResponseDataV3controllersPurlsResponseMetadata
+from vulncheck_sdk.models.reputation import Reputation as Reputation
+from vulncheck_sdk.models.reputation_flag import ReputationFlag as ReputationFlag
 from vulncheck_sdk.models.rest_nvd_change import RestNvdChange as RestNvdChange
 from vulncheck_sdk.models.rest_nvd_change_detail import RestNvdChangeDetail as RestNvdChangeDetail
 from vulncheck_sdk.models.rest_nvd_change_envelope_entry import RestNvdChangeEnvelopeEntry as RestNvdChangeEnvelopeEntry
@@ -2880,13 +2997,24 @@ from vulncheck_sdk.models.rest_nvd_cpes_response import RestNvdCpesResponse as R
 from vulncheck_sdk.models.rest_nvd_cve_history_response import RestNvdCveHistoryResponse as RestNvdCveHistoryResponse
 from vulncheck_sdk.models.rest_nvd_cves_response import RestNvdCvesResponse as RestNvdCvesResponse
 from vulncheck_sdk.models.rest_nvd_source_response import RestNvdSourceResponse as RestNvdSourceResponse
+from vulncheck_sdk.models.reverse_coverage import ReverseCoverage as ReverseCoverage
+from vulncheck_sdk.models.reverse_entry import ReverseEntry as ReverseEntry
+from vulncheck_sdk.models.reverse_lookup_response import ReverseLookupResponse as ReverseLookupResponse
+from vulncheck_sdk.models.reverse_meta import ReverseMeta as ReverseMeta
+from vulncheck_sdk.models.reverse_query import ReverseQuery as ReverseQuery
 from vulncheck_sdk.models.search_error_response import SearchErrorResponse as SearchErrorResponse
 from vulncheck_sdk.models.search_response_data_out import SearchResponseDataOut as SearchResponseDataOut
 from vulncheck_sdk.models.search_v4_advisory_meta import SearchV4AdvisoryMeta as SearchV4AdvisoryMeta
 from vulncheck_sdk.models.search_v4_advisory_return_value import SearchV4AdvisoryReturnValue as SearchV4AdvisoryReturnValue
 from vulncheck_sdk.models.search_v4_feed_item import SearchV4FeedItem as SearchV4FeedItem
 from vulncheck_sdk.models.search_v4_list_feed_return_value import SearchV4ListFeedReturnValue as SearchV4ListFeedReturnValue
+from vulncheck_sdk.models.status import Status as Status
+from vulncheck_sdk.models.status_filter import StatusFilter as StatusFilter
+from vulncheck_sdk.models.stored_package import StoredPackage as StoredPackage
+from vulncheck_sdk.models.stored_package_vulnerabilities_inner import StoredPackageVulnerabilitiesInner as StoredPackageVulnerabilitiesInner
 from vulncheck_sdk.models.target_intel_rescan_post_request import TargetIntelRescanPostRequest as TargetIntelRescanPostRequest
+from vulncheck_sdk.models.tier_filter import TierFilter as TierFilter
+from vulncheck_sdk.models.upgrade import Upgrade as Upgrade
 from vulncheck_sdk.models.v3controllers_backup_response_metadata import V3controllersBackupResponseMetadata as V3controllersBackupResponseMetadata
 from vulncheck_sdk.models.v3controllers_purl_response_data import V3controllersPurlResponseData as V3controllersPurlResponseData
 from vulncheck_sdk.models.v3controllers_purl_response_metadata import V3controllersPurlResponseMetadata as V3controllersPurlResponseMetadata
@@ -2898,4 +3026,6 @@ from vulncheck_sdk.models.v3controllers_target_intel_rescan_result import V3cont
 from vulncheck_sdk.models.v3controllers_target_intel_rescan_status_response import V3controllersTargetIntelRescanStatusResponse as V3controllersTargetIntelRescanStatusResponse
 from vulncheck_sdk.models.v3controllers_target_intel_rescan_target import V3controllersTargetIntelRescanTarget as V3controllersTargetIntelRescanTarget
 from vulncheck_sdk.models.v3controllers_target_intel_rescan_target_status import V3controllersTargetIntelRescanTargetStatus as V3controllersTargetIntelRescanTargetStatus
+from vulncheck_sdk.models.vulnerability import Vulnerability as Vulnerability
+from vulncheck_sdk.models.vulnerability_status import VulnerabilityStatus as VulnerabilityStatus
 

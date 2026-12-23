@@ -7,6 +7,7 @@ v3controllers.TargetIntelRescanTarget
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cidr** | **str** | public IPv4 CIDR, /24 to /32; /32 when no prefix length is given | [optional] 
+**hostnames** | **List[str]** | Hostnames are virtual hosts to grab on a single-address tcp target, each sent as the TLS SNI and HTTP Host beside the plain grab. Lowercased, de-duplicated, at most 64. They do not count against quota. Limitation: the per-hostname results are scanned and stored but not yet exported to the target-intel index, so GET /index/target-intel returns only the plain grab for the target and its status is completed on that row alone. | [optional] 
 **ports** | **List[str]** | single ports and a-b ranges | [optional] 
 **transport** | **str** | defaults to tcp | [optional] [default to 'tcp']
 

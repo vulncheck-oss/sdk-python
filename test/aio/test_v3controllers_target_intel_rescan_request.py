@@ -39,6 +39,7 @@ class TestV3controllersTargetIntelRescanRequest(unittest.TestCase):
                 targets = [
                     vulncheck_sdk.aio.models.v3controllers/target_intel_rescan_target.v3controllers.TargetIntelRescanTarget(
                         cidr = '203.0.113.0/24', 
+                        hostnames = [shop.example, admin.example], 
                         ports = [443, 8443], 
                         transport = 'tcp', )
                     ]
