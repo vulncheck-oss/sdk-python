@@ -93,7 +93,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **v4_query_advisories**
-> SearchV4AdvisoryReturnValue v4_query_advisories(name=name, cve_id=cve_id, vendor=vendor, product=product, platform=platform, version=version, cpe=cpe, package_name=package_name, purl=purl, reference_url=reference_url, reference_tag=reference_tag, description_lang=description_lang, updated_after=updated_after, updated_before=updated_before, page=page, limit=limit, start_cursor=start_cursor, cursor=cursor)
+> SearchV4AdvisoryReturnValue v4_query_advisories(name=name, cve_id=cve_id, alias=alias, vendor=vendor, product=product, platform=platform, version=version, cpe=cpe, package_name=package_name, purl=purl, reference_url=reference_url, reference_tag=reference_tag, description_lang=description_lang, updated_after=updated_after, updated_before=updated_before, page=page, limit=limit, start_cursor=start_cursor, cursor=cursor)
 
 Query advisories
 
@@ -132,6 +132,7 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
     api_instance = vulncheck_sdk.AdvisoryApi(api_client)
     name = 'name_example' # str | Filter by advisory feed name (e.g. 'vulncheck') (optional)
     cve_id = 'cve_id_example' # str | Filter by CVE ID (e.g. 'CVE-2024-1234') (optional)
+    alias = 'alias_example' # str | Filter by a CVE, an ID a source gives the vulnerability (e.g. 'GHSA-jfh8-c2jp-5v3q', 'KB5034441') or its nickname (e.g. 'Log4Shell'); comma-separated. A value that is none of these returns 400 (optional)
     vendor = 'vendor_example' # str | Filter by vendor name (optional)
     product = 'product_example' # str | Filter by product name (optional)
     platform = 'platform_example' # str | Filter by OS/platform (optional)
@@ -151,7 +152,7 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
 
     try:
         # Query advisories
-        api_response = api_instance.v4_query_advisories(name=name, cve_id=cve_id, vendor=vendor, product=product, platform=platform, version=version, cpe=cpe, package_name=package_name, purl=purl, reference_url=reference_url, reference_tag=reference_tag, description_lang=description_lang, updated_after=updated_after, updated_before=updated_before, page=page, limit=limit, start_cursor=start_cursor, cursor=cursor)
+        api_response = api_instance.v4_query_advisories(name=name, cve_id=cve_id, alias=alias, vendor=vendor, product=product, platform=platform, version=version, cpe=cpe, package_name=package_name, purl=purl, reference_url=reference_url, reference_tag=reference_tag, description_lang=description_lang, updated_after=updated_after, updated_before=updated_before, page=page, limit=limit, start_cursor=start_cursor, cursor=cursor)
         print("The response of AdvisoryApi->v4_query_advisories:\n")
         pprint(api_response)
     except Exception as e:
@@ -167,6 +168,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **name** | **str**| Filter by advisory feed name (e.g. &#39;vulncheck&#39;) | [optional] 
  **cve_id** | **str**| Filter by CVE ID (e.g. &#39;CVE-2024-1234&#39;) | [optional] 
+ **alias** | **str**| Filter by a CVE, an ID a source gives the vulnerability (e.g. &#39;GHSA-jfh8-c2jp-5v3q&#39;, &#39;KB5034441&#39;) or its nickname (e.g. &#39;Log4Shell&#39;); comma-separated. A value that is none of these returns 400 | [optional] 
  **vendor** | **str**| Filter by vendor name | [optional] 
  **product** | **str**| Filter by product name | [optional] 
  **platform** | **str**| Filter by OS/platform | [optional] 

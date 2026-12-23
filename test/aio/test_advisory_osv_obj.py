@@ -81,6 +81,9 @@ class TestAdvisoryOSVObj(unittest.TestCase):
                     ''
                     ],
                 summary = '',
+                upstream = [
+                    ''
+                    ],
                 withdrawn = ''
             )
         else:

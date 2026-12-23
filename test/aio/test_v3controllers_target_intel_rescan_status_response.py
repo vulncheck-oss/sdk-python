@@ -45,6 +45,7 @@ class TestV3controllersTargetIntelRescanStatusResponse(unittest.TestCase):
                         superseded_by = 'rsc_01JC0M3W8ZK5Q2R7T9V1X4Y6Z8', 
                         target = vulncheck_sdk.aio.models.v3controllers/target_intel_rescan_target.v3controllers.TargetIntelRescanTarget(
                             cidr = '203.0.113.0/24', 
+                            hostnames = [shop.example, admin.example], 
                             ports = [443, 8443], 
                             transport = 'tcp', ), )
                     ]

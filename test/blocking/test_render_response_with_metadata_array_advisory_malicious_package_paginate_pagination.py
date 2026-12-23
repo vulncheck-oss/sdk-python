@@ -125,6 +125,9 @@ class TestRenderResponseWithMetadataArrayAdvisoryMaliciousPackagePaginatePaginat
                                 ''
                                 ], 
                             summary = '', 
+                            upstream = [
+                                ''
+                                ], 
                             withdrawn = '', ), 
                         summary = '', 
                         title = '', 

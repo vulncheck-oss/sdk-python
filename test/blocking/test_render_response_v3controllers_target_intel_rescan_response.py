@@ -46,6 +46,7 @@ class TestRenderResponseV3controllersTargetIntelRescanResponse(unittest.TestCase
                             scan_id = 'rsc_01JBX7Q8M4T2V9K3N6P0R5S1W8', 
                             target = vulncheck_sdk.models.v3controllers/target_intel_rescan_target.v3controllers.TargetIntelRescanTarget(
                                 cidr = '203.0.113.0/24', 
+                                hostnames = [shop.example, admin.example], 
                                 ports = [443, 8443], 
                                 transport = 'tcp', ), )
                         ], )

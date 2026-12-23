@@ -323,6 +323,7 @@ class AdvisoryApi:
         self,
         name: Annotated[Optional[StrictStr], Field(description="Filter by advisory feed name (e.g. 'vulncheck')")] = None,
         cve_id: Annotated[Optional[StrictStr], Field(description="Filter by CVE ID (e.g. 'CVE-2024-1234')")] = None,
+        alias: Annotated[Optional[StrictStr], Field(description="Filter by a CVE, an ID a source gives the vulnerability (e.g. 'GHSA-jfh8-c2jp-5v3q', 'KB5034441') or its nickname (e.g. 'Log4Shell'); comma-separated. A value that is none of these returns 400")] = None,
         vendor: Annotated[Optional[StrictStr], Field(description="Filter by vendor name")] = None,
         product: Annotated[Optional[StrictStr], Field(description="Filter by product name")] = None,
         platform: Annotated[Optional[StrictStr], Field(description="Filter by OS/platform")] = None,
@@ -360,6 +361,8 @@ class AdvisoryApi:
         :type name: str
         :param cve_id: Filter by CVE ID (e.g. 'CVE-2024-1234')
         :type cve_id: str
+        :param alias: Filter by a CVE, an ID a source gives the vulnerability (e.g. 'GHSA-jfh8-c2jp-5v3q', 'KB5034441') or its nickname (e.g. 'Log4Shell'); comma-separated. A value that is none of these returns 400
+        :type alias: str
         :param vendor: Filter by vendor name
         :type vendor: str
         :param product: Filter by product name
@@ -417,6 +420,7 @@ class AdvisoryApi:
         _param = self._v4_query_advisories_serialize(
             name=name,
             cve_id=cve_id,
+            alias=alias,
             vendor=vendor,
             product=product,
             platform=platform,
@@ -462,6 +466,7 @@ class AdvisoryApi:
         self,
         name: Annotated[Optional[StrictStr], Field(description="Filter by advisory feed name (e.g. 'vulncheck')")] = None,
         cve_id: Annotated[Optional[StrictStr], Field(description="Filter by CVE ID (e.g. 'CVE-2024-1234')")] = None,
+        alias: Annotated[Optional[StrictStr], Field(description="Filter by a CVE, an ID a source gives the vulnerability (e.g. 'GHSA-jfh8-c2jp-5v3q', 'KB5034441') or its nickname (e.g. 'Log4Shell'); comma-separated. A value that is none of these returns 400")] = None,
         vendor: Annotated[Optional[StrictStr], Field(description="Filter by vendor name")] = None,
         product: Annotated[Optional[StrictStr], Field(description="Filter by product name")] = None,
         platform: Annotated[Optional[StrictStr], Field(description="Filter by OS/platform")] = None,
@@ -499,6 +504,8 @@ class AdvisoryApi:
         :type name: str
         :param cve_id: Filter by CVE ID (e.g. 'CVE-2024-1234')
         :type cve_id: str
+        :param alias: Filter by a CVE, an ID a source gives the vulnerability (e.g. 'GHSA-jfh8-c2jp-5v3q', 'KB5034441') or its nickname (e.g. 'Log4Shell'); comma-separated. A value that is none of these returns 400
+        :type alias: str
         :param vendor: Filter by vendor name
         :type vendor: str
         :param product: Filter by product name
@@ -556,6 +563,7 @@ class AdvisoryApi:
         _param = self._v4_query_advisories_serialize(
             name=name,
             cve_id=cve_id,
+            alias=alias,
             vendor=vendor,
             product=product,
             platform=platform,
@@ -601,6 +609,7 @@ class AdvisoryApi:
         self,
         name: Annotated[Optional[StrictStr], Field(description="Filter by advisory feed name (e.g. 'vulncheck')")] = None,
         cve_id: Annotated[Optional[StrictStr], Field(description="Filter by CVE ID (e.g. 'CVE-2024-1234')")] = None,
+        alias: Annotated[Optional[StrictStr], Field(description="Filter by a CVE, an ID a source gives the vulnerability (e.g. 'GHSA-jfh8-c2jp-5v3q', 'KB5034441') or its nickname (e.g. 'Log4Shell'); comma-separated. A value that is none of these returns 400")] = None,
         vendor: Annotated[Optional[StrictStr], Field(description="Filter by vendor name")] = None,
         product: Annotated[Optional[StrictStr], Field(description="Filter by product name")] = None,
         platform: Annotated[Optional[StrictStr], Field(description="Filter by OS/platform")] = None,
@@ -638,6 +647,8 @@ class AdvisoryApi:
         :type name: str
         :param cve_id: Filter by CVE ID (e.g. 'CVE-2024-1234')
         :type cve_id: str
+        :param alias: Filter by a CVE, an ID a source gives the vulnerability (e.g. 'GHSA-jfh8-c2jp-5v3q', 'KB5034441') or its nickname (e.g. 'Log4Shell'); comma-separated. A value that is none of these returns 400
+        :type alias: str
         :param vendor: Filter by vendor name
         :type vendor: str
         :param product: Filter by product name
@@ -695,6 +706,7 @@ class AdvisoryApi:
         _param = self._v4_query_advisories_serialize(
             name=name,
             cve_id=cve_id,
+            alias=alias,
             vendor=vendor,
             product=product,
             platform=platform,
@@ -735,6 +747,7 @@ class AdvisoryApi:
         self,
         name,
         cve_id,
+        alias,
         vendor,
         product,
         platform,
@@ -783,6 +796,10 @@ class AdvisoryApi:
         if cve_id is not None:
             
             _query_params.append(('cve_id', cve_id))
+            
+        if alias is not None:
+            
+            _query_params.append(('alias', alias))
             
         if vendor is not None:
             
