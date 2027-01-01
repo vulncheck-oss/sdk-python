@@ -28,12 +28,13 @@ class ApiPackage(BaseModel):
     """
     api.Package
     """ # noqa: E501
+    epoch: Optional[StrictStr] = Field(default=None, description="Epoch is the RPM epoch exactly as updateinfo states it, \"0\" included. It is omitted when the source has none, so a record without one encodes exactly as it did before the field existed.")
     filename: Optional[StrictStr] = None
     name: Optional[StrictStr] = Field(default=None, description="sort")
     release: Optional[StrictStr] = None
     src: Optional[StrictStr] = None
     version: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["filename", "name", "release", "src", "version"]
+    __properties: ClassVar[List[str]] = ["epoch", "filename", "name", "release", "src", "version"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +87,7 @@ class ApiPackage(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "epoch": obj.get("epoch"),
             "filename": obj.get("filename"),
             "name": obj.get("name"),
             "release": obj.get("release"),

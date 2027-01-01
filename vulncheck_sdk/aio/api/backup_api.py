@@ -43,7 +43,7 @@ class BackupApi:
     @validate_call
     async def v4_get_backup_by_name(
         self,
-        index: Annotated[StrictStr, Field(description="Feed name (e.g. 'vulncheck')")],
+        index: Annotated[StrictStr, Field(description="Feed name (e.g. 'vulncheck'), or {eco}-packages for a Package Intelligence backup (e.g. 'npm-packages')")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -59,9 +59,9 @@ class BackupApi:
     ) -> BackupBackupResponse:
         """Get backup by feed name
 
-        Validates the feed, generates a fresh backup zip if the source parquet is newer, and returns a pre-signed download URL
+        Validates the feed, generates a fresh backup zip if the source parquet is newer, and returns a pre-signed download URL {eco}-packages (for example npm-packages, debian-packages) is the Package Intelligence backup of that ecosystem's package dataset, for a Package Intelligence subscription or trial: eco is the ecosystem's canonical id, spelled exactly (no alias, no other case). It is resolved before the advisory feeds, so on v4 debian-packages is the Package Intelligence Debian dataset. available is false while the ecosystem has no published backup.
 
-        :param index: Feed name (e.g. 'vulncheck') (required)
+        :param index: Feed name (e.g. 'vulncheck'), or {eco}-packages for a Package Intelligence backup (e.g. 'npm-packages') (required)
         :type index: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -113,7 +113,7 @@ class BackupApi:
     @validate_call
     async def v4_get_backup_by_name_with_http_info(
         self,
-        index: Annotated[StrictStr, Field(description="Feed name (e.g. 'vulncheck')")],
+        index: Annotated[StrictStr, Field(description="Feed name (e.g. 'vulncheck'), or {eco}-packages for a Package Intelligence backup (e.g. 'npm-packages')")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -129,9 +129,9 @@ class BackupApi:
     ) -> ApiResponse[BackupBackupResponse]:
         """Get backup by feed name
 
-        Validates the feed, generates a fresh backup zip if the source parquet is newer, and returns a pre-signed download URL
+        Validates the feed, generates a fresh backup zip if the source parquet is newer, and returns a pre-signed download URL {eco}-packages (for example npm-packages, debian-packages) is the Package Intelligence backup of that ecosystem's package dataset, for a Package Intelligence subscription or trial: eco is the ecosystem's canonical id, spelled exactly (no alias, no other case). It is resolved before the advisory feeds, so on v4 debian-packages is the Package Intelligence Debian dataset. available is false while the ecosystem has no published backup.
 
-        :param index: Feed name (e.g. 'vulncheck') (required)
+        :param index: Feed name (e.g. 'vulncheck'), or {eco}-packages for a Package Intelligence backup (e.g. 'npm-packages') (required)
         :type index: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -183,7 +183,7 @@ class BackupApi:
     @validate_call
     async def v4_get_backup_by_name_without_preload_content(
         self,
-        index: Annotated[StrictStr, Field(description="Feed name (e.g. 'vulncheck')")],
+        index: Annotated[StrictStr, Field(description="Feed name (e.g. 'vulncheck'), or {eco}-packages for a Package Intelligence backup (e.g. 'npm-packages')")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -199,9 +199,9 @@ class BackupApi:
     ) -> RESTResponseType:
         """Get backup by feed name
 
-        Validates the feed, generates a fresh backup zip if the source parquet is newer, and returns a pre-signed download URL
+        Validates the feed, generates a fresh backup zip if the source parquet is newer, and returns a pre-signed download URL {eco}-packages (for example npm-packages, debian-packages) is the Package Intelligence backup of that ecosystem's package dataset, for a Package Intelligence subscription or trial: eco is the ecosystem's canonical id, spelled exactly (no alias, no other case). It is resolved before the advisory feeds, so on v4 debian-packages is the Package Intelligence Debian dataset. available is false while the ecosystem has no published backup.
 
-        :param index: Feed name (e.g. 'vulncheck') (required)
+        :param index: Feed name (e.g. 'vulncheck'), or {eco}-packages for a Package Intelligence backup (e.g. 'npm-packages') (required)
         :type index: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -332,7 +332,7 @@ class BackupApi:
     ) -> BackupListBackupsResponse:
         """List available backups
 
-        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
+        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description. With a Package Intelligence subscription or trial, the list also has a {eco}-packages backup for every ecosystem the Package Intelligence browse covers (for example npm-packages, debian-packages), after the advisory feeds: the offline copy of that ecosystem's package dataset, with a title and no description in either view. A caller with Package Intelligence but not the v4 advisory subscription gets only the {eco}-packages backups.
 
         :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
         :type view: str
@@ -402,7 +402,7 @@ class BackupApi:
     ) -> ApiResponse[BackupListBackupsResponse]:
         """List available backups
 
-        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
+        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description. With a Package Intelligence subscription or trial, the list also has a {eco}-packages backup for every ecosystem the Package Intelligence browse covers (for example npm-packages, debian-packages), after the advisory feeds: the offline copy of that ecosystem's package dataset, with a title and no description in either view. A caller with Package Intelligence but not the v4 advisory subscription gets only the {eco}-packages backups.
 
         :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
         :type view: str
@@ -472,7 +472,7 @@ class BackupApi:
     ) -> RESTResponseType:
         """List available backups
 
-        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description.
+        Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href. With view=full, each feed also carries description, its prose description. With a Package Intelligence subscription or trial, the list also has a {eco}-packages backup for every ecosystem the Package Intelligence browse covers (for example npm-packages, debian-packages), after the advisory feeds: the offline copy of that ecosystem's package dataset, with a title and no description in either view. A caller with Package Intelligence but not the v4 advisory subscription gets only the {eco}-packages backups.
 
         :param view: basic (default) lists each feed's name, title and href; full adds description, the feed's prose description
         :type view: str

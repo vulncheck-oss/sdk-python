@@ -41,6 +41,13 @@ class TestEndpointsApi(unittest.TestCase):
         """
         pass
 
+    def test_c2_files_event_id_get(self) -> None:
+        """Test case for c2_files_event_id_get
+
+        Download the C2 files of a canary alert
+        """
+        pass
+
     def test_cpe_get(self) -> None:
         """Test case for cpe_get
 
@@ -66,6 +73,13 @@ class TestEndpointsApi(unittest.TestCase):
         """Test case for openapi_get
 
         Return OpenAPI specification
+        """
+        pass
+
+    def test_pcap_event_id_get(self) -> None:
+        """Test case for pcap_event_id_get
+
+        Download the packet capture of a canary alert
         """
         pass
 

@@ -47,6 +47,7 @@ class TestApiUpdate(unittest.TestCase):
                 os_version = '',
                 packages = [
                     vulncheck_sdk.models.api/package.api.Package(
+                        epoch = '', 
                         filename = '', 
                         name = '', 
                         release = '', 

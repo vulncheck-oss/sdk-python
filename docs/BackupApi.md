@@ -14,6 +14,8 @@ Method | HTTP request | Description
 Get backup by feed name
 
 Validates the feed, generates a fresh backup zip if the source parquet is newer, and returns a pre-signed download URL
+{eco}-packages (for example npm-packages, debian-packages) is the Package Intelligence backup of that ecosystem's package dataset, for a Package Intelligence subscription or trial: eco is the ecosystem's canonical id, spelled exactly (no alias, no other case).
+It is resolved before the advisory feeds, so on v4 debian-packages is the Package Intelligence Debian dataset. available is false while the ecosystem has no published backup.
 
 ### Example
 
@@ -46,7 +48,7 @@ configuration.api_key['Bearer'] = os.environ["API_KEY"]
 with vulncheck_sdk.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = vulncheck_sdk.BackupApi(api_client)
-    index = 'index_example' # str | Feed name (e.g. 'vulncheck')
+    index = 'index_example' # str | Feed name (e.g. 'vulncheck'), or {eco}-packages for a Package Intelligence backup (e.g. 'npm-packages')
 
     try:
         # Get backup by feed name
@@ -64,7 +66,7 @@ with vulncheck_sdk.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **index** | **str**| Feed name (e.g. &#39;vulncheck&#39;) | 
+ **index** | **str**| Feed name (e.g. &#39;vulncheck&#39;), or {eco}-packages for a Package Intelligence backup (e.g. &#39;npm-packages&#39;) | 
 
 ### Return type
 
@@ -97,6 +99,8 @@ List available backups
 
 Returns the list of advisory feeds for which a backup can be requested, each with its name, a short title and an href.
 With view=full, each feed also carries description, its prose description.
+With a Package Intelligence subscription or trial, the list also has a {eco}-packages backup for every ecosystem the Package Intelligence browse covers (for example npm-packages, debian-packages), after the advisory feeds: the offline copy of that ecosystem's package dataset, with a title and no description in either view.
+A caller with Package Intelligence but not the v4 advisory subscription gets only the {eco}-packages backups.
 
 ### Example
 

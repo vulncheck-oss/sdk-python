@@ -37,6 +37,7 @@ class TestV3controllersTargetIntelRescanTarget(unittest.TestCase):
         if include_optional:
             return V3controllersTargetIntelRescanTarget(
                 cidr = '203.0.113.0/24',
+                hostnames = [shop.example, admin.example],
                 ports = [443, 8443],
                 transport = 'tcp'
             )

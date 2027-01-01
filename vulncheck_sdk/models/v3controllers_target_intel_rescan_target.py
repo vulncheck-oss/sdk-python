@@ -29,9 +29,10 @@ class V3controllersTargetIntelRescanTarget(BaseModel):
     v3controllers.TargetIntelRescanTarget
     """ # noqa: E501
     cidr: Optional[StrictStr] = Field(default=None, description="public IPv4 CIDR, /24 to /32; /32 when no prefix length is given", json_schema_extra={"examples": ["203.0.113.0/24"]})
+    hostnames: Optional[List[StrictStr]] = Field(default=None, description="Hostnames are virtual hosts to grab on a single-address tcp target, each sent as the TLS SNI and HTTP Host beside the plain grab. Lowercased, de-duplicated, at most 64. They do not count against quota. Limitation: the per-hostname results are scanned and stored but not yet exported to the target-intel index, so GET /index/target-intel returns only the plain grab for the target and its status is completed on that row alone.", json_schema_extra={"examples": [["shop.example", "admin.example"]]})
     ports: Optional[List[StrictStr]] = Field(default=None, description="single ports and a-b ranges", json_schema_extra={"examples": [["443", "8443"]]})
     transport: Optional[StrictStr] = Field(default='tcp', description="defaults to tcp", json_schema_extra={"examples": ["tcp"]})
-    __properties: ClassVar[List[str]] = ["cidr", "ports", "transport"]
+    __properties: ClassVar[List[str]] = ["cidr", "hostnames", "ports", "transport"]
 
     @field_validator('transport')
     def transport_validate_enum(cls, value):
@@ -95,6 +96,7 @@ class V3controllersTargetIntelRescanTarget(BaseModel):
 
         _obj = cls.model_validate({
             "cidr": obj.get("cidr"),
+            "hostnames": obj.get("hostnames"),
             "ports": obj.get("ports"),
             "transport": obj.get("transport") if obj.get("transport") is not None else 'tcp'
         })

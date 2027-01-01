@@ -36,6 +36,7 @@ class TestApiPackage(unittest.TestCase):
         model = ApiPackage()
         if include_optional:
             return ApiPackage(
+                epoch = '',
                 filename = '',
                 name = '',
                 release = '',

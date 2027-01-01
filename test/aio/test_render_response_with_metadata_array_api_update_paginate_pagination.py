@@ -85,6 +85,7 @@ class TestRenderResponseWithMetadataArrayApiUpdatePaginatePagination(unittest.Te
                         os_version = '', 
                         packages = [
                             vulncheck_sdk.aio.models.api/package.api.Package(
+                                epoch = '', 
                                 filename = '', 
                                 name = '', 
                                 release = '', 
