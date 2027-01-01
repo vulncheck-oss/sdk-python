@@ -125,6 +125,9 @@ class TestRenderResponseWithMetadataArrayAdvisoryOSVPaginatePagination(unittest.
                                 ''
                                 ], 
                             summary = '', 
+                            upstream = [
+                                ''
+                                ], 
                             withdrawn = '', ), 
                         summary = '', 
                         title = '', 

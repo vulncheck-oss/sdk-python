@@ -36,6 +36,7 @@ class TestAdvisoryPackage(unittest.TestCase):
         model = AdvisoryPackage()
         if include_optional:
             return AdvisoryPackage(
+                epoch = '',
                 filename = '',
                 name = '',
                 release = '',

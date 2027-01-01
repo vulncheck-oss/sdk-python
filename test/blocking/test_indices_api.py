@@ -678,6 +678,13 @@ class TestIndicesApi(unittest.TestCase):
         """
         pass
 
+    def test_index_brew_get(self) -> None:
+        """Test case for index_brew_get
+
+        Return vulnerability data stored in index \"brew\"
+        """
+        pass
+
     def test_index_ca_cyber_centre_get(self) -> None:
         """Test case for index_ca_cyber_centre_get
 
@@ -1746,13 +1753,6 @@ class TestIndicesApi(unittest.TestCase):
         """Test case for index_initial_access_get
 
         Return vulnerability data stored in index \"initial-access\"
-        """
-        pass
-
-    def test_index_initial_access_git_get(self) -> None:
-        """Test case for index_initial_access_git_get
-
-        Return vulnerability data stored in index \"initial-access-git\"
         """
         pass
 

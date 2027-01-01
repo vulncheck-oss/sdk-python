@@ -37,8 +37,9 @@ class AdvisoryCNVDBulletin(BaseModel):
     id: Optional[StrictStr] = None
     reference_urls: Optional[List[StrictStr]] = None
     title: Optional[StrictStr] = None
+    updated_at: Optional[StrictStr] = None
     url: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["cnta", "cnvd", "cve", "date", "date_added", "description", "id", "reference_urls", "title", "url"]
+    __properties: ClassVar[List[str]] = ["cnta", "cnvd", "cve", "date", "date_added", "description", "id", "reference_urls", "title", "updated_at", "url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -100,6 +101,7 @@ class AdvisoryCNVDBulletin(BaseModel):
             "id": obj.get("id"),
             "reference_urls": obj.get("reference_urls"),
             "title": obj.get("title"),
+            "updated_at": obj.get("updated_at"),
             "url": obj.get("url")
         })
         return _obj

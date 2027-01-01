@@ -6,6 +6,7 @@ api.Package
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**epoch** | **str** | Epoch is the RPM epoch exactly as updateinfo states it, \&quot;0\&quot; included. It is omitted when the source has none, so a record without one encodes exactly as it did before the field existed. | [optional] 
 **filename** | **str** |  | [optional] 
 **name** | **str** | sort | [optional] 
 **release** | **str** |  | [optional] 

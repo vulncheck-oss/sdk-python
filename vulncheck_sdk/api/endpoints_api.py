@@ -22,6 +22,8 @@ from typing_extensions import Annotated
 from vulncheck_sdk.models.models_entitlements import ModelsEntitlements
 from vulncheck_sdk.models.render_response_array_params_index_backup_list import RenderResponseArrayParamsIndexBackupList
 from vulncheck_sdk.models.render_response_array_params_index_list import RenderResponseArrayParamsIndexList
+from vulncheck_sdk.models.render_response_c2files_download import RenderResponseC2filesDownload
+from vulncheck_sdk.models.render_response_pcap_download import RenderResponsePcapDownload
 from vulncheck_sdk.models.render_response_v3controllers_target_intel_rescan_response import RenderResponseV3controllersTargetIntelRescanResponse
 from vulncheck_sdk.models.render_response_v3controllers_target_intel_rescan_status_response import RenderResponseV3controllersTargetIntelRescanStatusResponse
 from vulncheck_sdk.models.render_response_with_metadata_array_index_cve_search_hit_index_cve_search_meta import RenderResponseWithMetadataArrayIndexCveSearchHitIndexCveSearchMeta
@@ -581,6 +583,285 @@ class EndpointsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v3/backup/{index}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def c2_files_event_id_get(
+        self,
+        event_id: Annotated[StrictStr, Field(description="event_id of a vulncheck-canaries record")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RenderResponseC2filesDownload:
+        """Download the C2 files of a canary alert
+
+        Returns the files that the attack in the canary alert with this event_id tried to download, the event_id of a vulncheck-canaries record. Each file has its metadata, the attacker's link it came from and a signed download link that works for 15 minutes, until expires_at. The files are kept exactly as the attacker served them and can be live malware: handle them with care. A file that can't be served has an error in place of its link, and the other files are still returned. An alert whose attack linked to no file, or whose files could not be saved, answers 404. Requires the Canary Intelligence subscription; trials are not eligible.
+
+        :param event_id: event_id of a vulncheck-canaries record (required)
+        :type event_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._c2_files_event_id_get_serialize(
+            event_id=event_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseC2filesDownload",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '500': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def c2_files_event_id_get_with_http_info(
+        self,
+        event_id: Annotated[StrictStr, Field(description="event_id of a vulncheck-canaries record")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> ApiResponse[RenderResponseC2filesDownload]:
+        """Download the C2 files of a canary alert
+
+        Returns the files that the attack in the canary alert with this event_id tried to download, the event_id of a vulncheck-canaries record. Each file has its metadata, the attacker's link it came from and a signed download link that works for 15 minutes, until expires_at. The files are kept exactly as the attacker served them and can be live malware: handle them with care. A file that can't be served has an error in place of its link, and the other files are still returned. An alert whose attack linked to no file, or whose files could not be saved, answers 404. Requires the Canary Intelligence subscription; trials are not eligible.
+
+        :param event_id: event_id of a vulncheck-canaries record (required)
+        :type event_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._c2_files_event_id_get_serialize(
+            event_id=event_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseC2filesDownload",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '500': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def c2_files_event_id_get_without_preload_content(
+        self,
+        event_id: Annotated[StrictStr, Field(description="event_id of a vulncheck-canaries record")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RESTResponseType:
+        """Download the C2 files of a canary alert
+
+        Returns the files that the attack in the canary alert with this event_id tried to download, the event_id of a vulncheck-canaries record. Each file has its metadata, the attacker's link it came from and a signed download link that works for 15 minutes, until expires_at. The files are kept exactly as the attacker served them and can be live malware: handle them with care. A file that can't be served has an error in place of its link, and the other files are still returned. An alert whose attack linked to no file, or whose files could not be saved, answers 404. Requires the Canary Intelligence subscription; trials are not eligible.
+
+        :param event_id: event_id of a vulncheck-canaries record (required)
+        :type event_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._c2_files_event_id_get_serialize(
+            event_id=event_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponseC2filesDownload",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '500': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _c2_files_event_id_get_serialize(
+        self,
+        event_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _hosts = [
+            'https://api.vulncheck.com'
+        ]
+        _host = _hosts[_host_index]
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if event_id is not None:
+            _path_params['event_id'] = event_id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/c2-files/{event_id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1652,6 +1933,305 @@ class EndpointsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/v3/openapi',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def pcap_event_id_get(
+        self,
+        event_id: Annotated[StrictStr, Field(description="event_id of a vulncheck-canaries record")],
+        format: Annotated[Optional[StrictStr], Field(description="which files to return")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RenderResponsePcapDownload:
+        """Download the packet capture of a canary alert
+
+        Returns signed download links to the packet capture (PCAP) of the canary alert with this event_id, the event_id of a vulncheck-canaries record. The canary's own addresses are redacted from the files. Each link works for 15 minutes, until expires_at. By default both the pcap and the pcapng file are returned; format picks one. A file that can't be served has an error in place of its link, and the other file is still returned. Requires the Canary Intelligence subscription; trials are not eligible.
+
+        :param event_id: event_id of a vulncheck-canaries record (required)
+        :type event_id: str
+        :param format: which files to return
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._pcap_event_id_get_serialize(
+            event_id=event_id,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponsePcapDownload",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '500': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def pcap_event_id_get_with_http_info(
+        self,
+        event_id: Annotated[StrictStr, Field(description="event_id of a vulncheck-canaries record")],
+        format: Annotated[Optional[StrictStr], Field(description="which files to return")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> ApiResponse[RenderResponsePcapDownload]:
+        """Download the packet capture of a canary alert
+
+        Returns signed download links to the packet capture (PCAP) of the canary alert with this event_id, the event_id of a vulncheck-canaries record. The canary's own addresses are redacted from the files. Each link works for 15 minutes, until expires_at. By default both the pcap and the pcapng file are returned; format picks one. A file that can't be served has an error in place of its link, and the other file is still returned. Requires the Canary Intelligence subscription; trials are not eligible.
+
+        :param event_id: event_id of a vulncheck-canaries record (required)
+        :type event_id: str
+        :param format: which files to return
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._pcap_event_id_get_serialize(
+            event_id=event_id,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponsePcapDownload",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '500': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def pcap_event_id_get_without_preload_content(
+        self,
+        event_id: Annotated[StrictStr, Field(description="event_id of a vulncheck-canaries record")],
+        format: Annotated[Optional[StrictStr], Field(description="which files to return")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RESTResponseType:
+        """Download the packet capture of a canary alert
+
+        Returns signed download links to the packet capture (PCAP) of the canary alert with this event_id, the event_id of a vulncheck-canaries record. The canary's own addresses are redacted from the files. Each link works for 15 minutes, until expires_at. By default both the pcap and the pcapng file are returned; format picks one. A file that can't be served has an error in place of its link, and the other file is still returned. Requires the Canary Intelligence subscription; trials are not eligible.
+
+        :param event_id: event_id of a vulncheck-canaries record (required)
+        :type event_id: str
+        :param format: which files to return
+        :type format: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._pcap_event_id_get_serialize(
+            event_id=event_id,
+            format=format,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "RenderResponsePcapDownload",
+            '400': "str",
+            '401': "str",
+            '402': "str",
+            '404': "str",
+            '500': "str",
+            '503': "str",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _pcap_event_id_get_serialize(
+        self,
+        event_id,
+        format,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _hosts = [
+            'https://api.vulncheck.com'
+        ]
+        _host = _hosts[_host_index]
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if event_id is not None:
+            _path_params['event_id'] = event_id
+        # process the query parameters
+        if format is not None:
+            
+            _query_params.append(('format', format))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Bearer'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/v3/pcap/{event_id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -4313,7 +4893,7 @@ class EndpointsApi:
     ) -> RenderResponseV3controllersTargetIntelRescanResponse:
         """Request a rescan of Target Intelligence targets
 
-        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
+        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A single-address tcp target may also list up to 64 hostnames: each is grabbed on the address as a virtual host, sent as the TLS SNI and HTTP Host beside the plain grab. Limitation: those per-hostname results are scanned and stored but not yet exported to the target-intel index, so GET /index/target-intel?scan_id=<id> returns only the plain grab of a named target, and the target's status is completed on that row alone. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs; hostnames are free. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it, with the same hostnames, within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
 
         :param target_intel_rescan_post_request: Targets to rescan (required)
         :type target_intel_rescan_post_request: TargetIntelRescanPostRequest
@@ -4385,7 +4965,7 @@ class EndpointsApi:
     ) -> ApiResponse[RenderResponseV3controllersTargetIntelRescanResponse]:
         """Request a rescan of Target Intelligence targets
 
-        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
+        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A single-address tcp target may also list up to 64 hostnames: each is grabbed on the address as a virtual host, sent as the TLS SNI and HTTP Host beside the plain grab. Limitation: those per-hostname results are scanned and stored but not yet exported to the target-intel index, so GET /index/target-intel?scan_id=<id> returns only the plain grab of a named target, and the target's status is completed on that row alone. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs; hostnames are free. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it, with the same hostnames, within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
 
         :param target_intel_rescan_post_request: Targets to rescan (required)
         :type target_intel_rescan_post_request: TargetIntelRescanPostRequest
@@ -4457,7 +5037,7 @@ class EndpointsApi:
     ) -> RESTResponseType:
         """Request a rescan of Target Intelligence targets
 
-        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
+        Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A single-address tcp target may also list up to 64 hostnames: each is grabbed on the address as a virtual host, sent as the TLS SNI and HTTP Host beside the plain grab. Limitation: those per-hostname results are scanned and stored but not yet exported to the target-intel index, so GET /index/target-intel?scan_id=<id> returns only the plain grab of a named target, and the target's status is completed on that row alone. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs; hostnames are free. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it, with the same hostnames, within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
 
         :param target_intel_rescan_post_request: Targets to rescan (required)
         :type target_intel_rescan_post_request: TargetIntelRescanPostRequest

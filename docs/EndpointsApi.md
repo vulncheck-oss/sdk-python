@@ -6,10 +6,12 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**backup_get**](EndpointsApi.md#backup_get) | **GET** /v3/backup | Return a list of indexes with backup and endpoint links
 [**backup_index_get**](EndpointsApi.md#backup_index_get) | **GET** /v3/backup/{index} | Retrieve a list of backups by index
+[**c2_files_event_id_get**](EndpointsApi.md#c2_files_event_id_get) | **GET** /v3/c2-files/{event_id} | Download the C2 files of a canary alert
 [**cpe_get**](EndpointsApi.md#cpe_get) | **GET** /v3/cpe | Return CVE &#39;s associated with a specific NIST CPE
 [**entitlements_get**](EndpointsApi.md#entitlements_get) | **GET** /v3/entitlements | Retrieve user entitlements
 [**index_get**](EndpointsApi.md#index_get) | **GET** /v3/index | Return a list of available indexes with endpoint links
 [**openapi_get**](EndpointsApi.md#openapi_get) | **GET** /v3/openapi | Return OpenAPI specification
+[**pcap_event_id_get**](EndpointsApi.md#pcap_event_id_get) | **GET** /v3/pcap/{event_id} | Download the packet capture of a canary alert
 [**pdns_vulncheck_c2_get**](EndpointsApi.md#pdns_vulncheck_c2_get) | **GET** /v3/pdns/vulncheck-c2 | Retrieve a list of C2 Hostnames
 [**purl_get**](EndpointsApi.md#purl_get) | **GET** /v3/purl | Request vulnerabilities related to a PURL
 [**purls_post**](EndpointsApi.md#purls_post) | **POST** /v3/purls | Request vulnerabilities related to a list of PURLs
@@ -185,6 +187,90 @@ Name | Type | Description  | Notes
 **200** | OK |  -  |
 **404** | Not Found |  -  |
 **500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **c2_files_event_id_get**
+> RenderResponseC2filesDownload c2_files_event_id_get(event_id)
+
+Download the C2 files of a canary alert
+
+Returns the files that the attack in the canary alert with this event_id tried to download, the event_id of a vulncheck-canaries record. Each file has its metadata, the attacker's link it came from and a signed download link that works for 15 minutes, until expires_at. The files are kept exactly as the attacker served them and can be live malware: handle them with care. A file that can't be served has an error in place of its link, and the other files are still returned. An alert whose attack linked to no file, or whose files could not be saved, answers 404. Requires the Canary Intelligence subscription; trials are not eligible.
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_c2files_download import RenderResponseC2filesDownload
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.EndpointsApi(api_client)
+    event_id = 'event_id_example' # str | event_id of a vulncheck-canaries record
+
+    try:
+        # Download the C2 files of a canary alert
+        api_response = api_instance.c2_files_event_id_get(event_id)
+        print("The response of EndpointsApi->c2_files_event_id_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling EndpointsApi->c2_files_event_id_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **event_id** | **str**| event_id of a vulncheck-canaries record | 
+
+### Return type
+
+[**RenderResponseC2filesDownload**](RenderResponseC2filesDownload.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Unauthorized |  -  |
+**402** | Payment Required |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+**503** | Service Unavailable |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -505,6 +591,93 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | OK |  -  |
 **500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **pcap_event_id_get**
+> RenderResponsePcapDownload pcap_event_id_get(event_id, format=format)
+
+Download the packet capture of a canary alert
+
+Returns signed download links to the packet capture (PCAP) of the canary alert with this event_id, the event_id of a vulncheck-canaries record. The canary's own addresses are redacted from the files. Each link works for 15 minutes, until expires_at. By default both the pcap and the pcapng file are returned; format picks one. A file that can't be served has an error in place of its link, and the other file is still returned. Requires the Canary Intelligence subscription; trials are not eligible.
+
+### Example
+
+* Api Key Authentication (Bearer):
+
+```python
+import vulncheck_sdk
+from vulncheck_sdk.models.render_response_pcap_download import RenderResponsePcapDownload
+from vulncheck_sdk.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.vulncheck.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = vulncheck_sdk.Configuration(
+    host = "https://api.vulncheck.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Bearer
+configuration.api_key['Bearer'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Bearer'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with vulncheck_sdk.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = vulncheck_sdk.EndpointsApi(api_client)
+    event_id = 'event_id_example' # str | event_id of a vulncheck-canaries record
+    format = 'both' # str | which files to return (optional) (default to 'both')
+
+    try:
+        # Download the packet capture of a canary alert
+        api_response = api_instance.pcap_event_id_get(event_id, format=format)
+        print("The response of EndpointsApi->pcap_event_id_get:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling EndpointsApi->pcap_event_id_get: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **event_id** | **str**| event_id of a vulncheck-canaries record | 
+ **format** | **str**| which files to return | [optional] [default to &#39;both&#39;]
+
+### Return type
+
+[**RenderResponsePcapDownload**](RenderResponsePcapDownload.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Bad Request |  -  |
+**401** | Unauthorized |  -  |
+**402** | Payment Required |  -  |
+**404** | Not Found |  -  |
+**500** | Internal Server Error |  -  |
+**503** | Service Unavailable |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1265,7 +1438,7 @@ Name | Type | Description  | Notes
 
 Request a rescan of Target Intelligence targets
 
-Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
+Queues fresh scans of up to 25 targets. Each target is a public IPv4 CIDR from /24 to /32 (a bare address means /32), a list of ports and a-b port ranges, and a transport (tcp or udp); UDP ports the scanner has no probe for are skipped. A single-address tcp target may also list up to 64 hostnames: each is grabbed on the address as a virtual host, sent as the TLS SNI and HTTP Host beside the plain grab. Limitation: those per-hostname results are scanned and stored but not yet exported to the target-intel index, so GET /index/target-intel?scan_id=<id> returns only the plain grab of a named target, and the target's status is completed on that row alone. A target may cover at most 16,776,960 ip:port pairs (a /24 on all ports), and a request at most 50,330,880 (three of them). Quota is counted in ip:port pairs; hostnames are free. The request is asynchronous and gets one id: rows produced by the rescan reach the target-intel index with the next daily export, with scan_id set to that id. Each target reports whether it was queued under this request, deduplicated (the same organization requested it, with the same hostnames, within the last 24 hours, and its scan_id names that earlier request) or ineligible. Requires the Target Intel subscription; trials are not eligible.
 
 ### Example
 

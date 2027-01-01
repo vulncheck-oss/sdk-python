@@ -87,6 +87,9 @@ class TestAdvisoryOSV(unittest.TestCase):
                         ''
                         ], 
                     summary = '', 
+                    upstream = [
+                        ''
+                        ], 
                     withdrawn = '', ),
                 summary = '',
                 title = '',

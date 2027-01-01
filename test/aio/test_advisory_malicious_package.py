@@ -87,6 +87,9 @@ class TestAdvisoryMaliciousPackage(unittest.TestCase):
                         ''
                         ], 
                     summary = '', 
+                    upstream = [
+                        ''
+                        ], 
                     withdrawn = '', ),
                 summary = '',
                 title = '',
